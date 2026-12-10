@@ -1,0 +1,8 @@
+the previous stage's cache, capacity(10), meant as 10 bytes
+  put a, 3 bytes     keys [a]   entries 1   bytes held 3
+  put b, 3 bytes     keys [a, b]   entries 2   bytes held 6
+  put c, 3 bytes     keys [a, b, c]   entries 3   bytes held 9
+  put d, 5 bytes     keys [a, b, c, d]   entries 4   bytes held 14
+  put big, 11 bytes     keys [a, b, c, d, big]   entries 5   bytes held 25
+evicted so far: 0
+VERDICT: PASS  capacity 10 held 25 bytes in 5 entries, evicted nothing: it counts entries

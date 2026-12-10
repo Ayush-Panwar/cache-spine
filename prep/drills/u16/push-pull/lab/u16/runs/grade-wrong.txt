@@ -1,0 +1,12 @@
+the grader, on lab/u16/wrong:
+  | ok    1  a pushed id is pulled back
+  | ok    2  an id never pushed is null
+  | FAIL  3  full: the smallest id leaves, however often it was pulled   got 10 -> a, 20 -> b
+  | ok    4  never more than the capacity
+  | ok    5  a pull takes nothing out
+  | ok    6  an id that does not go up is refused, and nothing changes
+  | ok    7  after a refusal the next id still goes in
+  | FAIL  8  after a thousand pushes exactly the newest hundred are kept   got size 100
+  | ok    9  a capacity of one keeps the newest
+  | VERDICT: FAIL  2 of 9 checks failed
+VERDICT: PASS  the grader refused the wrong answer: 2 of 9 checks did not hold

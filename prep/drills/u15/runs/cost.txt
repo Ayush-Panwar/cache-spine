@@ -1,0 +1,30 @@
+What each card cost, counted from its files against design/final/ by make.js.
+card          new files  their lines  files opened  lines added  rewritten  untouched
+c11-scan              0            0             1           25          0         54
+    c11-scan opened services/Cache.java: 25 lines added
+c12-count             0            0             1           49          0         54
+    c12-count opened services/Cache.java: 49 lines added
+c13-asof              0            0             2           22          0         53
+    c13-asof opened models/Node.java: 4 lines added
+    c13-asof opened services/Cache.java: 18 lines added
+c35-nth               0            0             6          103          0         49
+    c35-nth opened models/NodeList.java: 27 lines added
+    c35-nth opened services/Cache.java: 50 lines added
+    c35-nth opened strategies/EvictionPolicy.java: 14 lines added
+    c35-nth opened strategies/FifoPolicy.java: 4 lines added
+    c35-nth opened strategies/LruPolicy.java: 4 lines added
+    c35-nth opened strategies/PolicyWrapper.java: 4 lines added
+c36-querykey          1           41             0            0          0         55
+c37-subkeys           2           47             1           50          0         54
+    c37-subkeys opened services/Cache.java: 50 lines added
+c30-storage           3           94             0            0          0         55
+all                   6          182             7          249          0         48
+    all opened models/Node.java: 4 lines added
+    all opened models/NodeList.java: 27 lines added
+    all opened services/Cache.java: 192 lines added
+    all opened strategies/EvictionPolicy.java: 14 lines added
+    all opened strategies/FifoPolicy.java: 4 lines added
+    all opened strategies/LruPolicy.java: 4 lines added
+    all opened strategies/PolicyWrapper.java: 4 lines added
+design/final services/Cache.java: calls of write() 7, calls of exit() 10
+VERDICT: PASS  every card is additions only: lines rewritten or removed 0

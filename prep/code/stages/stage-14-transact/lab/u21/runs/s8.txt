@@ -1,0 +1,19 @@
+two keys stored; open: SET r, SET s, DEL p; inner: SET r again, DEL of a key that is not
+    there
+  the session's count() says 3; the cache's size() says 2
+  after COMMIT: count() 3, size() 3
+the command line
+  SET a 1    OK
+  BEGIN      OK
+  SET a 2    OK
+  GET a      2
+  DEL a      1
+  GET a      (nil)
+  ROLLBACK   OK
+  GET a      1
+  BEGIN      OK
+  SET b 5    OK
+  COMMIT     OK
+  GET b      5
+  COMMIT     ERR no transaction
+VERDICT: PASS  count() said 3 with writes open; 13 command lines answered as expected

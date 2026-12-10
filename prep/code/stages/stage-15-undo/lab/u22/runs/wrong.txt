@@ -1,0 +1,11 @@
+1. SET t v to live 10 at tick 0; DEL t at tick 4; undo. What is t at tick 50?
+   the hand-written inverse:  t = v      it put back a value and lost the deadline
+   the stage's session:       t = null
+2. ann: SET shared mine. bob: SET shared theirs. ann: undo. What is shared?
+   the hand-written inverse:  shared = null    bob's write is gone and nobody was told why
+   the stage's session:       shared = theirs  the undo was refused
+3. how many times does one SET take the cache's lock?
+   the hand-written inverse:  2 calls, peek and then put: a write can land between,
+                              and the remembered old value is then not what the put overwrote
+   the stage's session:       1 call, applyAll, which returns what it overwrote, under one lock
+VERDICT: PASS  the inverse kept an expired value alive and erased another client's write

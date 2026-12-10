@@ -1,0 +1,11 @@
+a budget of 10 bytes; an entry weighs the length of its value
+  three entries of 3    keys [a, b, c]  weight 9
+  put d, 5 bytes        keys [c, d]  weight 8   one put, two exits: [EVICTED a=aaa, EVICTED b=bbb]
+a value heavier than the whole budget
+  put big, 11 bytes     keys [c, d]  weight 8   refused, nothing changed; rejected = 1, told: []
+an update that grows
+  c from 3 to 8 bytes   keys [c]  weight 8   [EVICTED d=ddddd, REPLACED c=ccc]
+the expired give their bytes back before any live entry is evicted
+  t expired, put e      keys [c, e]  weight 10   [EXPIRED t=tt]
+no weigher: every entry weighs 1 and the capacity is a count
+  keys [b, c]  weight 2

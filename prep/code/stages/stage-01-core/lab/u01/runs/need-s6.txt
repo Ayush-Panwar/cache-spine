@@ -1,0 +1,11 @@
+Cache.java:44: error: head has private access in NodeList
+            Node<K, V> victim = list.head.prev;
+                                    ^
+Cache.java:57: error: head has private access in NodeList
+        Node<K, V> n = list.head.prev;
+                           ^
+Cache.java:58: error: head has private access in NodeList
+        while (n != list.head) {
+                        ^
+3 errors
+VERDICT: PASS  javac refused it, 3 times over: head has private access in NodeList

@@ -1,0 +1,9 @@
+two sets: 2 records
+BEGIN, three changes: 0 records. COMMIT: 1 record, and it says: a=10 + b gone + c=3
+BEGIN, a change, ROLLBACK: 0 records
+BEGIN, COMMIT with nothing in between: 0 records
+ann reads c, bob sets c (1 record), ann sets d and commits: refused, conflict on c: it
+    changed after this transaction first saw it: 0 records
+clear() on 2 entries: 1 record, and it says: a gone + c gone
+one more set, then the process dies. live {z=last}, rebuilt {z=last}
+VERDICT: PASS  a commit is 1 record; an open, rolled back, empty or refused one is 0

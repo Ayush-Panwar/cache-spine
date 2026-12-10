@@ -1,0 +1,1 @@
+VERDICT: PASS  8 frames, 3 evictions, 1 refusal, 1 expiry

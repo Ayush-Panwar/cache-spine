@@ -1,0 +1,9 @@
+capacity 3. put C (never expires), A and B (time to live 5). It is tick 6.
+the heap, earliest first: [5:A, 5:B]
+put D. The cache holds:   [C, D]
+get(C) = 3
+
+1000 entries held, 3 of them with a time to live of 5. It is tick 6.
+a loop over the map would look at: 1000 entries
+the heap held 3 pairs; the sweep took 3 of them and removed 3 entries
+VERDICT: PASS the expired left first, C stayed, and the sweep took 3 pairs

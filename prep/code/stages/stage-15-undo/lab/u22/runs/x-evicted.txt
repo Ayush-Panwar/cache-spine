@@ -1,0 +1,8 @@
+a cache of capacity 1. SET k 1, SET k 2; then put other, which evicts k
+  heard [REPLACED k=1, EVICTED k=2]
+  undo -> conflict on k: it changed after this transaction first saw it
+  k = null, other = x
+an undo that puts an entry back needs room like any write
+  SET k 1, DEL k; put other; undo -> true
+  k = 1, other = null    heard [EVICTED other=x]
+VERDICT: PASS  an undo of an evicted entry was refused; an undo that put k back evicted 1 entry

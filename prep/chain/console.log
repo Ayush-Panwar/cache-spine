@@ -1,0 +1,199 @@
+[chain 16:27:28] next unit: u01 (position 1 of 23 in study order; no report section yet)
+[chain 16:27:28] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 3624 chars on stdin)
+[chain 16:32:28] heartbeat: u01 running 5 min, transcript 927 KB, last write 1 min ago
+[chain 16:37:28] heartbeat: u01 running 10 min, transcript 1332 KB, last write 1 min ago
+[chain 16:42:07] session ended: exit 0, session 88eac153-afd5-4d5b-b494-110a046590f3, claude's estimate $6.56, 15 min
+[chain 16:42:07] u01: $6.56 priced (0.28% of a week), 33 responses; run total $6.56; no chain warnings
+[chain 16:42:07] STOP: 1 unit(s) built. Pause for the learner: open D:/LLD-trial/cache-spine/prep/u01.html (or node prep/build/out/serve.js, then http://127.0.0.1:8732/cache-spine/prep/u01.html), read prep/chain/CHAIN-LOG.md, then rerun node prep/chain.js --pause N to continue.
+[chain 17:00:52] next unit: u01 (position 1 of 23 in study order; no report section yet)
+[chain 17:00:52] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 6366 chars on stdin)
+[chain 17:05:52] heartbeat: u01 running 5 min, transcript 795 KB, last write 1 min ago
+[chain 17:10:52] heartbeat: u01 running 10 min, transcript 1180 KB, last write 1 min ago
+[chain 17:15:52] heartbeat: u01 running 15 min, transcript 1707 KB, last write 0 min ago
+[chain 17:17:31] session ended: exit 0, session be457374-3bbb-4870-a32b-afcebfe202e2, claude's estimate $7.14, 17 min
+[chain 17:17:32] u01: $7.14 priced (0.30% of a week), 44 responses; run total $7.14; WARNINGS: 2 page check(s) warned
+[chain 17:17:32] STOP: 1 unit(s) built. Pause for the learner: open D:/LLD-trial/cache-spine/prep/u01.html (or node prep/build/out/serve.js, then http://127.0.0.1:8732/cache-spine/prep/u01.html), read prep/chain/CHAIN-LOG.md, then rerun node prep/chain.js --pause N to continue.
+[chain 17:20:51] next unit: u02 (position 2 of 23 in study order; no report section yet)
+[chain 17:20:51] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 5119 chars on stdin)
+[chain 17:25:51] heartbeat: u02 running 5 min, transcript 797 KB, last write 1 min ago
+[chain 17:30:51] heartbeat: u02 running 10 min, transcript 1146 KB, last write 0 min ago
+[chain 17:35:51] heartbeat: u02 running 15 min, transcript 1465 KB, last write 0 min ago
+[chain 17:40:51] heartbeat: u02 running 20 min, transcript 1717 KB, last write 0 min ago
+[chain 17:45:46] session ended: exit 0, session 6a609c5c-89df-42f0-9709-62a584f8231d, claude's estimate $8.71, 25 min
+[chain 17:45:46] u02: $8.71 priced (0.37% of a week), 38 responses; run total $8.71; WARNINGS: 2 page check(s) warned
+[chain 17:45:46] STOP: 1 unit(s) built. Pause for the learner: open D:/LLD-trial/cache-spine/prep/u02.html (or node prep/build/out/serve.js, then http://127.0.0.1:8732/cache-spine/prep/u02.html), read prep/chain/CHAIN-LOG.md, then rerun node prep/chain.js --pause N to continue.
+[chain 18:39:09] next unit: u03 (position 3 of 23 in study order; no report section yet)
+[chain 18:39:09] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 5185 chars on stdin)
+[chain 18:44:10] heartbeat: u03 running 5 min, transcript 4147 KB, last write 1 min ago
+[chain 18:49:10] heartbeat: u03 running 10 min, transcript 1236 KB, last write 0 min ago
+[chain 18:54:12] heartbeat: u03 running 15 min, transcript 1553 KB, last write 1 min ago
+[chain 18:59:12] heartbeat: u03 running 20 min, transcript 1673 KB, last write 4 min ago
+[chain 19:04:12] heartbeat: u03 running 25 min, transcript 2106 KB, last write 1 min ago
+[chain 19:08:24] session ended: exit 0, session b07ad20d-586d-4bf2-b598-9f97e5392be2, claude's estimate $11.04, 29 min
+[chain 19:08:25] u03: $11.04 priced (0.47% of a week), 45 responses; run total $11.04; WARNINGS: 2 page check(s) warned
+[chain 19:08:25] next unit: u04 (position 4 of 23 in study order; no report section yet)
+[chain 19:08:25] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 5467 chars on stdin)
+[chain 19:11:34] next unit: u04 (position 4 of 23 in study order; no report section yet)
+[chain 19:11:34] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 5467 chars on stdin)
+[chain 20:36:34] next unit: u01 (position 1 of 23 in study order; no report section yet)
+[chain 20:36:34] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 5845 chars on stdin)
+[chain 20:41:35] heartbeat: u01 running 5 min, transcript 814 KB, last write 0 min ago
+[chain 20:46:35] heartbeat: u01 running 10 min, transcript 1073 KB, last write 1 min ago
+[chain 20:51:35] heartbeat: u01 running 15 min, transcript 1203 KB, last write 2 min ago
+[chain 20:56:35] heartbeat: u01 running 20 min, transcript 1522 KB, last write 0 min ago
+[chain 21:00:08] session ended: exit 0, session 1de04197-af2c-4f1e-9c3c-8c78758f06ac, claude's estimate $7.27, 24 min
+[chain 21:00:08] u01: $7.27 priced (0.31% of a week), 39 responses; run total $7.27; WARNINGS: look found something broken; 2 page check(s) warned
+[chain 21:00:08] STOP: 1 unit(s) built. Pause for the learner: open D:/LLD-trial/cache-spine/prep/u01.html (or node prep/build/out/serve.js, then http://127.0.0.1:8732/cache-spine/prep/u01.html), read prep/chain/CHAIN-LOG.md, then rerun node prep/chain.js --pause N to continue.
+[chain 21:21:06] next unit: u01 (position 1 of 23 in study order; no report section yet)
+[chain 21:21:06] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 6936 chars on stdin)
+[chain 05:36:44] next unit: u01 (position 1 of 23 in study order; no report section yet)
+[chain 05:36:44] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 6936 chars on stdin)
+[chain 05:41:44] heartbeat: u01 running 5 min, transcript 744 KB, last write 2 min ago
+[chain 05:46:44] heartbeat: u01 running 10 min, transcript 1137 KB, last write 1 min ago
+[chain 05:51:44] heartbeat: u01 running 15 min, transcript 1415 KB, last write 1 min ago
+[chain 05:56:44] heartbeat: u01 running 20 min, transcript 1590 KB, last write 1 min ago
+[chain 06:01:29] session ended: exit 0, session ba9789b6-bd9f-442c-a341-cf2f8e2a6bd6, claude's estimate $8.35, 25 min
+[chain 06:01:29] u01: $8.35 priced (0.35% of a week), 49 responses; run total $8.35; WARNINGS: 1 page check(s) warned
+[chain 06:01:29] STOP: 1 unit(s) built. Pause for the learner: open D:/LLD-trial/cache-spine/prep/u01.html (or node prep/build/out/serve.js, then http://127.0.0.1:8732/cache-spine/prep/u01.html), read prep/chain/CHAIN-LOG.md, then rerun node prep/chain.js --pause N to continue.
+[chain 06:01:50] next unit: u02 (position 2 of 23 in study order; no report section yet)
+[chain 06:01:50] launch: claude -p --model claude-opus-5-5 --permission-mode auto --max-budget-usd 25 --output-format json --chrome --effort medium   (prompt 8248 chars on stdin)
+[chain 06:06:50] heartbeat: u02 running 5 min, transcript 1111 KB, last write 0 min ago
+[chain 06:11:50] heartbeat: u02 running 10 min, transcript 1483 KB, last write 0 min ago
+[chain 06:16:50] heartbeat: u02 running 15 min, transcript 4113 KB, last write 3 min ago
+[chain 06:21:50] heartbeat: u02 running 20 min, transcript 2201 KB, last write 0 min ago
+[chain 06:26:50] heartbeat: u02 running 25 min, transcript 2442 KB, last write 1 min ago
+[chain 06:30:38] session ended: exit 0, session c4e5f7df-0db8-4921-99fb-62f3a879ca0b, claude's estimate $10.04, 29 min
+[chain 06:30:39] u02: $10.04 priced (0.43% of a week), 44 responses; run total $10.04; WARNINGS: look found something broken; 3 page check(s) warned
+[chain 06:30:39] STOP: 1 unit(s) built. Pause for the learner: open D:/LLD-trial/cache-spine/prep/u02.html (or node prep/build/out/serve.js, then http://127.0.0.1:8732/cache-spine/prep/u02.html), read prep/chain/CHAIN-LOG.md, then rerun node prep/chain.js --pause N to continue.
+[par 06:38:18] launch u03 (4588 chars of prompt)
+[par 06:39:18] launch u04 (4591 chars of prompt)
+[par 06:40:18] launch u05 (4565 chars of prompt)
+[par 06:41:18] launch u06 (4600 chars of prompt)
+[par 06:48:18] heartbeat: u03 running 10 min
+[par 06:49:18] heartbeat: u04 running 10 min
+[par 06:50:18] heartbeat: u05 running 10 min
+[par 06:51:18] heartbeat: u06 running 10 min
+[par 06:58:18] heartbeat: u03 running 20 min
+[par 06:59:18] heartbeat: u04 running 20 min
+[par 07:00:18] heartbeat: u05 running 20 min
+[par 07:01:18] heartbeat: u06 running 20 min
+[par 07:08:18] heartbeat: u03 running 30 min
+[par 07:09:18] heartbeat: u04 running 30 min
+[par 07:10:18] heartbeat: u05 running 30 min
+[par 07:11:18] heartbeat: u06 running 30 min
+[par 07:18:18] heartbeat: u03 running 40 min
+[par 07:19:18] heartbeat: u04 running 40 min
+[par 07:19:18] u06: ended after 38 min, $6.75 priced (0.29% of a week)
+[par 07:20:18] heartbeat: u05 running 40 min
+[par 07:27:35] u03: ended after 49 min, $8.36 priced (0.35% of a week)
+[par 07:27:59] u04: ended after 49 min, $7.74 priced (0.33% of a week)
+[par 07:30:18] heartbeat: u05 running 50 min
+[par 07:40:18] heartbeat: u05 running 60 min
+[par 07:40:36] u05: ended after 60 min, $8.15 priced (0.35% of a week)
+[par 07:40:36] all ended: u03 $8.36, u04 $7.74, u05 $8.15, u06 $6.75; total $31.00 (1.32% of a week). Next: node prep/merge-reports.js
+[par 07:47:24] launch u07 (4572 chars of prompt)
+[par 07:48:24] launch u08 (4574 chars of prompt)
+[par 07:49:24] launch u09 (4598 chars of prompt)
+[par 07:50:24] launch u10 (4587 chars of prompt)
+[par 07:57:24] heartbeat: u07 running 10 min
+[par 07:58:24] heartbeat: u08 running 10 min
+[par 07:59:24] heartbeat: u09 running 10 min
+[par 08:00:24] heartbeat: u10 running 10 min
+[par 08:08:10] launch u07 (4572 chars of prompt)
+[par 08:09:10] launch u08 (4574 chars of prompt)
+[par 08:10:10] launch u09 (4598 chars of prompt)
+[par 08:11:10] launch u10 (4587 chars of prompt)
+[par 08:18:10] heartbeat: u07 running 10 min
+[par 08:19:10] heartbeat: u08 running 10 min
+[par 08:20:10] heartbeat: u09 running 10 min
+[par 08:21:10] heartbeat: u10 running 10 min
+[par 08:28:10] heartbeat: u07 running 20 min
+[par 08:29:10] heartbeat: u08 running 20 min
+[par 08:30:10] heartbeat: u09 running 20 min
+[par 08:31:10] heartbeat: u10 running 20 min
+[par 08:38:10] heartbeat: u07 running 30 min
+[par 08:39:10] heartbeat: u08 running 30 min
+[par 08:40:10] heartbeat: u09 running 30 min
+[par 08:41:10] heartbeat: u10 running 30 min
+[par 08:48:10] heartbeat: u07 running 40 min
+[par 08:49:10] heartbeat: u08 running 40 min
+[par 08:50:10] heartbeat: u09 running 40 min
+[par 08:51:10] heartbeat: u10 running 40 min
+[par 08:54:46] u08: ended after 46 min, $5.88 priced (0.25% of a week)
+[par 08:56:36] u10: ended after 45 min, $6.20 priced (0.26% of a week)
+[par 08:57:57] u07: ended after 50 min, $6.86 priced (0.29% of a week)
+[par 08:58:11] u09: ended after 48 min, $7.76 priced (0.33% of a week)
+[par 08:58:11] all ended: u07 $6.86, u08 $5.88, u09 $7.76, u10 $6.20; total $26.70 (1.13% of a week). Next: node prep/merge-reports.js
+[par 08:58:11] launch u11 (4598 chars of prompt)
+[par 08:59:11] launch u12 (4616 chars of prompt)
+[par 09:00:11] launch u13 (4627 chars of prompt)
+[par 09:01:11] launch u21 (4633 chars of prompt)
+[par 09:08:11] heartbeat: u11 running 10 min
+[par 09:09:11] heartbeat: u12 running 10 min
+[par 09:10:11] heartbeat: u13 running 10 min
+[par 09:11:11] heartbeat: u21 running 10 min
+[par 09:18:11] heartbeat: u11 running 20 min
+[par 09:19:11] heartbeat: u12 running 20 min
+[par 09:20:11] heartbeat: u13 running 20 min
+[par 09:21:11] heartbeat: u21 running 20 min
+[par 09:28:11] heartbeat: u11 running 30 min
+[par 09:29:11] heartbeat: u12 running 30 min
+[par 09:30:11] heartbeat: u13 running 30 min
+[par 09:31:11] heartbeat: u21 running 30 min
+[par 09:35:39] u12: ended after 36 min, $5.91 priced (0.25% of a week)
+[par 09:38:11] heartbeat: u11 running 40 min
+[par 09:40:11] heartbeat: u13 running 40 min
+[par 09:41:10] u11: ended after 43 min, $6.64 priced (0.28% of a week)
+[par 09:41:11] heartbeat: u21 running 40 min
+[par 09:44:50] u21: ended after 44 min, $6.76 priced (0.29% of a week)
+[par 09:50:11] heartbeat: u13 running 50 min
+[par 10:00:11] heartbeat: u13 running 60 min
+[par 10:01:27] u13: ended after 61 min, $7.24 priced (0.31% of a week)
+[par 10:01:27] all ended: u11 $6.64, u12 $5.91, u13 $7.24, u21 $6.76; total $26.55 (1.13% of a week). Next: node prep/merge-reports.js
+[par 10:01:27] launch u22 (4572 chars of prompt)
+[par 10:02:27] launch u23 (4594 chars of prompt)
+[par 10:03:27] launch u15 (3445 chars of prompt)
+[par 10:04:27] launch u16 (3458 chars of prompt)
+[par 10:11:27] heartbeat: u22 running 10 min
+[par 10:12:27] heartbeat: u23 running 10 min
+[par 10:13:27] heartbeat: u15 running 10 min
+[par 10:14:27] heartbeat: u16 running 10 min
+[par 10:21:27] heartbeat: u22 running 20 min
+[par 10:22:27] heartbeat: u23 running 20 min
+[par 10:23:27] heartbeat: u15 running 20 min
+[par 10:24:27] heartbeat: u16 running 20 min
+[par 10:31:27] heartbeat: u22 running 30 min
+[par 10:32:27] heartbeat: u23 running 30 min
+[par 10:33:27] heartbeat: u15 running 30 min
+[par 10:34:27] heartbeat: u16 running 30 min
+[par 10:41:11] u22: ended after 40 min, $6.70 priced (0.28% of a week)
+[par 10:42:27] heartbeat: u23 running 40 min
+[par 10:42:44] u16: ended after 38 min, $6.40 priced (0.27% of a week)
+[par 10:43:27] heartbeat: u15 running 40 min
+[par 10:44:05] u23: ended after 42 min, $6.50 priced (0.28% of a week)
+[par 10:53:27] heartbeat: u15 running 50 min
+[par 10:56:50] u15: ended after 53 min, $7.04 priced (0.30% of a week)
+[par 10:56:50] all ended: u22 $6.70, u23 $6.50, u15 $7.04, u16 $6.40; total $26.64 (1.13% of a week). Next: node prep/merge-reports.js
+[par 10:56:50] launch u14 (3422 chars of prompt)
+[par 10:57:50] launch u17 (3441 chars of prompt)
+[par 10:58:50] launch u18 (3440 chars of prompt)
+[par 10:59:50] launch u19 (3450 chars of prompt)
+[par 11:06:50] heartbeat: u14 running 10 min
+[par 11:07:50] heartbeat: u17 running 10 min
+[par 11:08:50] heartbeat: u18 running 10 min
+[par 11:09:50] heartbeat: u19 running 10 min
+[par 11:16:50] heartbeat: u14 running 20 min
+[par 11:17:50] heartbeat: u17 running 20 min
+[par 11:18:50] heartbeat: u18 running 20 min
+[par 11:19:50] heartbeat: u19 running 20 min
+[par 11:20:53] u14: ended after 24 min, $5.57 priced (0.24% of a week)
+[par 11:22:13] u19: ended after 22 min, $4.84 priced (0.21% of a week)
+[par 11:26:51] u17: ended after 29 min, $5.58 priced (0.24% of a week)
+[par 11:28:50] heartbeat: u18 running 30 min
+[par 11:29:00] u18: ended after 30 min, $5.90 priced (0.25% of a week)
+[par 11:29:00] all ended: u14 $5.57, u17 $5.58, u18 $5.90, u19 $4.84; total $21.89 (0.93% of a week). Next: node prep/merge-reports.js
+[par 11:29:00] launch u24 (3466 chars of prompt)
+[par 11:39:00] heartbeat: u24 running 10 min
+[par 11:49:00] heartbeat: u24 running 20 min
+[par 11:49:56] u24: ended after 21 min, $5.18 priced (0.22% of a week)
+[par 11:49:56] all ended: u24 $5.18; total $5.18 (0.22% of a week). Next: node prep/merge-reports.js

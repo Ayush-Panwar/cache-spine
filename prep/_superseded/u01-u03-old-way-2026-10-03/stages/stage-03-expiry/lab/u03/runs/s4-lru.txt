@@ -1,0 +1,9 @@
+put B, A     map [A, B]     rule [A, B]        the sheet holds
+tick 6. A expired at 5.
+get(A) = null
+             map [B]        rule [B]           the sheet holds
+put C        map [B, C]     rule [C, B]        the sheet holds
+put D        map [C, D]     rule [D, C]        the sheet holds
+put E        map [D, E]     rule [E, D]        the sheet holds
+capacity 2, and the map holds 2
+VERDICT: PASS the sheet held after every call

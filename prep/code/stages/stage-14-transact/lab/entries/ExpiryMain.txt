@@ -1,0 +1,15 @@
+a time to live per entry (capacity 3, the clock moved by hand)
+  tick 10: get a -> null   expired entries are never returned
+  tick 10: get b -> 2, get c -> 3
+an expired entry leaves before any live one
+  tick 15: d expired, put e   keys [b, c, e]   d left, not the coldest live entry
+the sweep clears what nobody reads
+  tick 35: size before the sweep 3, swept 1, size after 2
+an update moves the deadline
+  put x at 35 and again at 43, both for 10: at 51 get x -> 2
+a deadline that counts from the last use
+  tick 8:  get s -> 1   the read starts the 10 ticks again
+  tick 16: get s -> 1
+  tick 26: get s -> null
+no time to live given: the entry never expires
+  a million ticks later: get p -> 1

@@ -1,0 +1,5 @@
+  Absorb.java:4: error: cannot find symbol
+  Absorb.java:44: error: cannot find symbol
+  Absorb.java:51: error: cannot find symbol
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no GhostKeys in the stage the grader refuses it: the rep starts here

@@ -1,0 +1,21 @@
+1. A read of an expired entry, under each rule. Capacity 3: put A (time to live 5), B, C.
+   lru    the rule held [C, B, A]  get(A) = null   now it holds [C, B]
+   lfu    the rule held [C, B, A]  get(A) = null   now it holds [C, B]
+   fifo   the rule held [C, B, A]  get(A) = null   now it holds [C, B]
+   clock  the rule held [C, B, A]  get(A) = null   now it holds [C, B]
+
+2. Who makes room? Capacity 3: put L, then D1 and D2 (time to live 5). Tick 6. put N.
+   lru    next to leave was L   held after put N: [L, N]
+   lfu    next to leave was L   held after put N: [L, N]
+   fifo   next to leave was L   held after put N: [L, N]
+   clock  next to leave was L   held after put N: [L, N]
+
+3. The LFU count of a key that expired. Capacity 2.
+   put A (time to live 5), read it four times: five uses
+   tick 6: put A again; put B; get B     the rule holds [B, A]
+   put C into the full cache             held: [B, C]
+
+4. A change of rule with expired entries held. Capacity 4, lfu.
+   A and B expired at 5. size() = 4            the rule holds [A, D, C, B]
+   setPolicy(lru). size() = 2               the rule holds [D, C]
+VERDICT: PASS all four answers are as the page says, under every rule

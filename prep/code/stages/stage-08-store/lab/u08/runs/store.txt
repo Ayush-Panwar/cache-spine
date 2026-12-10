@@ -1,0 +1,21 @@
+write-through: the store has the value before the put returns
+  put a=1               store {a=1, old=from the store}
+  get old -> from the store   read through on the miss; store reads: 1
+  get old again         store reads: 1   a hit does not touch the store
+  remove a              store {old=from the store}
+invalidate drops it from the cache only
+  invalidate old        cache [], store {old=from the store}, get old -> from the store
+write-behind, 3 at a time
+  put a, put b          store {}   waiting: 2
+  put c                 store {a=1, b=2, c=3}   the third write flushed the queue
+  put a=10, flush       store {a=10, b=2, c=3}
+an entry evicted before its write reached the store
+  put a                 store {}   waiting: 1
+  put b evicts a        store {a=1, b=2}   the exit forced the flush
+  get a -> 1   read back from the store
+the store refuses a write
+  put a threw: the store refused a (disk full)
+  the cache holds []   it does not keep what the store refused: [INVALIDATED a=1]
+no store: nothing is queued
+  waiting: 0
+VERDICT: PASS  StoreMain ran to its end: 14 lines of state, 1 refusal told as INVALIDATED

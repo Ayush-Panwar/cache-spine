@@ -1,0 +1,8 @@
+total = price + tax, invoice = total + price / 10; price 100, tax 18: total 118, invoice 128
+  put price=200         keys [tax, total, price, invoice]
+  loads made by the put, in order: [total=218, invoice=238]
+  while total was being loaded the cache held [invoice=128]; the right invoice for price 200
+        is 238
+  get total, get invoice  218, 238   loads the reader waited for: 0
+  put price=300         total 318, invoice 348   edges still held: 4   the sheet: []
+VERDICT: PASS  2 loads for 2 entries, total before invoice; invoice went from 128 to 238

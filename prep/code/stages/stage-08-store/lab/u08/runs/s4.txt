@@ -1,0 +1,11 @@
+write-behind, 10 at a time: 50 puts, 5 of them waited for the store; rows written 50
+  one more put     waiting: 1   rows 50
+  close            waiting: 0   rows 51
+1. an entry evicted while its write is waiting
+  capacity 1; put a, put b     keys [b]   store {}   waiting: 2
+  get a -> null   a was put, never removed, and cannot be read
+2. a remove that is waiting, and a read that is not
+  the store has x; remove x; get x -> old   the delete is still in the queue
+3. a value read from the store is written back to it
+  write-through; get r         writes to the store made by that get: 1
+VERDICT: PASS  50 puts, 5 flushes; 3 wrong answers: a lost, x back, 1 write for a read

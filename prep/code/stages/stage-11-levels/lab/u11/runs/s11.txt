@@ -1,0 +1,9 @@
+two levels of one entry each; t is in L2; thread A reads t and is held half way through the
+      move up
+step 10, no lock
+  while A is held, B's get t -> null   (B finished)
+  after A goes on: L1 [t] L2 [u]
+this step, one lock around each operation
+  while A is held, B waited for the lock; after A goes on, B's get t -> T
+  L1 [t] L2 [u]
+VERDICT: PASS  without the lock B saw t in 0 levels; with it B waited and read T

@@ -1,0 +1,6 @@
+put a=1, put b=2
+get a -> 1
+get z -> null      a miss
+size 2
+after 1,000,000 puts of different keys: size 1,000,000
+VERDICT: PASS  a miss is null, and all 1000000 keys are still held: nothing ever leaves

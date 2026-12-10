@@ -1,0 +1,6 @@
+capacity 2, 10,000 random gets and puts on both
+the same answer and the same keys after 10,000 of 10,000
+the most entries held at any moment inside a put
+  step 7 (insert, then evict)    3
+  step 8 (evict, then insert)    2
+VERDICT: PASS  the same answers; inside a put step 7 goes one over its capacity, step 8 never

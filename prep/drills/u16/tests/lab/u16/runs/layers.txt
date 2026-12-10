@@ -1,0 +1,13 @@
+which broken cache does each layer of the reference tests catch, alone?
+
+     the mistake                                                edges  replay random
+m1   a read does not count as a use                             yes    yes    yes   
+m2   the cache holds one entry more than its capacity           yes    yes    yes   
+m3   a read returns an entry whose time has passed              yes    no     no    
+m4   a full cache drops the most recently used entry            yes    yes    yes   
+m5   a removed entry still counts against the capacity          yes    yes    yes   
+m6   an update of a held key, when full, evicts another entry   yes    yes    yes   
+m7   an update does not count as a use                          yes    yes    yes   
+
+caught of 7: edges 7, replay 6, random 6
+VERDICT: PASS  every layer passes on the real cache; caught: edges 7, replay 6, random 6

@@ -1,0 +1,25 @@
+{
+  "unit": "u16",
+  "parallelWith": [
+    "u22",
+    "u23",
+    "u15",
+    "u16"
+  ],
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session": "7bdd5ccd-cc62-4026-b260-d2ff3845ef23",
+  "transcript": "C:\\Users\\ayush\\.claude\\projects\\D--LLD-trial-cache-spine\\7bdd5ccd-cc62-4026-b260-d2ff3845ef23.jsonl",
+  "exit": 0,
+  "killed": false,
+  "claudeEstimate": 6.4016931999999995,
+  "priced": {
+    "cost": 6.4,
+    "responses": 44,
+    "f": "C:\\Users\\ayush\\.claude\\projects\\D--LLD-trial-cache-spine\\7bdd5ccd-cc62-4026-b260-d2ff3845ef23.jsonl"
+  },
+  "weekSharePct": 0.27176220806794055,
+  "warnings": [],
+  "startedAt": "2026-10-03T10:04:27.524Z",
+  "endedAt": "2026-10-03T10:42:44.149Z"
+}

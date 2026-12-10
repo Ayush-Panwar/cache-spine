@@ -1,0 +1,12 @@
+two caches, X and Y
+  A calls X.compute with a function that reads Y
+  B calls Y.compute with a function that reads X
+  each function waits until both threads are in theirs, then reads the other cache
+  both computes returned
+a put lands on the key while compute's function is running
+  A: compute(n, v -> v + 1). It read 0 and is inside the function, outside the lock.
+  M: put(n, 10), while A is in its function. M finished: the lock was free
+  A's function ran 2 times; A was answered 11; n = 11
+compute(count, v -> v + 1): 8 threads, 2,000 times each, no schedule forced
+  the counter: 16000
+VERDICT: PASS  no deadlock; the overtaken function ran again; 16000 of 16000 increments kept

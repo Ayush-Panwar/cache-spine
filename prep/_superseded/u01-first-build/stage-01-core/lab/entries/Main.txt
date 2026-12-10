@@ -1,0 +1,14 @@
+ok     R2 R4  three puts into capacity 3, coldest first: [1, 2, 3]
+ok     R3     get(1) returns its value: A
+ok     R3     and the get made 1 the hottest: [2, 3, 1]
+ok     R2 R3  put(4) into the full cache evicted 2, the coldest: [3, 1, 4]
+ok     R5     get(2) is now a miss: null
+ok     R2     put(3) again is an update: nothing leaves: [1, 4, 3]
+ok     R2     size stays at capacity: 3
+ok     R5     a null value is refused: NullPointerException
+ok     R5     a null key is refused: NullPointerException
+ok     R5     and the refused put changed nothing: [1, 4, 3]
+ok     R5     capacity 0 is refused: IllegalArgumentException
+
+R1 is not a line of output: get and put hold no loop over the entries.
+VERDICT: PASS 11 of 11 checks held

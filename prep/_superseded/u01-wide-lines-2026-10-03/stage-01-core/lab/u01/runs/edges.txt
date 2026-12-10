@@ -1,0 +1,16 @@
+step 6, which refuses nothing
+  capacity 0, put a=1                threw NullPointerException
+  capacity -1, five puts             size 5
+  put a=null, then get a             -> null, size 1
+
+the finished cache
+  new Cache(0)                       refused: capacity must be positive
+  new Cache(-1)                      refused: capacity must be positive
+  put(null, 1)                       refused: null key or value
+  put("c", null)                     refused: null key or value
+  keys after the two refused puts    [a, b]
+  get("zz"), never put               -> null
+  get(null)                          -> null
+  keys after the two misses          [a, b]
+  capacity 1: put a=1, put b=2       keys [b], get a -> null
+VERDICT: PASS  12 of 12 edges behaved as listed

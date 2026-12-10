@@ -1,0 +1,18 @@
+the builder with validate(), the same four configurations
+  writeBehind(3), no store: refused
+      "a write policy needs a store"
+  recomputeDependents(), no loader: refused
+      "recomputing dependents needs a loader"
+  rememberAbsent(5), no loader: refused
+      "remembering an absence needs a loader"
+  pinning(), no capacity: refused
+      "eviction options on a cache with no capacity: nothing is ever evicted"
+  refused 4 of 4; sweeper threads left running: 0
+the neighbour of each, which does mean something
+  writeBehind(3), a store: built
+  recomputeDependents(), a loader: built
+  rememberAbsent(5), a store to read through: built
+  pinning(), capacity 2: built
+  no option at all: built
+  built 5 of 5
+VERDICT: PASS  4 of 4 refused before a cache existed, 0 sweeper threads; 5 of 5 others built

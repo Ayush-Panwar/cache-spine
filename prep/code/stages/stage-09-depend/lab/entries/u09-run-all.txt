@@ -1,0 +1,19 @@
+VERDICT: PASS  the stage has no order for a set of keys: the checks do not compile
+VERDICT: PASS  7 of 7 checks
+VERDICT: PASS  DependMain: 2 edges refused, 2 entries recomputed, total before invoice
+VERDICT: PASS  13 of 13 checks
+VERDICT: PASS  5 of 5 meetings went as the page says
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 269044, checks 72030, failures 0
+VERDICT: PASS  Kahn's order: 10 loads for 10 entries; the order of the walk: 55
+VERDICT: PASS  total is still 118 after price became 200: the cache was never told
+VERDICT: PASS  a put dropped 2 dependents; the sheet: 3 lines, then 1: edges outlive entries
+VERDICT: PASS  an exit takes its dependents; clear and a put each met an entry already gone
+VERDICT: PASS  clear told 4 once; a put needing 5 bytes freed 10; a put of total evicted total
+VERDICT: PASS  2 left for 5 bytes; 1 put refused; an accepted cycle made put price drop price
+VERDICT: PASS  3 edges refused, a diamond accepted; after a drop the reader waited for 2 loads
+VERDICT: PASS  the reader waited for 0 loads; the put made 3 loads and held invoice=138
+VERDICT: PASS  2 loads for 2 entries, total before invoice; invoice went from 128 to 238
+VERDICT: PASS  step 8's Cache and CacheBuilder differ from the stage's in the package line only
+VERDICT: PASS  14 frames, 1 edge refused, 3 exits with the cause DEPENDENCY, 1 eviction
+VERDICT: PASS  one edge back let in a ring of 3 and served total at 118; this stage refused it

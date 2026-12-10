@@ -1,0 +1,25 @@
+1. an expired entry is read
+   capacity 3: put a for 5, put b, put c, get a, get a; 5 ticks pass; get a; put d
+  LRU    get a -> null, rule heard onRemove(a); put d, rule heard onInsert(d); held [b, c, d]
+  LFU    get a -> null, rule heard onRemove(a); put d, rule heard onInsert(d); held [b, c, d]
+  FIFO   get a -> null, rule heard onRemove(a); put d, rule heard onInsert(d); held [b, c, d]
+  CLOCK  get a -> null, rule heard onRemove(a); put d, rule heard onInsert(d); held [b, c, d]
+2. an expired entry nobody reads, in a full cache
+   put a, put b for 5, put c, get b; 5 ticks pass; put d
+  LRU    put d, rule heard onRemove(b), onInsert(d); held [a, c, d]
+  LFU    put d, rule heard onRemove(b), onInsert(d); held [a, c, d]
+  FIFO   put d, rule heard onRemove(b), onInsert(d); held [a, c, d]
+  CLOCK  put d, rule heard onRemove(b), onInsert(d); held [a, c, d]
+3. LFU's count
+   put a for 5, read it 4 times; put b, get b; 5 ticks pass; put a again; put c; put d
+  a's count before it expired 5; after it was put again 1
+  on put d, a leaves; b, used twice, stays
+4. a pair left stale by an update (expire after write)
+   put x for 10 at tick 0, again at tick 8; put y at tick 12
+  after the update: pairs [10:x], x is good until 18
+  after put y: pairs [18:x], get x -> 2
+5. a pair left stale by a read (expire after access, 10 ticks)
+   put s at tick 0, get s at tick 8; put t at tick 12
+  after the read: pairs [10:s], s is good until 18
+  after put t: pairs [18:s, 22:t], get s -> 1
+VERDICT: PASS  4 rules, 5 meetings: never promoted, never kept past a live entry, pairs repaired

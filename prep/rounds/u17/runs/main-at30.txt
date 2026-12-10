@@ -1,0 +1,9 @@
+  ok   1 a page not in memory is null
+  ok   1 what was opened is what a visit returns
+  ok   2 full: news was not looked at for longest, and left [mail, shop]
+  ok   3 an open of a kept url replaces the page and drops nobody [shop, mail]
+  ok   6 urls() names the next to be dropped first [shop, mail]
+  ok   5 a limit of 0 is refused
+  ok   5 a null url is refused, and nothing changed [shop, mail]
+  4 is not shown by a demo: it is the map and the linked list, said aloud
+VERDICT: PASS  7 of 7 lines of the audit hold

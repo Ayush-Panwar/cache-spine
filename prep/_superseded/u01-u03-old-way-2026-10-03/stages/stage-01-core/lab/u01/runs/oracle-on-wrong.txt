@@ -1,0 +1,5 @@
+edge  capacity zero is refused: ok
+edge  null is refused and changes nothing: ok
+broken in edge "a full cache loses exactly one" after put(4, 40)
+  I1 broken: the map holds [1, 2, 3, 4] and the list holds [4, 3, 2]
+VERDICT: FAIL edge "a full cache loses exactly one" after put(4, 40)

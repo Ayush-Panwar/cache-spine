@@ -1,0 +1,6 @@
+put a=1, put b=2      keys [a, b]
+get a -> 1            keys [b, a]
+put c=3               keys [a, c]
+put a=10              keys [c, a]
+capacity 2, most entries held at once: 2
+VERDICT: PASS  step 6 gives the same order and never held more than 2 entries at capacity 2

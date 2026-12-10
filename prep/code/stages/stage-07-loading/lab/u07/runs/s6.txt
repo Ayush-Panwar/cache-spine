@@ -1,0 +1,10 @@
+step 5's cache: the loader for k asks the cache for k
+  get k ended in: StackOverflowError
+  the loader was entered more than 100 times: yes
+  loads still registered: [k]
+this step's cache: the same loader
+  get k ended in: load failed: k (cause: the loader for k asked the cache for k)
+  loader calls: 1; failures counted: 1; loads still registered: []
+this step's cache: a loader that asks for another key
+  get order -> an order of Ada; the cache holds [customer, order]; loads counted: 2
+VERDICT: PASS  its own key: a stack overflow before, a named failure after; another key loads

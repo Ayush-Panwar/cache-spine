@@ -1,0 +1,11 @@
+step 1  a map alone, limit 3, four pushes
+  holds 4 ids: [1, 2, 3, 4]
+  nothing in a map says which id should leave
+step 2  a map, and a search for the smallest id; limit 100, 1000 pushes
+  ids looked at to find the one that leaves: 90000
+  per push once full: 100
+step 3  the cache, rule FIFO; the same 1000 pushes
+  ids looked at to find the one that leaves: 0 (it is the cold end of the list)
+  holds the same 100 ids as step 2: true
+  ids dropped, each told to a listener: 900, smallest first: true
+VERDICT: PASS  step 2 looked at 90000 ids, step 3 at 0, and both keep the same 100

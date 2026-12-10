@@ -1,0 +1,16 @@
+{
+ "by": "lab/u10/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Each box is a node: its key, and after it what it costs to compute again; 'parent' marks an entry that a live entry is computed from. The entry of GREATEST impact is on the left, the one that leaves first on the right. The capacity is 3. Under the boxes are the keys the map holds.",
+ "frames": [
+  {"op": "put base, cost 1", "result": "", "list": [{"key": "base", "value": "1", "mark": "new"}], "index": ["base"]},
+  {"op": "put report, cost 50", "result": "", "list": [{"key": "report", "value": "50", "mark": "new"}, {"key": "base", "value": "1"}], "index": ["base", "report"]},
+  {"op": "report is computed from base", "result": "", "list": [{"key": "base", "value": "1, parent"}, {"key": "report", "value": "50"}], "index": ["base", "report"]},
+  {"op": "put mid, cost 10", "result": "", "list": [{"key": "base", "value": "1, parent"}, {"key": "report", "value": "50"}, {"key": "mid", "value": "10", "mark": "new"}], "index": ["base", "mid", "report"]},
+  {"op": "put new, cost 5", "result": "", "evicted": "mid", "list": [{"key": "base", "value": "1, parent"}, {"key": "report", "value": "50"}, {"key": "new", "value": "5", "mark": "new"}], "index": ["base", "new", "report"]},
+  {"op": "get base", "result": "a hit", "list": [{"key": "base", "value": "1, parent", "mark": "moved"}, {"key": "report", "value": "50"}, {"key": "new", "value": "5"}], "index": ["base", "new", "report"]},
+  {"op": "put x, cost 20", "result": "", "evicted": "new", "list": [{"key": "base", "value": "1, parent"}, {"key": "report", "value": "50"}, {"key": "x", "value": "20", "mark": "new"}], "index": ["base", "report", "x"]},
+  {"op": "put y, cost 2", "result": "", "evicted": "x", "list": [{"key": "base", "value": "1, parent"}, {"key": "report", "value": "50"}, {"key": "y", "value": "2", "mark": "new"}], "index": ["base", "report", "y"]}
+ ]
+}

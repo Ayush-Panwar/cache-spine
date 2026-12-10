@@ -1,0 +1,13 @@
+  ok  a miss reads the store, a hit does not
+  ok  a value read from the store is not written back
+  ok  write-through: the row is there when put returns; remove deletes it
+  ok  every writer reaches the store, not only put
+  ok  invalidate drops the entry from the cache only, told once
+  ok  invalidateAll empties the cache and leaves every row
+  ok  write-behind: nothing until the batch is full, and flush empties the queue
+  ok  an entry evicted while its write is waiting is not lost
+  ok  a remove that is waiting is seen by the next read
+  ok  a write the store refuses: the put throws, the entry leaves, the next write gets through
+  ok  the cache's lock is free while the store is being called
+  ok  two writers: the store ends with the value the cache holds
+VERDICT: PASS  12 of 12 checks

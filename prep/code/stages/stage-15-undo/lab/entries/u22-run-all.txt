@@ -1,0 +1,24 @@
+VERDICT: PASS  with no getAsOf in the cache the checks do not compile: the rep starts here
+VERDICT: PASS  8 of 8 checks
+VERDICT: PASS  unit twenty-one's stage does not compile against the checks: no undo, no redo
+VERDICT: PASS  18 of 18 checks
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 306000, checks 126030, failures 0
+VERDICT: PASS  no undo in the session; applying what applyAll returned put x back to 2
+VERDICT: PASS  one undo each for a SET, a DELETE and a deadline; a second undo in a row: false
+VERDICT: PASS  the first undo left x at write 3, the second was refused: conflict on x
+VERDICT: PASS  3 undos in a row applied; x went back to write 2, then write 1, then absent
+VERDICT: PASS  2 undos and 2 redos applied; and a redo survived a new write: total = 20
+VERDICT: PASS  redo after a write: false; 1 undo took back 3 writes; an undo broke a transaction
+VERDICT: PASS  20 lines; undo and redo refused inside the transaction, and x = 2 at the end
+VERDICT: PASS  5 step-1 files are unit twenty-one's but for the package line
+VERDICT: PASS  13 of 13 earlier entry files print, byte for byte, what they printed before
+VERDICT: PASS  14 frames; 5 commands made by ann, 1 redo with nothing to redo, 1 undo refused
+VERDICT: PASS  UndoMain: 8 headings, 2 undos refused for a conflict, 1 redo with nothing to redo
+VERDICT: PASS  the inverse kept an expired value alive and erased another client's write
+VERDICT: PASS  an undo of an evicted entry was refused; an undo that put k back evicted 1 entry
+VERDICT: PASS  3 values pushed out by undo and redo, each told once; a refused undo told nobody
+VERDICT: PASS  t came back with its old deadline, tick 10; u, undone past its own, stayed gone
+VERDICT: PASS  ann's undo was refused 2 times; after bob's own undo, ann's 2 undos applied
+VERDICT: PASS  6000 undos and redos on own keys from 4 threads, 0 wrong reads
+VERDICT: PASS  undo and redo refused in a transaction; a dropped or refused one put 0 on a pile

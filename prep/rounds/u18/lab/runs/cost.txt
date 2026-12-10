@@ -1,0 +1,13 @@
+The model answer, part by part, each against the part before it.
+(lab/record.js: a line diff of the .java files, and javap -p of the compiled classes)
+
+part    lines  added  rewritten  removed  new files  declarations  of the part before,
+                                                                  changed or gone
+part1     48     48          0        0          2            10         0
+part2     65     17          0        0          0            12         0
+part3    124     59          3        0          0            21         0
+part4    166     42          3        0          1            31         0
+
+parts 2 to 4 together: 6 lines rewritten, 0 lines removed,
+0 declarations changed or gone
+VERDICT: PASS  no part changed the name, type or signature of anything an earlier part had

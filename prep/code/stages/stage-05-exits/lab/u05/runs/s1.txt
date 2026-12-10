@@ -1,0 +1,12 @@
+the cache of the previous stage, capacity 2
+  put a, put b, put c           holds [b, c]
+  put t, to live 5 ticks        holds [c, t]
+  5 ticks pass, get t -> null    holds [c]
+  put u, 5 ticks pass, sweep -> 1 holds [c]
+  new keys stored 5, still held 1, so 4 entries left
+  the caller was told of: 0 (there is nothing to tell it with)
+  places in its Cache.java that take an entry out of the map: 3
+step 1: a listener, called where an entry is evicted
+  the same operations; the listener heard [a=1, b=2]
+  entries that left: 4, told: 2
+VERDICT: PASS  4 left: 2 evictions told, 2 expiries not; 3 places remove by hand

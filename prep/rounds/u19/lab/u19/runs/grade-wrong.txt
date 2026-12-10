@@ -1,0 +1,25 @@
+The oracle on the model answer with models/DependencyGraph.java replaced by
+lab/u19/wrong/models/DependencyGraph.java (its cycle test looks one edge up):
+  | The oracle: one block per requirement line, through the public methods only.
+  |   R1  an LRU cache: a miss is null; a read and an update are uses
+  |       PASS
+  |   R2  a dependency needs both entries in the cache
+  |       PASS
+  |   R3  a cycle is refused and nothing changes; a diamond is not a cycle
+  |       FAIL  c depends on b, b on a; addDependency(a, c): accepted; it must be refused
+  |   R4  order(key): all that is computed from key, parents first
+  |       PASS
+  |   R5  a value changes: what was computed from it leaves; it stays
+  |       PASS
+  |   R6  an entry that leaves takes its dependents and its edges
+  |       PASS
+  |   R7  random operations against a model, four seeds
+  |       FAIL  seed 13, operation 4630: addDependency(k0, k11): accepted; it must be refused
+  | The follow-up, asked late in the hour (reported, not part of the verdict):
+  |   F1  skipParents: an entry with live dependents is not the victim
+  |       PASS
+  |   F2  random operations against a model, two seeds
+  |       PASS
+  | operations in R7: 14630
+  | VERDICT: FAIL  5 of 7 requirement lines; follow-up 2 of 2
+VERDICT: PASS  the oracle refused the wrong version, at R3

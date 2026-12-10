@@ -1,0 +1,55 @@
+the grader, part 4, on lab/wrong/part4:
+  | part 1, run again:
+  | ok    1.1  a key that was never set reads as null
+  | ok    1.2  set, then get, returns the value
+  | ok    1.3  set on a held key replaces its value and touches no other key
+  | ok    1.4  delete of a held key returns true, and the key reads as null
+  | ok    1.5  delete of a key that is not there returns false
+  | ok    1.6  a deleted key can be set again
+  | ok    1.7  a null key or a null value is refused, and nothing changes
+  | ok    1.8  20,000 seeded operations agree with a plain map
+  | part 2, run again:
+  | ok    2.1  scan returns the keys that start with the prefix, smallest first
+  | ok    2.2  the empty prefix returns every key
+  | ok    2.3  no key matches: an empty list, not null
+  | ok    2.4  a deleted key leaves the scan; a key set twice is listed once
+  | ok    2.5  a whole key is a prefix of itself; a longer prefix does not match
+  | ok    2.6  the order is String order: an upper-case key sorts before lower
+  | ok    2.7  a null prefix is refused
+  | ok    2.8  the list is the caller's: changing it changes nothing in the store
+  | ok    2.9  20,000 seeded operations agree with a sorted map
+  | part 3, run again:
+  | ok    3.1  a key with a time to live reads until its deadline, and not at it
+  | ok    3.2  an expired key is not there: scan leaves it out, delete says false
+  | ok    3.3  a plain set never expires, and takes the deadline off a key
+  | ok    3.4  a set with a time to live counts from that set, not from the first
+  | ok    3.5  a time to live of 0 or less is refused, and nothing changes
+  | ok    3.6  getAsOf: null before the first set; an old value after an overwrite
+  | ok    3.7  getAsOf sees a delete: the value before it, null from it on
+  | ok    3.8  getAsOf knows a deadline passed, though nothing was written then
+  | ok    3.9  two writes in one tick: the later one is the value of that tick
+  | ok    3.10 scanAsOf is the whole store as it was at that tick
+  | ok    3.11 20,000 seeded operations, the clock moving, agree with a log
+  | part 4:
+  | ok    4.1  nothing to undo, nothing to redo: both return false
+  | ok    4.2  undo of the set of a new key takes the key out; redo puts it back
+  | ok    4.3  undo of an overwrite puts the old value back
+  | ok    4.4  undo of a delete puts the key back, for get and for scan
+  | ok    4.5  a new change after an undo leaves nothing to redo
+  | ok    4.6  a delete that found nothing is not a change: undo skips it
+  | FAIL  4.7  undo of an overwrite brings the old deadline back with the value
+  |         -> get(a) at tick 10 was 1
+  |            expected null
+  | FAIL  4.8  undo of a delete, after the deadline passed: true, and still gone
+  |         -> get(a) was 1
+  |            expected null
+  | ok    4.9  three changes come back in reverse order, and go again in order
+  | FAIL  4.10 redo keeps the deadline the change first had
+  |         -> get(a) at tick 10 was 1
+  |            expected null
+  | ok    4.11 an undo is a change at the tick it is made: the past stays as it was
+  | FAIL  4.12 20,000 seeded operations agree with a pile of whole copies
+  |         -> operation 68 at tick 7: scan("") was [ab, abc, ba]
+  |            expected [ab, abc]
+  | VERDICT: FAIL  part 4: 4 of 40 lines do not hold, 0 of them in an earlier part
+VERDICT: PASS  the grader refused this answer: 4 of 40 requirement lines did not hold

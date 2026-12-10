@@ -1,0 +1,11 @@
+capacity 3
+operation    answer     evicted    coldest 1st  size
+put(1, A)    new key    -          [1]          1
+put(2, B)    new key    -          [1, 2]       2
+put(3, C)    new key    -          [1, 2, 3]    3
+get(1)       A          -          [2, 3, 1]    3
+put(3, C2)   update     -          [2, 1, 3]    3
+get(2)       B          -          [1, 3, 2]    3
+put(4, D)    new key    1          [3, 2, 4]    3
+
+VERDICT: PASS the index and the rule agreed after all 7 operations

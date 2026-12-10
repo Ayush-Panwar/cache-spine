@@ -1,0 +1,11 @@
+three levels: a read costs 1, 4, 16 and a write 2, 8, 32
+  put a                  time 2: one write of L1
+  put c, L1 is full      time 10: a write of L1 and, for its victim, a write of L2
+  get e, which is in L1  time 1: one read
+  get a, which is in L3  time 63: reads of 1, 4 and 16, then writes of 2, 8 and 32 as a moves
+        up and two victims move down
+per level: filled / capacity, and the average time of the last 5 reads and writes
+  L1  2/2  avg read 1.00  avg write 2.00
+  L2  2/2  avg read 4.00  avg write 8.00
+  L3  1/2  avg read 16.00  avg write 32.00
+VERDICT: PASS  times 2, 10, 1 and 63; 3 levels reported

@@ -1,0 +1,5 @@
+new Cache(2); put a, b, c      keys [b, c]
+  get a -> null                 it was evicted, and nothing else had it
+the process starts again        keys []
+  get c -> null                 the newest write is gone too
+VERDICT: PASS  3 values written, 2 readable, 0 after a restart: the cache is the only copy

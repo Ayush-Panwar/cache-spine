@@ -1,0 +1,6 @@
+Absorb.java:7: error: cannot find symbol
+Absorb.java:28: error: cannot find symbol
+Absorb.java:29: error: cannot find symbol
+3 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  no PriorityPolicy yet, so the checks do not compile: the rep starts here

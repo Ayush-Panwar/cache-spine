@@ -1,0 +1,12 @@
+the core, through new TabKeeper(limit)
+  ok       1 a page that is not in memory is null
+  ok       1 what was opened is what a visit returns
+  ok       2 a new url into a full keeper drops the tab not looked at for longest
+  ok       3 a visit is a look
+  ok       3 an open of a kept url replaces the page, is a look, drops nobody
+  ok       4 no call walks the tabs: 200,000 calls at a limit of 50,000 inside two seconds
+  ok       5 a limit below 1 is refused
+  ok       5 a null url and a null page are refused, and nothing changes
+  ok       6 urls() lists the next to be dropped first
+  ok       1-3, 6 20,000 seeded calls agree with a model at every step
+VERDICT: PASS  10 of 10 requirement checks hold

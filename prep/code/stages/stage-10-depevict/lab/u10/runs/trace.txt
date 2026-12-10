@@ -1,0 +1,28 @@
+cascade
+  put base, cost 1             [base]                 
+  put report, cost 50          [base, report]         
+  report is computed from base [base, report]         
+  put mid, cost 10             [base, report, mid]    
+  put new, cost 5              [mid, new]             left: [base, report (with it)]
+  get base                     [mid, new]             
+  put x, cost 20               [mid, new, x]          
+  put y, cost 2                [new, x, y]            left: [mid]
+skip
+  put base, cost 1             [base]                 
+  put report, cost 50          [base, report]         
+  report is computed from base [base, report]         
+  put mid, cost 10             [base, report, mid]    
+  put new, cost 5              [base, mid, new]       left: [report]
+  get base                     [mid, new, base]       
+  put x, cost 20               [new, base, x]         left: [mid]
+  put y, cost 2                [base, x, y]           left: [new]
+least
+  put base, cost 1             [base]                 
+  put report, cost 50          [base, report]         
+  report is computed from base [report, base]         
+  put mid, cost 10             [mid, report, base]    
+  put new, cost 5              [new, report, base]    left: [mid]
+  get base                     [new, report, base]    
+  put x, cost 20               [x, report, base]      left: [new]
+  put y, cost 2                [y, report, base]      left: [x]
+VERDICT: PASS  24 frames; evicted + went with it: 2+1 cascade, 3+0 skip, 3+0 least impact

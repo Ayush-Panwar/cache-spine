@@ -1,0 +1,10 @@
+step 2: one way out, and the cause
+  put a, put b, put c           heard [EVICTED a=1]
+  put t, to live 5 ticks        heard [EVICTED a=1, EVICTED b=2]
+  5 ticks pass, get t           heard so far 3
+  put u, 5 ticks pass, sweep    heard so far 4
+  all of it: [EVICTED a=1, EVICTED b=2, EXPIRED t=9, EXPIRED u=9]
+  entries that left: 4, told: 4
+  places in Cache.java that take an entry out of the map: 1
+  calls to exit(node, cause): 3
+VERDICT: PASS  4 left, 4 told, each once with its cause; 1 place removes, 3 call it

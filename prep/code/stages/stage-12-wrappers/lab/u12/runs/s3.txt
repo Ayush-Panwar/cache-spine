@@ -1,0 +1,9 @@
+CacheBuilder.pinning(), then the rule is changed
+  pin a, setPolicy, put c   coldest first [a, c]   pinned [a]   sheet []
+no pinning(): pin is refused, not ignored
+  pin a threw: this cache was built without pinning
+a budget of 10 bytes; a weighs 8 and is pinned
+  before                [a] weight 8
+  put b, 5 bytes        [a] weight 8   rejected 1   heard []
+  put b, 2 bytes        [a, b] weight 10   rejected 1
+VERDICT: PASS  the pin outlived setPolicy; pin without pinning() threw; a put of 5 bytes refused

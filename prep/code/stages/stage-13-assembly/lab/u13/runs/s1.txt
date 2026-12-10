@@ -1,0 +1,11 @@
+unit twelve's builder, four configurations that mean nothing
+  writeBehind(3), no store: built
+      put a, put b, flush -> keys [a, b], queued for the store 0
+  recomputeDependents(), no loader: built
+      total depends on price; put price again -> keys [price]   total: dropped
+  rememberAbsent(5), no loader: built
+      get none, get none -> keys [], misses 2   nothing was remembered
+  pinning(), no capacity: built
+      put a, pin a, 1000 more puts -> pin said true, size 1001, evicted 0
+built 4 of 4; told the caller nothing in 4 of 4
+VERDICT: PASS  all 4 meaningless configurations were built, and none said a word

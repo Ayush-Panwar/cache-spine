@@ -1,0 +1,8 @@
+PASS  check 1  a get returns what was put, and a miss is null
+PASS  check 2  a put into a full cache evicts the least recently used key
+PASS  check 3  a put of a key already there is a use, and evicts nobody
+PASS  check 4  capacity 1 works
+PASS  check 5  a capacity below 1 is refused
+PASS  check 6  a null key and a null value are refused, and change nothing
+PASS  check 7  18000 random operations agree with a LinkedHashMap model
+VERDICT: PASS  7 of 7 checks

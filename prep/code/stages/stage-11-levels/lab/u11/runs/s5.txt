@@ -1,0 +1,8 @@
+up to three levels of two entries each; five puts
+  L1 [d, e] L2 [b, c] L3 [a]
+  get a -> A
+  L1 [e, a] L2 [c, d] L3 [b]
+two more puts: seven keys written, six slots
+  L1 [f, g] L2 [e, a] L3 [c, d]
+  get b -> null: it left the bottom level, and this cache has nobody to tell
+VERDICT: PASS  a moved from L3 to L1 on a hit; 1 entry left the levels, 0 told

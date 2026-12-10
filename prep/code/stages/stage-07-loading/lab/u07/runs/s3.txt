@@ -1,0 +1,7 @@
+step 2's cache: 8 threads miss the same key at the same moment
+  loader calls: 8, threads answered "loaded": 8
+this step's cache: the same 8 threads
+  while they wait, loads in flight: [k]
+  loader calls: 1, threads answered "loaded": 8
+  afterwards, loads in flight: []; get k again -> loaded, loader calls: 1
+VERDICT: PASS  8 threads, one key: 8 loader calls before, 1 after, and all 8 answered both times

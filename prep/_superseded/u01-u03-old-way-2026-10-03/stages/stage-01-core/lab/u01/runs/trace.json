@@ -1,0 +1,33 @@
+{
+ "indexLabel": "map",
+ "legend": "Boxes are entries in the list, hottest on the left, between the two sentinels. Below them are the keys the map holds. Capacity is 3.",
+ "frames": [
+  {"op": "put(A, 1)", "result": "", "evicted": "",
+   "list": [{"key": "A", "value": "1", "mark": "new"}],
+   "index": ["A"]},
+  {"op": "put(B, 2)", "result": "", "evicted": "",
+   "list": [{"key": "B", "value": "2", "mark": "new"}, {"key": "A", "value": "1", "mark": ""}],
+   "index": ["A", "B"]},
+  {"op": "put(C, 3)", "result": "", "evicted": "",
+   "list": [{"key": "C", "value": "3", "mark": "new"}, {"key": "B", "value": "2", "mark": ""}, {"key": "A", "value": "1", "mark": ""}],
+   "index": ["A", "B", "C"]},
+  {"op": "get(A)", "result": "1", "evicted": "",
+   "list": [{"key": "A", "value": "1", "mark": "moved"}, {"key": "C", "value": "3", "mark": ""}, {"key": "B", "value": "2", "mark": ""}],
+   "index": ["A", "B", "C"]},
+  {"op": "put(D, 4)", "result": "", "evicted": "B",
+   "list": [{"key": "D", "value": "4", "mark": "new"}, {"key": "A", "value": "1", "mark": ""}, {"key": "C", "value": "3", "mark": ""}],
+   "index": ["A", "C", "D"]},
+  {"op": "get(B)", "result": "null, a miss", "evicted": "",
+   "list": [{"key": "D", "value": "4", "mark": ""}, {"key": "A", "value": "1", "mark": ""}, {"key": "C", "value": "3", "mark": ""}],
+   "index": ["A", "C", "D"]},
+  {"op": "put(C, 30)", "result": "", "evicted": "",
+   "list": [{"key": "C", "value": "30", "mark": "moved"}, {"key": "D", "value": "4", "mark": ""}, {"key": "A", "value": "1", "mark": ""}],
+   "index": ["A", "C", "D"]},
+  {"op": "put(E, 5)", "result": "", "evicted": "A",
+   "list": [{"key": "E", "value": "5", "mark": "new"}, {"key": "C", "value": "30", "mark": ""}, {"key": "D", "value": "4", "mark": ""}],
+   "index": ["C", "D", "E"]},
+  {"op": "get(D)", "result": "4", "evicted": "",
+   "list": [{"key": "D", "value": "4", "mark": "moved"}, {"key": "E", "value": "5", "mark": ""}, {"key": "C", "value": "30", "mark": ""}],
+   "index": ["C", "D", "E"]}
+ ]
+}

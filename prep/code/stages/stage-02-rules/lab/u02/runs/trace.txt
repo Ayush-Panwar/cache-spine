@@ -1,0 +1,5 @@
+LRU: VERDICT: PASS  7 frames, 2 evictions (b, then c)
+LFU: VERDICT: PASS  7 frames, 2 evictions (b, then d)
+FIFO: VERDICT: PASS  7 frames, 2 evictions (a, then b)
+CLOCK: VERDICT: PASS  7 frames, 2 evictions (b, then a)
+VERDICT: PASS  4 recordings of 7 frames each

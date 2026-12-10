@@ -1,0 +1,10 @@
+capacity 2. What the cache says to its rule, per call:
+  put a=1    onInsert(a)
+  put b=2    onInsert(b)
+  get a      onAccess(a)
+  get z      nothing (a miss)
+  put a=10   onAccess(a) (an update)
+  put c=3    coldFirst(), onRemove(b), onInsert(c)
+new Cache(2)                  keys [a, c]
+new Cache(2, new LruPolicy()) keys [a, c]
+VERDICT: PASS  both constructors give the same cache; the rule was told of 1 removal: b

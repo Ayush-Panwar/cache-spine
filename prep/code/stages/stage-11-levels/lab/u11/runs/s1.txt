@@ -1,0 +1,4 @@
+one cache, two slots, three puts
+  keys [b, c]   told: [EVICTED a=A]
+  get a -> null: whoever wants a pays for it again, in full
+VERDICT: PASS  1 entry evicted, and the read of it afterwards is a miss

@@ -1,0 +1,15 @@
+capacity 3; put A, B, C      size 3
+get(A) -> 1                   A was just used
+put D                        size 3
+get(B) -> null
+get(C) -> 3
+get(A) -> 1
+get(D) -> 4
+the key that left:       B
+
+entries   reads   links written   per read
+1000      1000    6000            6
+10000     1000    6000            6
+100000    1000    6000            6
+
+VERDICT: PASS the least recently used key left (B); a read wrote 6 links at every size

@@ -1,0 +1,6 @@
+capacity 3; put A, B, C; get(B); get(A); put D; put E
+rule     left for D   left for E
+lru      C            B
+clock    C            A
+
+VERDICT: PASS both let C go first; then lru let B go and clock let A go

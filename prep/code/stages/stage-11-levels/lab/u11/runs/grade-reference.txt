@@ -1,0 +1,14 @@
+  ok  it starts with one level
+  ok  a full level hands its victim down, and the last level grows
+  ok  a move down is not an exit
+  ok  a hit lower down moves the entry to L1
+  ok  a get says what it cost
+  ok  an entry that leaves the last level is told, once
+  ok  a write of a key held lower down leaves one copy
+  ok  a delete finds the key in any level
+  ok  a deadline travels with the entry, down and up
+  ok  a dependency holds across levels
+  ok  an edge to a key in no level is refused
+  ok  only a miss at every level loads, once
+  ok  each level reports how full it is and its average times
+VERDICT: PASS  13 of 13 checks

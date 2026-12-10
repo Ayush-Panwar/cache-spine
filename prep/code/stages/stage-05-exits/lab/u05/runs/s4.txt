@@ -1,0 +1,11 @@
+step 3's cache
+  put a=1, put a=2: the value 1 is gone; heard []
+  has a method remove: false, clear: false
+step 4: REPLACED, REMOVED, CLEARED
+  put a=1, put a=2: heard [REPLACED a=1]
+  remove a -> 2: heard [REMOVED a=2]
+  remove a again -> null: heard []
+  put t to live 5, 5 ticks pass, remove t -> null: heard [EXPIRED t=9]
+  put b, put c, clear: heard [CLEARED b=2, CLEARED c=3]
+  size after clear: 0
+VERDICT: PASS  5 causes heard, each exit once; an expired key is told EXPIRED, not REMOVED

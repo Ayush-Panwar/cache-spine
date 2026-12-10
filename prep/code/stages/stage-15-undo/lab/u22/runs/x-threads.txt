@@ -1,0 +1,6 @@
+4 threads, a session each, 500 rounds: SET, SET, undo, redo, undo on a key of its own,
+then SET and undo on one key they all share
+  reads of an own key that were not what the undo or redo should leave: 0
+  exceptions other than a conflict on the shared key: 0
+  own keys holding their last undone value at the end: 4 of 4
+VERDICT: PASS  6000 undos and redos on own keys from 4 threads, 0 wrong reads

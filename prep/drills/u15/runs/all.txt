@@ -1,0 +1,10 @@
+The seven cards in one tree (all/): each card's checks, then the invariant sheet.
+  c11-scan on all/:  PASS  14 of 14 checks
+  c12-count on all/:  PASS  15 of 15 checks
+  c13-asof on all/:  PASS  17 of 17 checks
+  c35-nth on all/:  PASS  19 of 19 checks
+  c36-querykey on all/:  PASS  13 of 13 checks
+  c37-subkeys on all/:  PASS  15 of 15 checks
+  c30-storage on all/:  PASS  14 of 14 checks
+  lab/oracle/RandomOps on all/:  PASS  seeds 6, operations 308400, checks 126460, failures 0
+VERDICT: PASS  seven cards on one tree: every card's checks pass and the sheet holds

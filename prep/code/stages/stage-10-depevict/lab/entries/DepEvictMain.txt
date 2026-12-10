@@ -1,0 +1,13 @@
+cascade (the default): evicting an entry takes what was computed from it
+  put new, full         keys [other, new]   [EVICTED base=1, DEPENDENCY derived=2]   one slot was needed, two came free
+skip: an entry others are computed from is not a victim
+  put new, full         keys [base, other, new]   base is the coldest and stays; derived left
+skip, and nothing may leave: the put is refused and changes nothing
+  child grows 5 -> 8    child = ccccc, weight 10, rejected 1   parent is protected, child is the entry being written
+least impact: the victim is the entry that costs least to compute again
+  LRU alone             keys [mid, cheap, new]   dear was the coldest
+  least impact          keys [new, mid, dear]   cheap cost 1 to lose
+impact counts what is computed from the entry
+  base costs 1, but report (50) is computed from it: impact 51. keys [new, report, base]   mid (10) left
+equal impacts: the rule's own order decides
+  every cost is 1, a was used last: keys [a, c]

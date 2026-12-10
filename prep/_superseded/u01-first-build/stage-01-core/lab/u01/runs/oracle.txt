@@ -1,0 +1,19 @@
+ok    edge  capacity 0 is refused
+ok    edge  a negative capacity is refused
+ok    edge  a miss returns null
+ok    edge  a null key is refused, on get and on put
+ok    edge  a null value is refused, and nothing changes
+ok    edge  capacity 1: each new key evicts the last
+ok    edge  the same key put twice is one entry
+ok    edge  an update on a full cache evicts nothing
+ok    edge  a get counts as a use
+ok    edge  an update counts as a use
+ok    seed 11  capacity 4  2000 operations
+ok    seed 12  capacity 5  2000 operations
+ok    seed 13  capacity 6  2000 operations
+ok    seed 14  capacity 7  2000 operations
+ok    seed 15  capacity 8  2000 operations
+ok    seed 16  capacity 1  2000 operations
+ok    seed 17  capacity 2  2000 operations
+ok    seed 18  capacity 3  2000 operations
+VERDICT: PASS 10 named edges and 16000 random operations; the sheet held after each

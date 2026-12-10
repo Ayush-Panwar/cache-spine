@@ -1,0 +1,13 @@
+Absorb.java:51: error: cannot find symbol
+Absorb.java:51: error: cannot find symbol
+Absorb.java:59: error: cannot find symbol
+Absorb.java:66: error: cannot find symbol
+Absorb.java:67: error: cannot find symbol
+Absorb.java:68: error: cannot find symbol
+Absorb.java:98: error: cannot find symbol
+Absorb.java:110: error: cannot find symbol
+Absorb.java:117: error: cannot find symbol
+Absorb.java:129: error: cannot find symbol
+10 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no pin in the stage the checks do not compile: the rep starts here

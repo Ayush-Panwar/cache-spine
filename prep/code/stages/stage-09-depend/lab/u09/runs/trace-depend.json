@@ -1,0 +1,23 @@
+{
+ "by": "lab/u09/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Each box is a node: its key, and after it its value. The one that leaves last is on the left, the one that leaves first on the right. Five slots. The line above the boxes ends with the edges the graph holds, each child with what it is computed from. Under the boxes are the keys the map holds.",
+ "frames": [
+  {"op": "put price=100", "result": "edges: none", "list": [{"key": "price", "value": "100", "mark": "new"}], "index": ["price"]},
+  {"op": "put tax=18", "result": "edges: none", "list": [{"key": "tax", "value": "18", "mark": "new"}, {"key": "price", "value": "100"}], "index": ["price", "tax"]},
+  {"op": "put total=118", "result": "edges: none", "list": [{"key": "total", "value": "118", "mark": "new"}, {"key": "tax", "value": "18"}, {"key": "price", "value": "100"}], "index": ["price", "tax", "total"]},
+  {"op": "put invoice=128", "result": "edges: none", "list": [{"key": "invoice", "value": "128", "mark": "new"}, {"key": "total", "value": "118"}, {"key": "tax", "value": "18"}, {"key": "price", "value": "100"}], "index": ["invoice", "price", "tax", "total"]},
+  {"op": "declare total from price, total from tax, invoice from total", "result": "edges: invoice from total; total from price and tax", "list": [{"key": "invoice", "value": "128"}, {"key": "total", "value": "118"}, {"key": "tax", "value": "18"}, {"key": "price", "value": "100"}], "index": ["invoice", "price", "tax", "total"]},
+  {"op": "declare price from invoice", "result": "refused: cycle: price would depend on invoice, which depends on price; edges: invoice from total; total from price and tax", "list": [{"key": "invoice", "value": "128"}, {"key": "total", "value": "118"}, {"key": "tax", "value": "18"}, {"key": "price", "value": "100"}], "index": ["invoice", "price", "tax", "total"]},
+  {"op": "get price", "result": "answered 100; edges: invoice from total; total from price and tax", "list": [{"key": "price", "value": "100", "mark": "moved"}, {"key": "invoice", "value": "128"}, {"key": "total", "value": "118"}, {"key": "tax", "value": "18"}], "index": ["invoice", "price", "tax", "total"]},
+  {"op": "put tax=20", "result": "edges: none", "evicted": "total (DEPENDENCY), invoice (DEPENDENCY)", "list": [{"key": "tax", "value": "20", "mark": "moved"}, {"key": "price", "value": "100"}], "index": ["price", "tax"]},
+  {"op": "put total=120", "result": "edges: none", "list": [{"key": "total", "value": "120", "mark": "new"}, {"key": "tax", "value": "20"}, {"key": "price", "value": "100"}], "index": ["price", "tax", "total"]},
+  {"op": "declare total from price, total from tax", "result": "edges: total from price and tax", "list": [{"key": "total", "value": "120"}, {"key": "tax", "value": "20"}, {"key": "price", "value": "100"}], "index": ["price", "tax", "total"]},
+  {"op": "put a=1", "result": "edges: total from price and tax", "list": [{"key": "a", "value": "1", "mark": "new"}, {"key": "total", "value": "120"}, {"key": "tax", "value": "20"}, {"key": "price", "value": "100"}], "index": ["a", "price", "tax", "total"]},
+  {"op": "put b=2", "result": "edges: total from price and tax", "list": [{"key": "b", "value": "2", "mark": "new"}, {"key": "a", "value": "1"}, {"key": "total", "value": "120"}, {"key": "tax", "value": "20"}, {"key": "price", "value": "100"}], "index": ["a", "b", "price", "tax", "total"]},
+  {"op": "put c=3", "result": "edges: none", "evicted": "price (EVICTED), total (DEPENDENCY)", "list": [{"key": "c", "value": "3", "mark": "new"}, {"key": "b", "value": "2"}, {"key": "a", "value": "1"}, {"key": "tax", "value": "20"}], "index": ["a", "b", "c", "tax"]},
+  {"op": "remove tax", "result": "edges: none", "evicted": "tax (REMOVED)", "list": [{"key": "c", "value": "3"}, {"key": "b", "value": "2"}, {"key": "a", "value": "1"}], "index": ["a", "b", "c"]}
+ ],
+ "verdict": "VERDICT: PASS  14 frames, 1 edge refused, 3 exits with the cause DEPENDENCY, 1 eviction"
+}

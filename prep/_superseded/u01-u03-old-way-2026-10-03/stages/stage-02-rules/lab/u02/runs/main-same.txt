@@ -1,0 +1,4 @@
+Main.java of this stage, run, against stage 1's recording of Main:
+  lines printed: 20
+  lines that differ: 0
+VERDICT: PASS the core demo prints what it printed in stage 1

@@ -1,0 +1,8 @@
+capacity 2: put a, put b, get a, get a, get b, put c
+  "LRU"    -> LruPolicy    evicted a
+  "LFU"    -> LfuPolicy    evicted b
+  "FIFO"   -> FifoPolicy   evicted a
+  "CLOCK"  -> ClockPolicy  evicted a
+  "lfu"    -> LfuPolicy    evicted b
+  "NEWEST" -> refused: no eviction rule named NEWEST
+VERDICT: PASS  5 names gave a rule, 1 name was refused

@@ -1,0 +1,11 @@
+one entry, t, to live 5 ticks; 5 ticks pass and nobody reads it
+  straight after the deadline: heard [], size 1, stats 0 left
+  then a put of another key, x
+    heard [EXPIRED t=9 on thread caller]
+  then a get of t itself (it returns null)
+    heard [EXPIRED t=9 on thread caller]
+  then a sweep called by the caller
+    heard [EXPIRED t=9 on thread caller]
+  then nothing from the caller; the cache was built with a sweeper
+    heard [EXPIRED t=9 on thread cache-sweeper]
+VERDICT: PASS  told once each time: 3 times on the caller's thread, 1 on the sweeper's

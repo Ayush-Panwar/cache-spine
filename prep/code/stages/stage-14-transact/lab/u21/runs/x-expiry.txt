@@ -1,0 +1,5 @@
+SET t at tick 0 to live 10, COMMIT at tick 6
+  tick 9: t = short   tick 10: t = null   the listener heard [EXPIRED t=short]
+SET late at tick 10 to live 5, COMMIT at tick 15
+  late = null   keys []   the listener heard []
+VERDICT: PASS  t lived 10 ticks from its SET; a write past its deadline never appeared

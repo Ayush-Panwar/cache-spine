@@ -1,0 +1,10 @@
+the deadline comes back as it was
+  tick 0: SET t v to live 10.  tick 4: DEL t, undo
+  tick 9: t = v     tick 10: t = null
+  the listener heard [REMOVED t=v, EXPIRED t=v]
+the deadline has passed by the time of the undo
+  tick 10: SET u v to live 5, DEL u   heard [REMOVED u=v]
+  tick 15: undo -> true    u = null    in the cache: false
+  heard since the undo: []
+  redo -> true             u = null
+VERDICT: PASS  t came back with its old deadline, tick 10; u, undone past its own, stayed gone

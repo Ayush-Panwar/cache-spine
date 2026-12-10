@@ -1,0 +1,12 @@
+step 6's cache: the loader finds nothing for ghost
+  3 gets of ghost: loader calls 3, stored 0
+this step's cache, nothing new set
+  3 gets of ghost: loader calls 3, stored 0
+this step's cache, rememberAbsent(10)
+  3 gets of ghost: loader calls 1, each returned null
+  containsKey ghost -> false; replace ghost -> false; peek ghost -> null
+  size 1; hits 2, misses 1
+  9 ticks later, get ghost: loader calls 1
+  1 tick more,   get ghost: loader calls 2
+  putIfAbsent ghost=real -> null; get ghost -> real; containsKey -> true; loader calls 2
+VERDICT: PASS  3 gets of a missing key: 3 loader calls before, 1 remembered, 2 after 10 ticks

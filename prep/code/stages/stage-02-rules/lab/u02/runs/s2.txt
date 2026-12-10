@@ -1,0 +1,7 @@
+capacity 8, 24 keys, 10000 random operations (5028 gets, 4972 puts)
+  unit one's cache: the list inside the cache
+  this step's cache: the list inside LruPolicy
+  same answer, same keys(), same size after 10000 of 10000
+lines of unit one's Cache that name the list: 8 (the field, and 7 calls)
+lines of this step's Cache that name the list: 0; that name the rule: 8
+VERDICT: PASS  8 lines rewritten; 10000 of 10000 operations agree with unit one's cache

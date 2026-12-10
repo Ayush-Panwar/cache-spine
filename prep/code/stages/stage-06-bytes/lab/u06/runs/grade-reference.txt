@@ -1,0 +1,11 @@
+  ok  1 no weigher: new Cache(n) counts entries (20,000 operations against a LinkedHashMap)
+  ok  2 one put makes as much room as it needs: two entries leave
+  ok  3 every one of those exits is told, once, coldest first
+  ok  4 a value heavier than the whole budget is refused and nothing changes
+  ok  5 an update that grows the coldest entry evicts the others, never itself
+  ok  6 an update that shrinks gives its bytes back
+  ok  7 a put the rule cannot make room for is refused with the cache as it was
+  ok  8 the same for an update that grows: refused, the old value stays
+  ok  9 the expired give their bytes back before a live entry is evicted
+  ok  10 20,000 random operations: never over the budget, and a refused put changes nothing
+VERDICT: PASS  10 of 10 checks

@@ -1,0 +1,11 @@
+wanted: capacity 3, every entry good for 10 ticks. Four puts, then 3 ticks pass.
+  step 6   new Cache<>(10, rule, clock, 3, policy): it compiled
+           size 4, and at tick 3 get k4 -> null
+  step 7   capacity(3).clock(clock).expireAfterWrite(10)
+           size 3, and at tick 3 get k4 -> v
+the constructors of unit one and unit two, on step 7's cache
+  new Cache<>(2) keys [a, c]   new Cache<>(2, new LruPolicy<>()) keys [a, c]
+one builder, two caches, the rule given by name
+  first keys [a, b]   second keys [x]   each has a rule of its own
+  policy("NEWEST")   refused: no eviction rule named NEWEST   before build() was called
+VERDICT: PASS  two swapped numbers compiled: size 4, dead at tick 3; the builder: size 3, alive

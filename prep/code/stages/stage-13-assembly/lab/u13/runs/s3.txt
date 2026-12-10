@@ -1,0 +1,9 @@
+no registry: each place builds its own
+  login put u1; profile get u1 -> null   two caches, one name in the programmer's head
+look, then put: one caller at a time
+  two requests for users, the same cache: true
+look, then put: two callers arrive together
+  while the first caller was configuring, the second caller: TERMINATED
+  configurations run: 2   caches built for one name: 2
+  the second caller put u1 into its cache; a later request for users reads u1 -> null
+VERDICT: PASS  look-then-put built 2 caches for one name; the second caller's write is lost

@@ -1,0 +1,618 @@
+{
+ "ends": false,
+ "ordered": false,
+ "indexLabel": "strategy classes never opened since they were written",
+ "legend": "Each box is a product class this stage opened, with the lines it added. Below: the strategy classes no stage has opened since the one that wrote them. A class drops out of that row the first time a stage opens it.",
+ "frames": [
+  {
+   "op": "stage 2: rules",
+   "result": "6 new, 4 opened",
+   "list": [
+    {
+     "key": "Audit",
+     "value": "+0",
+     "note": "1 rewritten"
+    },
+    {
+     "key": "Node",
+     "value": "+3",
+     "note": "1 rewritten"
+    },
+    {
+     "key": "NodeList",
+     "value": "+11",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+21",
+     "note": "8 rewritten"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "EvictionPolicy",
+    "FifoPolicy",
+    "LfuPolicy",
+    "LruPolicy",
+    "Policies"
+   ]
+  },
+  {
+   "op": "stage 3: expiry",
+   "result": "7 new, 3 opened",
+   "list": [
+    {
+     "key": "Audit",
+     "value": "+7",
+     "note": "added to"
+    },
+    {
+     "key": "Node",
+     "value": "+2",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+85",
+     "note": "6 rewritten"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "EvictionPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LfuPolicy",
+    "LruPolicy",
+    "Policies"
+   ]
+  },
+  {
+   "op": "stage 4: threads",
+   "result": "0 new, 2 opened",
+   "list": [
+    {
+     "key": "Cache",
+     "value": "+181",
+     "note": "8 rewritten"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+7",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "EvictionPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LfuPolicy",
+    "LruPolicy",
+    "Policies"
+   ]
+  },
+  {
+   "op": "stage 5: exits",
+   "result": "4 new, 3 opened",
+   "list": [
+    {
+     "key": "Audit",
+     "value": "+3",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+144",
+     "note": "3 rewritten"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+7",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "EvictionPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LfuPolicy",
+    "LruPolicy",
+    "Policies",
+    "RemovalListener"
+   ]
+  },
+  {
+   "op": "stage 6: bytes",
+   "result": "1 new, 5 opened",
+   "list": [
+    {
+     "key": "Audit",
+     "value": "+2",
+     "note": "added to"
+    },
+    {
+     "key": "CacheStats",
+     "value": "+2",
+     "note": "added to"
+    },
+    {
+     "key": "Node",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+39",
+     "note": "2 rewritten"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+11",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "EvictionPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LfuPolicy",
+    "LruPolicy",
+    "Policies",
+    "RemovalListener",
+    "Weigher"
+   ]
+  },
+  {
+   "op": "stage 7: loading",
+   "result": "2 new, 5 opened",
+   "list": [
+    {
+     "key": "Audit",
+     "value": "+3",
+     "note": "added to"
+    },
+    {
+     "key": "CacheStats",
+     "value": "+4",
+     "note": "added to"
+    },
+    {
+     "key": "Node",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+86",
+     "note": "4 rewritten"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+14",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "EvictionPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "Policies",
+    "RemovalListener",
+    "Weigher"
+   ]
+  },
+  {
+   "op": "stage 8: store",
+   "result": "6 new, 6 opened",
+   "list": [
+    {
+     "key": "Audit",
+     "value": "+3",
+     "note": "added to"
+    },
+    {
+     "key": "CacheStats",
+     "value": "+2",
+     "note": "added to"
+    },
+    {
+     "key": "Node",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "RemovalCause",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+133",
+     "note": "1 rewritten"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+26",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "EvictionPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "Policies",
+    "RemovalListener",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  },
+  {
+   "op": "stage 9: depend",
+   "result": "1 new, 4 opened",
+   "list": [
+    {
+     "key": "Audit",
+     "value": "+2",
+     "note": "added to"
+    },
+    {
+     "key": "RemovalCause",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+112",
+     "note": "3 rewritten"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+10",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "EvictionPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "Policies",
+    "RemovalListener",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  },
+  {
+   "op": "stage 10: depevict",
+   "result": "3 new, 4 opened",
+   "list": [
+    {
+     "key": "Node",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+37",
+     "note": "4 rewritten"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+28",
+     "note": "added to"
+    },
+    {
+     "key": "EvictionPolicy",
+     "value": "+7",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LeastImpactPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "ParentGuardPolicy",
+    "Policies",
+    "PolicyWrapper",
+    "RemovalListener",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  },
+  {
+   "op": "stage 11: levels",
+   "result": "3 new, 1 opened",
+   "list": [
+    {
+     "key": "RemovalEvent",
+     "value": "+14",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LeastImpactPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "ParentGuardPolicy",
+    "Policies",
+    "PolicyWrapper",
+    "RemovalListener",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  },
+  {
+   "op": "stage 12: wrappers",
+   "result": "3 new, 6 opened",
+   "list": [
+    {
+     "key": "Audit",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "Node",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+38",
+     "note": "added to"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+25",
+     "note": "added to"
+    },
+    {
+     "key": "EvictionPolicy",
+     "value": "+9",
+     "note": "added to"
+    },
+    {
+     "key": "PolicyWrapper",
+     "value": "+5",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LeastImpactPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "ParentGuardPolicy",
+    "PinningPolicy",
+    "Policies",
+    "RemovalListener",
+    "TinyLfuPolicy",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  },
+  {
+   "op": "stage 13: assembly",
+   "result": "2 new, 1 opened",
+   "list": [
+    {
+     "key": "CacheBuilder",
+     "value": "+25",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LeastImpactPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "ParentGuardPolicy",
+    "PinningPolicy",
+    "Policies",
+    "RemovalListener",
+    "TinyLfuPolicy",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  },
+  {
+   "op": "stage 14: transact",
+   "result": "7 new, 3 opened",
+   "list": [
+    {
+     "key": "Node",
+     "value": "+1",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+81",
+     "note": "added to"
+    },
+    {
+     "key": "CommandLoop",
+     "value": "+12",
+     "note": "2 rewritten"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "CommitAll",
+    "CommitRule",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LeastImpactPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "MergeIntoParent",
+    "ParentGuardPolicy",
+    "PinningPolicy",
+    "Policies",
+    "RemovalListener",
+    "TinyLfuPolicy",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  },
+  {
+   "op": "stage 15: undo",
+   "result": "3 new, 4 opened",
+   "list": [
+    {
+     "key": "Write",
+     "value": "+9",
+     "note": "added to"
+    },
+    {
+     "key": "Cache",
+     "value": "+4",
+     "note": "1 rewritten"
+    },
+    {
+     "key": "CommandLoop",
+     "value": "+2",
+     "note": "added to"
+    },
+    {
+     "key": "Session",
+     "value": "+23",
+     "note": "1 rewritten"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "CommitAll",
+    "CommitRule",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LeastImpactPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "MergeIntoParent",
+    "ParentGuardPolicy",
+    "PinningPolicy",
+    "Policies",
+    "RemovalListener",
+    "TinyLfuPolicy",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  },
+  {
+   "op": "stage 16: durable",
+   "result": "2 new, 3 opened",
+   "list": [
+    {
+     "key": "Cache",
+     "value": "+99",
+     "note": "4 rewritten"
+    },
+    {
+     "key": "CacheBuilder",
+     "value": "+16",
+     "note": "added to"
+    },
+    {
+     "key": "CommandLoop",
+     "value": "+1",
+     "note": "added to"
+    }
+   ],
+   "index": [
+    "ClockPolicy",
+    "CommitAll",
+    "CommitRule",
+    "ExpireAfterAccess",
+    "ExpireAfterWrite",
+    "ExpiryPolicy",
+    "FifoPolicy",
+    "LeastImpactPolicy",
+    "LfuPolicy",
+    "Loader",
+    "LruPolicy",
+    "MergeIntoParent",
+    "ParentGuardPolicy",
+    "PinningPolicy",
+    "Policies",
+    "RemovalListener",
+    "TinyLfuPolicy",
+    "Weigher",
+    "WriteBehind",
+    "WritePolicy",
+    "WriteThrough"
+   ]
+  }
+ ]
+}

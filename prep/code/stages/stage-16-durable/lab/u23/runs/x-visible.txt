@@ -1,0 +1,6 @@
+the writer sets k to v2. While the journal is building the record, a second thread calls
+    get(k)
+  the reader's thread state while the record was being written: WAITING (parked on the
+      cache's lock)
+  when the reader got its answer it was v2, and the log held 2 records
+VERDICT: PASS  the reader waited on the lock; it saw v2 with v2's record already in the log

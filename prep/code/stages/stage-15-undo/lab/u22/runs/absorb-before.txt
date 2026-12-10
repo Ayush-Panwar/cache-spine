@@ -1,0 +1,27 @@
+Absorb.java:44: error: cannot find symbol
+Absorb.java:44: error: cannot find symbol
+Absorb.java:45: error: cannot find symbol
+Absorb.java:45: error: cannot find symbol
+Absorb.java:46: error: cannot find symbol
+Absorb.java:52: error: cannot find symbol
+Absorb.java:52: error: cannot find symbol
+Absorb.java:52: error: cannot find symbol
+Absorb.java:58: error: cannot find symbol
+Absorb.java:58: error: cannot find symbol
+Absorb.java:66: error: cannot find symbol
+Absorb.java:66: error: cannot find symbol
+Absorb.java:67: error: cannot find symbol
+Absorb.java:67: error: cannot find symbol
+Absorb.java:75: error: cannot find symbol
+Absorb.java:77: error: cannot find symbol
+Absorb.java:77: error: cannot find symbol
+Absorb.java:84: error: cannot find symbol
+Absorb.java:93: error: cannot find symbol
+Absorb.java:93: error: cannot find symbol
+Absorb.java:94: error: cannot find symbol
+Absorb.java:104: error: cannot find symbol
+Absorb.java:104: error: cannot find symbol
+Absorb.java:105: error: cannot find symbol
+24 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no getAsOf in the cache the checks do not compile: the rep starts here

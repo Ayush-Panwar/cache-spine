@@ -1,0 +1,9 @@
+putIfAbsent(k, mine) on two threads, the first stopped in the middle of its write
+  A: putIfAbsent(k, 1). It found no k and is stopped inside the write, holding the lock.
+  B: putIfAbsent(k, 2), while A is stopped. B is waiting for the lock
+  A was answered null (null: its value went in); B was answered 1 (the value already there)
+putIfAbsent on one key from 8 threads, no schedule forced
+  threads whose value went in: 1
+replace stores only when the key is there
+  replace(missing, 1) -> false, get(missing) = null; replace(k, 7) -> true, get(k) = 7
+VERDICT: PASS  1 value went in of 2 forced and 1 of 8 free; replace refused the missing key

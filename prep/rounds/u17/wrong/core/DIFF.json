@@ -1,0 +1,37 @@
+{
+ "stage": "wrong/core",
+ "previous": "model/at30",
+ "files": {
+  "TabKeeper.java": {
+   "status": "unchanged",
+   "lines": 34,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/Node.java": {
+   "status": "unchanged",
+   "lines": 17,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/NodeList.java": {
+   "status": "unchanged",
+   "lines": 63,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/Cache.java": {
+   "status": "changed",
+   "lines": 69,
+   "added": [
+    54,
+    59
+   ],
+   "changed": [],
+   "removed": 2
+  }
+ }
+}

@@ -1,0 +1,29 @@
+1  admission and a budget in bytes: 6 bytes; a, b, c of 2 each, asked for once each
+   put big (6 bytes), ask 1   coldest first [a, b, c]   rejected 1   heard []
+   put big (6 bytes), ask 2   coldest first [a, b, c]   rejected 2   heard []
+   put big (6 bytes), ask 3   coldest first [a, b, c]   rejected 3   heard []
+   put big (6 bytes), ask 4   coldest first [big]   rejected 3   heard [EVICTED a, EVICTED
+       b, EVICTED c]
+2  pinning and a budget in bytes: 10 bytes, a (4) and b (4) pinned, c (2) not
+   put d (3 bytes), then grow a to 7: [a, b, c] weight 10 -> [a, b, c] weight 10   rejected
+       2   heard []   sheet []
+   put d (2 bytes): [a, b, d] weight 10   heard [EVICTED c]
+3  admission and expiry: a and b read 5 times each, both with 10 ticks to live
+   tick 0, put n once    coldest first [a, b]   rejected 1
+   tick 10, put n once   coldest first [n]   rejected 1   heard [EXPIRED a, EXPIRED b]
+4  the two wrappers in both orders, through the same random operations; a sketch 16 wide, so
+    counts fade every 160 asks
+   20000 operations: the two caches differed after 0 of them; evictions 71 and 71, refusals
+       7938 and 7938
+5  a pin protects from eviction only
+   t pinned, 5 ticks to live; r pinned, written again, removed: heard [REPLACED r, REMOVED
+       r, EXPIRED t]   keys []
+   pin r while it is gone said false; r put again, then x and y: keys [x, y]   the new r is
+       not pinned
+6  a change of rule: a and b read 5 times, a pinned, then setPolicy(new LruPolicy<>())
+   put n once   coldest first [a, n]   rejected 0   the pin held; b, read 5 times, lost to
+       one ask
+7  admission and a get that loads: a and b read 5 times each, the loader knows n
+   get n -> loaded-n   coldest first [a, b]   loads 1   rejected 1
+   get n -> loaded-n   loads 2   the caller is answered; the value is not kept
+VERDICT: PASS  7 meetings; both orders agreed after all 20000 operations

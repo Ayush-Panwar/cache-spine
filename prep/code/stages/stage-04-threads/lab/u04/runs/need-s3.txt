@@ -1,0 +1,5 @@
+the caller's own putIfAbsent, on two threads: if (cache.get(k) == null) cache.put(k, mine)
+  a barrier holds each thread between its get and its put until both have asked
+  threads that found no value and stored their own: 2
+  one value is held; the other thread believes its own went in
+VERDICT: PASS  reproduced: 2 threads each stored a value under "only if absent"

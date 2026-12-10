@@ -1,0 +1,4 @@
+the two earlier entry files, run on this stage, against stage 2's recordings:
+  Main:      20 lines printed, 0 differ
+  RulesMain: 21 lines printed, 0 differ
+VERDICT: PASS both print what they printed in stage 2

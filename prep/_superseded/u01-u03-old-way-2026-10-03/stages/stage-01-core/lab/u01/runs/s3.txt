@@ -1,0 +1,15 @@
+capacity 3; put A, B, C      size 3
+get(A) -> 1                   A was just used
+put D                        size 3
+get(B) -> null
+get(C) -> 3
+get(A) -> 1
+get(D) -> 4
+the key that left:       B
+
+entries   reads   keys looked at   per read
+1000      1000    500494           500
+10000     1000    5009219          5009
+100000    1000    50120277         50120
+
+VERDICT: PASS the coldest key left (B); at the largest size a read looked at about 50120 keys

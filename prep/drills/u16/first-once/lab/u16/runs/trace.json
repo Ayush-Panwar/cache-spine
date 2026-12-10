@@ -1,0 +1,17 @@
+{
+ "by": "lab/u16/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "came back",
+ "legend": "Each box is a user who has visited exactly once, the earliest on the left. 'first' marks the answer to firstOnce(). Under the boxes are the users who came back: they are out of the list for good.",
+ "frames": [
+  {"op": "visit ann", "result": "ann is new: joins at the back; firstOnce() is ann", "list": [{"key": "ann", "value": "", "note": "first"}], "index": []},
+  {"op": "visit bob", "result": "bob is new: joins at the back; firstOnce() is ann", "list": [{"key": "ann", "value": "", "note": "first"}, {"key": "bob", "value": "", "note": "new"}], "index": []},
+  {"op": "visit cy", "result": "cy is new: joins at the back; firstOnce() is ann", "list": [{"key": "ann", "value": "", "note": "first"}, {"key": "bob", "value": "", "note": ""}, {"key": "cy", "value": "", "note": "new"}], "index": []},
+  {"op": "visit bob", "result": "bob came back: taken out of the list; firstOnce() is ann", "list": [{"key": "ann", "value": "", "note": "first"}, {"key": "cy", "value": "", "note": ""}], "index": ["bob"]},
+  {"op": "visit ann", "result": "ann came back: taken out of the list; firstOnce() is cy", "list": [{"key": "cy", "value": "", "note": "first"}], "index": ["ann", "bob"]},
+  {"op": "visit dee", "result": "dee is new: joins at the back; firstOnce() is cy", "list": [{"key": "cy", "value": "", "note": "first"}, {"key": "dee", "value": "", "note": "new"}], "index": ["ann", "bob"]},
+  {"op": "visit bob", "result": "bob had already come back: nothing moves; firstOnce() is cy", "list": [{"key": "cy", "value": "", "note": "first"}, {"key": "dee", "value": "", "note": ""}], "index": ["ann", "bob"]},
+  {"op": "visit cy", "result": "cy came back: taken out of the list; firstOnce() is dee", "list": [{"key": "dee", "value": "", "note": "first"}], "index": ["ann", "bob", "cy"]},
+  {"op": "visit eve", "result": "eve is new: joins at the back; firstOnce() is dee", "list": [{"key": "dee", "value": "", "note": "first"}, {"key": "eve", "value": "", "note": "new"}], "index": ["ann", "bob", "cy"]}
+ ]
+}

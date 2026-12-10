@@ -1,0 +1,8 @@
+capacity 2
+put a=1, put b=2      size 2
+get a -> 1            a was just used
+put c=3               size 2
+get a -> null
+get b -> 2
+get c -> 3
+VERDICT: PASS  the size held at 2, and the entry that left was a, the one just read

@@ -1,0 +1,9 @@
+an lfu cache of capacity 3; put A, B, C
+  the map holds [A, B, C]; the rule holds [C, B, A]
+  the sheet says: every line holds
+setPolicy(lru), by swapping the field and nothing else
+  the map holds [A, B, C]; the rule holds []
+  the sheet says: I1 broken: the map holds [A, B, C] and the rule holds []
+put D into the full cache: it threw NullPointerException
+
+VERDICT: PASS the swap alone breaks I1, and the next eviction asks an empty rule

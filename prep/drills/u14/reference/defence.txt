@@ -1,0 +1,63 @@
+# The model sheet. Open it only after your own attempt has been graded.
+
+decision: the lock is inside the cache
+file: services/Cache.java
+name: putIfAbsent
+stage: 4
+lost: a synchronized wrapper class around the cache
+
+decision: every entry leaves through one method, the one way out
+file: services/Cache.java
+name: private void exit(
+stage: 5
+lost: each path removing the entry itself
+
+decision: decide, then mutate: choose the victims before anything changes
+file: services/Cache.java
+name: selectVictims
+stage: 6
+lost: store the value, then evict until it fits
+
+decision: the rule offers candidates, coldest first; the cache does the evicting
+file: strategies/EvictionPolicy.java
+name: coldFirst
+stage: 2
+lost: an evictKey method on the rule
+
+decision: protection is a question the cache asks the rule
+file: strategies/EvictionPolicy.java
+name: default boolean protects
+stage: 10
+lost: a wrapper that picks its own victim
+
+decision: the listener hears after the lock is released
+file: services/Cache.java
+name: afterUnlock
+stage: 5
+lost: calling the listener under the lock
+
+decision: levels are whole caches, composed
+file: services/LeveledCache.java
+name: List<Cache<K, V>> levels
+stage: 11
+lost: one cache with a level number on each node
+
+weak: the journal is written under the lock
+file: services/Cache.java
+name: journal.set
+
+weak: write-through is serial, one flusher
+file: services/Cache.java
+name: flushLock
+
+weak: a refused update keeps the old value and tells nobody
+file: services/Cache.java
+name: stats.rejected++
+
+weak: CLOCK clears bits while it only looks
+file: strategies/ClockPolicy.java
+name: node.referenced = false
+
+weak: Cache is one large class
+file: services/Cache.java
+name: public class Cache

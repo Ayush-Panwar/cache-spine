@@ -1,0 +1,6 @@
+what splitting onUse into onRead and onWrite touched (diff, counted):
+  strategies/EvictionPolicy.java: 2 lines out, 5 lines in
+  strategies/LruPolicy.java: 1 lines out, 6 lines in
+  strategies/FifoPolicy.java: 1 lines out, 5 lines in
+  services/Cache.java: 2 calls renamed, one to onRead and one to onWrite
+VERDICT: PASS no onUse is left in the product; every rule has both hooks

@@ -1,0 +1,13 @@
+lru, capacity 2. A expired at 5; B never expires. It is tick 6.
+  the rule, next to leave last:  [B, A]
+  get(A) = null
+  the rule, next to leave last:  [A, B]
+  put C. The cache now holds:    [A, C]
+  get(B) = null
+lfu, capacity 2. A expired at 5; B never expires. It is tick 6.
+  the rule, next to leave last:  [B, A]
+  get(A) = null
+  the rule, next to leave last:  [A, B]
+  put C. The cache now holds:    [A, C]
+  get(B) = null
+VERDICT: PASS under both rules live B was evicted and dead A was kept

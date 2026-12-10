@@ -1,0 +1,19 @@
+package models;
+
+/**
+ * One entry of the cache. The map points at it; the rule links it into its order.
+ * It never crosses the public API: callers see keys and values, never a node.
+ * Every per-entry attribute a concern needs is one more field here.
+ */
+public final class Node<K, V> {
+    public final K key;
+    public V value;
+    public Node<K, V> prev;
+    public Node<K, V> next;
+    public int freq;                 // LFU: how many times it was used
+
+    public Node(K key, V value) {
+        this.key = key;
+        this.value = value;
+    }
+}

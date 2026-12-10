@@ -1,0 +1,9 @@
+  ok  1 a miss is null
+  ok  2 what was put is what get returns
+  ok  3 a put into a full cache evicts the least recently used
+  ok  4 a get is a use
+  ok  5 a put of a key already there is a use, and replaces the value
+  ok  6 keys() is coldest first
+  ok  7 capacity 0, capacity -1, a null key and a null value are refused
+  ok  8 20,000 random gets and puts agree with a LinkedHashMap model
+VERDICT: PASS  8 of 8 checks

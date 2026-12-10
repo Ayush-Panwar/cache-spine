@@ -1,0 +1,35 @@
+{
+  "unit": "u01",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session": "88eac153-afd5-4d5b-b494-110a046590f3",
+  "transcript": "C:\\Users\\ayush\\.claude\\projects\\D--LLD-trial-cache-spine\\88eac153-afd5-4d5b-b494-110a046590f3.jsonl",
+  "exit": 0,
+  "killed": false,
+  "claudeEstimate": 6.556460400000001,
+  "priced": {
+    "cost": 6.56,
+    "responses": 33
+  },
+  "weekSharePct": 0.27855626326963906,
+  "warnings": [],
+  "wrongOrUnsure": [
+    "- The grader self-test (`lab/u01/drill/selftest.sh`) runs the grader on the reference AND on the",
+    "- `stage.sh`, `unit.sh` and the lab runner were run more than once: I ran `lab/u01/run-all.sh` and",
+    "- The stepper legend first said a dropped key is \"struck through\". It is not: `client.js` puts the",
+    "- The server for the browser pass was started in the background (the task asked for it) and",
+    "- Look: 10 \"worth a look\" contrast pairs under 4.5:1 (for example the orange tag at 3.60:1, comments",
+    "- The refusal branch in `put` (\"no victim\") cannot fire in this stage: LRU always has a candidate.",
+    "- The oracle's model is LRU only and it compares the cold-first ORDER. Unit two must grow the model",
+    "- The grader accepts any RuntimeException as \"refused\" for null and capacity edges.",
+    "- `Entry.prev` / `next` are public mutable fields. Chosen for one lookup per hit and a 40-minute",
+    "- The memory answer (S6) is a count of fields, labelled as not measured in bytes.",
+    "- The \"what comes next\" table states where later concerns will plug in. Those are intentions, not",
+    "- The spoken line in section one is labelled kit practice; the one in section two is labelled",
+    "- The first seeds I tried all drew capacity 6 from `Random` (adjacent seeds, first draw); capacity",
+    "- Scorecard movement for Stop 2 was not computed: I did not read FLOOR.md or plan section 11, so",
+    "- No FLOOR lines written (the brief asks for that after the last unit)."
+  ],
+  "startedAt": "2026-10-02T16:27:28.748Z",
+  "endedAt": "2026-10-02T16:42:07.253Z"
+}

@@ -1,0 +1,14 @@
+Grade.java:10: error: cannot find symbol
+Grade.java:11: error: cannot find symbol
+Grade.java:86: error: cannot find symbol
+Grade.java:86: error: cannot find symbol
+Grade.java:130: error: cannot find symbol
+Grade.java:130: error: cannot find symbol
+Grade.java:152: error: cannot find symbol
+Grade.java:152: error: cannot find symbol
+Grade.java:161: error: cannot find symbol
+Grade.java:171: error: cannot find symbol
+Grade.java:171: error: cannot find symbol
+11 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  unit twelve's stage does not compile against the checks: no manager, no loop

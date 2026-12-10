@@ -1,0 +1,9 @@
+stage 1's Main.java, not edited, compiled against the extracted cache:
+  lines printed: 20
+  lines that differ from stage 1's recording: 0
+stage 1's oracle, not edited, compiled against the extracted cache:
+  lines printed: 16
+  lines that differ from stage 1's recording: 0
+  its last line:
+  VERDICT: PASS 7 edges, 8 seeds, 32041 operations; the sheet and the model held after each one
+VERDICT: PASS both print what they printed in stage 1

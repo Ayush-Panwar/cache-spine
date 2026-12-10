@@ -1,0 +1,43 @@
+  SET x 1                                  store [x=1 (write 1)]
+      -> OK
+      [done #1: x=1] []
+  SET x 2                                  store [x=2 (write 2)]
+      -> OK
+      [done #2: x=2, done #1: x=1] []
+  DEL x                                    store []
+      -> OK
+      [done #3: x gone, done #2: x=2, done #1: x=1] []
+  UNDO                                     store [x=2 (write 2)]
+      -> true
+      [done #2: x=2, done #1: x=1] [undone #3: x gone]
+  UNDO                                     store [x=1 (write 1)]
+      -> true
+      [done #1: x=1] [undone #2: x=2, undone #3: x gone]
+  REDO                                     store [x=2 (write 2)]
+      -> true
+      [done #2: x=2, done #1: x=1] [undone #3: x gone]
+  UNDO                                     store [x=1 (write 1)]
+      -> true
+      [done #1: x=1] [undone #2: x=2, undone #3: x gone]
+  SET x 3                                  store [x=3 (write 7)]
+      -> OK; the undone pile was emptied
+      [done #4: x=3, done #1: x=1] []
+  REDO                                     store [x=3 (write 7)]
+      -> false: nothing to redo
+      [done #4: x=3, done #1: x=1] []
+  BEGIN, SET a 1, SET b 2, DEL x, COMMIT   store [a=1 (write 8), b=2 (write 9)]
+      -> OK: one command of three writes
+      [done #5: a=1, b=2, x gone, done #4: x=3, done #1: x=1] []
+  UNDO                                     store [x=3 (write 7)]
+      -> true
+      [done #4: x=3, done #1: x=1] [undone #5: a=1, b=2, x gone]
+  REDO                                     store [a=1 (write 8), b=2 (write 9)]
+      -> true
+      [done #5: a=1, b=2, x gone, done #4: x=3, done #1: x=1] []
+  bob: SET a 9                             store [a=9 (write 13), b=2 (write 9)]
+      -> OK; bob's change is on bob's pile, not on ann's
+      [done #5: a=1, b=2, x gone, done #4: x=3, done #1: x=1] []
+  UNDO                                     store [a=9 (write 13), b=2 (write 9)]
+      -> refused: conflict on a: it changed after this transaction first saw it
+      [done #5: a=1, b=2, x gone, done #4: x=3, done #1: x=1] []
+VERDICT: PASS  14 frames; 5 commands made by ann, 1 redo with nothing to redo, 1 undo refused

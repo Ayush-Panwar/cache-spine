@@ -1,0 +1,10 @@
+id	the standing follow-up	corpus	home in the plan	what answers it
+S1	How would you test it?	see the earlier prep	u01, u16	the oracle and the invariant sheet; the write-the-tests card
+S2	What if a dependency throws?	see the earlier prep	u07, u08, u05	the loader, the store and the listener each throwing, run
+S3	What breaks first at scale?	see the earlier prep	u04, u13	the one lock measured; more than one machine, spoken
+S4	What does null or empty mean here?	see the earlier prep	u01	null refused; the miss is not a value
+S5	Can it be resized at runtime?	see the earlier prep	u06	the absorb rep
+S6	What does it cost in memory?	see the earlier prep	u01, u03, u09, u12	one line per concern on what it adds per entry
+S7	Edge cases, asked by name	see the earlier prep	u01	the oracle's named edges, grown every stage
+S8	Say the complexity before you write the method	see the earlier prep	u01	every spoken line carries it
+S9	Is it clean, modular, extensible?	see the earlier prep	u13, u14	the cost-of-change table; the defence

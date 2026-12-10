@@ -1,0 +1,11 @@
+five sets: a plain one, a space, an empty value, a line break, and a key and value made to
+    look like a record
+    | S YQ MQ 9223372036854775807
+    | S Zw dHdvIHdvcmRz 9223372036854775807
+    | S ZQ - 9223372036854775807
+    | S bg bGluZSBvbmUKbGluZSB0d28 9223372036854775807
+    | S YSBrZXk UyB4IHkgNQ 9223372036854775807
+  every record is one line of four fields, whatever the key and the value hold
+a second process reads the file from the top
+  {a=1, a key=S x y 5, e=, g=two words, n=line one\nline two}
+VERDICT: PASS  5 sets written, 5 read back, each key and value as it was written

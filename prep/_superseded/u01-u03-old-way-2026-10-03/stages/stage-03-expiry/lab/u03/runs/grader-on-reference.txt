@@ -1,0 +1,61 @@
+edge  capacity zero is refused: ok
+edge  null is refused and changes nothing: ok
+edge  a full cache loses exactly one: ok
+edge  a read saves the coldest key: ok
+edge  replacing a value counts as a use: ok
+edge  capacity one: ok
+edge  a miss changes nothing: ok
+edge  fifo: a read does not save the first key in: ok
+edge  lfu: a tie on the count leaves by least recent use: ok
+edge  clock: the hand passes a set bit once and takes a clear one: ok
+edge  a switch keeps every key, 16 pairs: ok
+edge  a rule that already holds keys is refused, and nothing changes: ok
+edge  a rule name nobody knows is refused: ok
+edge  an expired entry is a miss and leaves, under every rule: ok
+edge  the expired leave before a live entry is evicted, under every rule: ok
+edge  a key put again is not removed by its old deadline: ok
+edge  expire after access: a read moves the deadline: ok
+edge  sweep(1), twenty times, clears every expired entry: ok
+edge  a switch with expired entries held, 16 pairs: ok
+edge  a negative time to live is refused and changes nothing: ok
+seed  1 lru: capacity 2, 1732 gets, 1484 puts, 555 ticks, 229 sweeps: ok
+seed  2 lru: capacity 3, 1764 gets, 1521 puts, 534 ticks, 181 sweeps: ok
+seed  3 lru: capacity 4, 1822 gets, 1455 puts, 523 ticks, 200 sweeps: ok
+seed  4 lru: capacity 5, 1805 gets, 1462 puts, 519 ticks, 214 sweeps: ok
+seed  5 lru: capacity 6, 1845 gets, 1426 puts, 510 ticks, 219 sweeps: ok
+seed  6 lru: capacity 7, 1761 gets, 1567 puts, 485 ticks, 187 sweeps: ok
+seed  7 lru: capacity 8, 1814 gets, 1446 puts, 530 ticks, 210 sweeps: ok
+seed  8 lru: capacity 1, 1802 gets, 1490 puts, 498 ticks, 210 sweeps: ok
+seed  1 lfu: capacity 2, 1732 gets, 1484 puts, 555 ticks, 229 sweeps: ok
+seed  2 lfu: capacity 3, 1764 gets, 1521 puts, 534 ticks, 181 sweeps: ok
+seed  3 lfu: capacity 4, 1822 gets, 1455 puts, 523 ticks, 200 sweeps: ok
+seed  4 lfu: capacity 5, 1805 gets, 1462 puts, 519 ticks, 214 sweeps: ok
+seed  5 lfu: capacity 6, 1845 gets, 1426 puts, 510 ticks, 219 sweeps: ok
+seed  6 lfu: capacity 7, 1761 gets, 1567 puts, 485 ticks, 187 sweeps: ok
+seed  7 lfu: capacity 8, 1814 gets, 1446 puts, 530 ticks, 210 sweeps: ok
+seed  8 lfu: capacity 1, 1802 gets, 1490 puts, 498 ticks, 210 sweeps: ok
+seed  1 fifo: capacity 2, 1732 gets, 1484 puts, 555 ticks, 229 sweeps: ok
+seed  2 fifo: capacity 3, 1764 gets, 1521 puts, 534 ticks, 181 sweeps: ok
+seed  3 fifo: capacity 4, 1822 gets, 1455 puts, 523 ticks, 200 sweeps: ok
+seed  4 fifo: capacity 5, 1805 gets, 1462 puts, 519 ticks, 214 sweeps: ok
+seed  5 fifo: capacity 6, 1845 gets, 1426 puts, 510 ticks, 219 sweeps: ok
+seed  6 fifo: capacity 7, 1761 gets, 1567 puts, 485 ticks, 187 sweeps: ok
+seed  7 fifo: capacity 8, 1814 gets, 1446 puts, 530 ticks, 210 sweeps: ok
+seed  8 fifo: capacity 1, 1802 gets, 1490 puts, 498 ticks, 210 sweeps: ok
+seed  1 clock: capacity 2, 1732 gets, 1484 puts, 555 ticks, 229 sweeps: ok
+seed  2 clock: capacity 3, 1764 gets, 1521 puts, 534 ticks, 181 sweeps: ok
+seed  3 clock: capacity 4, 1822 gets, 1455 puts, 523 ticks, 200 sweeps: ok
+seed  4 clock: capacity 5, 1805 gets, 1462 puts, 519 ticks, 214 sweeps: ok
+seed  5 clock: capacity 6, 1845 gets, 1426 puts, 510 ticks, 219 sweeps: ok
+seed  6 clock: capacity 7, 1761 gets, 1567 puts, 485 ticks, 187 sweeps: ok
+seed  7 clock: capacity 8, 1814 gets, 1446 puts, 530 ticks, 210 sweeps: ok
+seed  8 clock: capacity 1, 1802 gets, 1490 puts, 498 ticks, 210 sweeps: ok
+seed  9 switching: capacity 2, 1854 gets, 1459 puts, 508 ticks, 146 sweeps, 33 switches: ok
+seed  10 switching: capacity 3, 1782 gets, 1492 puts, 536 ticks, 148 sweeps, 42 switches: ok
+seed  11 switching: capacity 4, 1793 gets, 1521 puts, 490 ticks, 159 sweeps, 37 switches: ok
+seed  12 switching: capacity 5, 1777 gets, 1499 puts, 505 ticks, 180 sweeps, 39 switches: ok
+seed  13 switching: capacity 6, 1767 gets, 1487 puts, 534 ticks, 173 sweeps, 39 switches: ok
+seed  14 switching: capacity 7, 1764 gets, 1505 puts, 523 ticks, 170 sweeps, 38 switches: ok
+seed  15 switching: capacity 8, 1753 gets, 1563 puts, 492 ticks, 148 sweeps, 44 switches: ok
+seed  16 switching: capacity 1, 1791 gets, 1500 puts, 519 ticks, 156 sweeps, 34 switches: ok
+VERDICT: PASS 20 edges, 40 seeds, 160579 operations; the sheet and the model held after each one

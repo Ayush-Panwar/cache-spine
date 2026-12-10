@@ -1,0 +1,21 @@
+with step 6's code: one record per change
+  set a 1, set b 2; then BEGIN, set a 10, delete b, set c 3: 0 records so far for the
+      transaction; COMMIT: 3
+    | f06421a6 S YQ MQ 9223372036854775807
+    | ebf5c043 S Yg Mg 9223372036854775807
+    | 64dd6365 S YQ MTA 9223372036854775807
+    | b5d04470 D Yg
+    | df7aad92 S Yw Mw 9223372036854775807
+  live: {a=10, c=3}
+  the process dies before the last of those records reaches the file
+  the next start rebuilds {a=10}
+with this step's code: one record per commit
+  set a 1, set b 2; then BEGIN, set a 10, delete b, set c 3: 0 records so far for the
+      transaction; COMMIT: 1
+    | f06421a6 S YQ MQ 9223372036854775807
+    | ebf5c043 S Yg Mg 9223372036854775807
+    | b34c1540 S YQ MTA 9223372036854775807	D Yg	S Yw Mw 9223372036854775807
+  live: {a=10, c=3}
+  the process dies two thirds of the way into that record
+  the next start rebuilds {a=1, b=2}
+VERDICT: PASS  a commit as 3 records came back as 2 changes; as 1 record, as none

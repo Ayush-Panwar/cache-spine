@@ -1,0 +1,12 @@
+1. a capacity of zero
+   new Cache(0)     -> refused: IllegalArgumentException (capacity must be at least 1)
+2. a null value
+   put(A, null)     -> refused: NullPointerException (value)
+   size             -> 0
+   get(A)           -> null   (a miss, and only a miss)
+3. a null key
+   put(null, 7)     -> refused: NullPointerException (key)
+   get(null)        -> refused: NullPointerException (key)
+   size             -> 0
+
+VERDICT: PASS 4 of 4 calls refused, and the cache still holds 0 entries

@@ -1,0 +1,22 @@
+the same six lines, through a table of handlers
+  SET a 1    OK
+  GET a      1
+  GET        ERR GET needs more arguments
+  SET b 2    OK
+  FLY away   ERR unknown command FLY
+  GET b      2
+  answered 6 of 6 lines, 2 of them with an error line
+ten more lines: a time to live, a bad number, a blank line, QUIT
+  set t 1 50      OK
+  get t           1
+  (50 ticks pass)
+  get t           (nil)
+  SET u 1 soon    ERR For input string: "soon"
+  (a blank line)  (skipped, no answer)
+  KEYS            []
+  STATS           hits=1 misses=1 inserts=1 exits={EXPIRED=1}
+  CLEAR           OK
+  KEYS            []
+  QUIT            (no answer: the loop returns)
+  GET a           (the loop had returned at QUIT)
+VERDICT: PASS  6 of 6 lines answered, 2 with ERR; SET b 2 ran; QUIT ends the loop

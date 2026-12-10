@@ -1,0 +1,12 @@
+one trace, capacity 2: put a, put b, get a, get a, get b, put c
+  LRU    evicted a
+  LFU    evicted b
+  FIFO   evicted a
+  CLOCK  evicted a
+a rule nobody wrote
+  refused: no eviction rule named NEWEST
+the rule changed on a live cache: LRU, then LFU
+  under LRU             keys [b, c, a]
+  switched to LFU       keys [b, c, a]   the order is inherited, every count starts at 1
+  get b, get b, put d   keys [a, d, b]   c left: the coldest of the entries used once
+VERDICT: PASS  RulesMain ran to its end: 4 rules, 1 refusal, 1 switch

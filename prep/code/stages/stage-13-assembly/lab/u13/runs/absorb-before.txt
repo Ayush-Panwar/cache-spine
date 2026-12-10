@@ -1,0 +1,8 @@
+Absorb.java:5: error: cannot find symbol
+Absorb.java:41: error: cannot find symbol
+Absorb.java:41: error: cannot find symbol
+Absorb.java:86: error: cannot find symbol
+Absorb.java:86: error: cannot find symbol
+5 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no TenantCaches in the stage the checks do not compile: the rep starts here

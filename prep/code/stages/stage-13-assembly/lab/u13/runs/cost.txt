@@ -1,0 +1,21 @@
+stage       new chgd same  add rewr  the classes changed
+02-rules      6    4    0   45   11  Audit Node NodeList Cache
+03-expiry     7    3    7  100    7  Audit Node Cache
+04-threads    0    2   15  196   28  Cache CacheBuilder
+05-exits      4    3   14  157    6  Audit Cache CacheBuilder
+06-bytes      1    5   16   57    3  Audit CacheStats Node Cache CacheBuilder
+07-loading    2    5   17  112    4  Audit CacheStats Node Cache CacheBuilder
+08-store      6    6   18  167    1  Audit CacheStats Node RemovalCause Cache CacheBuilder
+09-depend     1    4   26  128    4  Audit RemovalCause Cache CacheBuilder
+10-depevict   3    4   27   77    4  Node Cache CacheBuilder EvictionPolicy
+11-levels     3    1   33   14    0  RemovalEvent
+12-wrappers   3    6   31   79    0  Audit Node Cache CacheBuilder EvictionPolicy PolicyWrapper
+13-assembly   2    1   39   25    0  CacheBuilder
+14-transact   7    3   39   96    3  Node Cache CommandLoop
+15-undo       3    4   45   40    2  Write Cache CommandLoop Session
+16-durable    2    3   49  120   21  Cache CacheBuilder CommandLoop
+add: lines added to classes that already existed
+rewr: lines of an earlier stage taken out or rewritten
+diffs 15; classes added 50; earlier lines rewritten 94; stages that rewrote none: 3
+services/Cache.java changed in 13 of 15 stages, CacheBuilder in 10
+VERDICT: PASS  15 diffs: 50 classes added, 94 earlier lines rewritten, Cache changed in 13

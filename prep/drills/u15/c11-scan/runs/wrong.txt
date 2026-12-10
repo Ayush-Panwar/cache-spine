@@ -1,0 +1,30 @@
+  ok     [order] scan(user:) is in key order, not arrival order
+             [user:1, user:2]
+  ok     [order] scan of the empty prefix is every key
+             [order:9, user:1, user:2]
+  ok     [order] no match is an empty list
+             []
+  WRONG  [evicted] a scan is not a use: user:2 was still coldest, and left
+             [user:1, user:2, user:3]   (expected [user:1, user:3])
+  WRONG  [expired] past its deadline, before any sweep
+             [user:1, user:2, user:3, user:4]   (expected [user:3])
+  WRONG  [expired] and after the sweep
+             [user:1, user:2, user:3, user:4]   (expected [user:3])
+  WRONG  [removed] remove(user:3)
+             [user:1, user:2, user:4]   (expected [])
+  WRONG  [written] putIfAbsent and compute are writes too
+             [user:1, user:2, user:4]   (expected [user:5, user:6])
+  ok     [commit] a write in an open transaction is not scanned
+             []
+  WRONG  [commit] after COMMIT it is
+             []   (expected [user:7])
+  WRONG  [cleared] clear()
+             [order:9, user:1, user:2, user:4]   (expected [])
+  WRONG  [refused] a put heavier than the capacity changed nothing
+             [big]   (expected [])
+  ok     [absent] a remembered 'not found' is not a key
+             []
+  WRONG  [threads] after 4 threads, scan equals the keys held
+             false   (expected true)
+the grader: FAIL  5 of 14 checks
+VERDICT: PASS  the grader refused the wrong version

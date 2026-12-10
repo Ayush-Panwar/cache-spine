@@ -1,0 +1,29 @@
+  passed  decision: the lock is inside the cache
+            services/Cache.java:232, in the diff of stage 4 (added)
+  passed  decision: every entry leaves through one method, the one way out
+            services/Cache.java:474, in the diff of stage 5 (added)
+  passed  decision: decide, then mutate: choose the victims before anything changes
+            services/Cache.java:329, in the diff of stage 6 (added)
+  passed  decision: the rule offers candidates, coldest first; the cache does the evicting
+            strategies/EvictionPolicy.java:23, in the diff of stage 2 (a new file)
+  passed  decision: protection is a question the cache asks the rule
+            strategies/EvictionPolicy.java:28, in the diff of stage 10 (added)
+  passed  decision: the listener hears after the lock is released
+            services/Cache.java:144, in the diff of stage 5 (added)
+  passed  decision: levels are whole caches, composed
+            services/LeveledCache.java:39, in the diff of stage 11 (a new file)
+  passed  weak: the journal is written under the lock
+            services/Cache.java:369
+  passed  weak: write-through is serial, one flusher
+            services/Cache.java:75
+  passed  weak: a refused update keeps the old value and tells nobody
+            services/Cache.java:331
+  passed  weak: CLOCK clears bits while it only looks
+            strategies/ClockPolicy.java:22
+  passed  weak: Cache is one large class
+            services/Cache.java:49
+
+  decisions that check: 7 (6 needed)
+  weak points that check: 5 (3 needed)
+  of the three that carry the design, missing: none
+VERDICT: PASS  7 decisions and 5 weak points with a receipt, of 12 blocks on the sheet

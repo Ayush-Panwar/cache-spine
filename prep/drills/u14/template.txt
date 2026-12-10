@@ -1,0 +1,62 @@
+# Your defence, with receipts. From memory: do not open the code while you write.
+#
+# Six decisions at least, among them the lock, the one way out, and decide-then-mutate.
+# Three weak points at least. Blocks are separated by an empty line.
+#
+#   decision: what you decided, in your words
+#   file:     the file that carries it, as  services/Cache.java
+#   name:     a name in that file you would point at (a method, a field, a short line)
+#   stage:    the number of the stage whose diff brought that name in
+#   lost:     the alternative you turned down
+#
+#   weak:     a weak point you own
+#   file:     where it is
+#   name:     the name you would point at
+
+decision:
+file:
+name:
+stage:
+lost:
+
+decision:
+file:
+name:
+stage:
+lost:
+
+decision:
+file:
+name:
+stage:
+lost:
+
+decision:
+file:
+name:
+stage:
+lost:
+
+decision:
+file:
+name:
+stage:
+lost:
+
+decision:
+file:
+name:
+stage:
+lost:
+
+weak:
+file:
+name:
+
+weak:
+file:
+name:
+
+weak:
+file:
+name:

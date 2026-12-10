@@ -1,0 +1,9 @@
+  SET x 1  x = 1     heard []
+  SET x 2  x = 2     heard [REPLACED x=1]
+  undo     x = 1     heard [REPLACED x=2]
+  undo     x = null  heard [REMOVED x=1]
+  redo     x = 1     heard []
+  redo     x = 2     heard [REPLACED x=1]
+  bob: SET x 9; undo -> conflict on x: it changed after this transaction first saw it
+           x = 9     heard []
+VERDICT: PASS  3 values pushed out by undo and redo, each told once; a refused undo told nobody

@@ -1,0 +1,5 @@
+two reads at once, least recently used (capacity 3, holding a, b, c)
+  A: get(a). It is inside the rule, about to move a to the hot end.
+  B: get(b), while A is stopped. B ran to its end: it moved b in the same list
+  most threads inside the rule at one moment: 2
+VERDICT: PASS  reproduced: under the read lock 2 threads were inside the rule's list at once

@@ -1,0 +1,42 @@
+# A sheet with the mistakes most people make: the right ideas, pointed at the wrong
+# place. The grader refuses it.
+
+decision: the lock is inside the cache
+file: services/Cache.java
+name: ReentrantLock
+stage: 1
+lost: a synchronized wrapper class around the cache
+
+decision: every entry leaves through one method, the one way out
+file: services/Cache.java
+name: private void exit(
+stage: 1
+lost: each path removing the entry itself
+
+decision: decide, then mutate: choose the victims before anything changes
+file: strategies/EvictionPolicy.java
+name: selectVictims
+stage: 6
+lost: store the value, then evict until it fits
+
+decision: the rule is a strategy
+file: strategies/EvictionPolicy.java
+name: evictKey
+stage: 2
+lost: a switch inside the cache
+
+decision: a builder for the options
+file: services/CacheBuilder.java
+name: build
+stage: 2
+lost: a long constructor
+
+decision: extensible and modular
+file: services/Cache.java
+name: Cache
+stage: 1
+lost: everything
+
+weak: none that I can think of
+file: services/Cache.java
+name: perfect

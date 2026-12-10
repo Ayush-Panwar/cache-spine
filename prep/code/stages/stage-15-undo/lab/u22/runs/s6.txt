@@ -1,0 +1,13 @@
+step 6: a new change empties the undone pile
+  SET total 10, SET total 20, undo, SET note total-is-10
+  redo -> false    total = 10, note = total-is-10
+a whole transaction is one step
+  SET x 3; BEGIN, SET a 1, SET b 2, DEL x, COMMIT   a = 1, b = 2, x = null
+  one undo                                          a = null, b = null, x = 3
+  one redo                                          a = 1, b = 2, x = null
+an undo while a transaction is open
+  SET p 1; BEGIN, SET p 2, undo -> true
+  the session reads p = 2; the store holds p = null
+  COMMIT -> conflict on p: it changed after this transaction first saw it
+  the undo took back SET p 1, from before the BEGIN, and the transaction died of it
+VERDICT: PASS  redo after a write: false; 1 undo took back 3 writes; an undo broke a transaction

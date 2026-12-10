@@ -1,0 +1,174 @@
+RECEIPTS for the defence, counted by prep/drills/u14/receipts.js
+from 16 stage folders and the 15 diffs recorded between them (prep/code/stages)
+
+A. The claims
+  A1  HOLDS  The four rules and their factory were never opened after stage 2
+      where    strategies/LruPolicy.java:10
+      receipt  5 files in 14 later diffs: 70 of 70 marked "same"
+      receipt  5 of 5 byte-identical between stage 2 and stage 16
+  A2  HOLDS  The rule interface grew by methods that have a body, so no rule was reopened
+      where    strategies/EvictionPolicy.java:28 (protects), :36 (admit)
+      receipt  opened in 2 later stages (10, 12); 0 of its earlier lines rewritten
+      receipt  4 methods without a body, the same 4 that stage 2 wrote
+  A3  HOLDS  The list is a class of its own, and it stopped changing at stage 2
+      where    models/NodeList.java:10
+      receipt  "same" in 14 of 14 later diffs; 4 rule classes build one
+  A4  HOLDS  The lock is a private field of the cache; no method hands it out
+      where    services/Cache.java:62
+      receipt  taken at 34 places, all in Cache.java; 0 public methods return or take a lock
+      receipt  0 classes wrap a cache to make it thread-safe
+  A5  HOLDS  The caller's code runs with the lock released
+      where    services/Cache.java:309 (weigher), 310 (cost function), 522 (listener)
+      receipt  weigher :309; cost function :310; listener :522; loader :711; store write
+               :786; store delete :784
+      receipt  holds of the lock around each of those 6 calls, in its own method: 0, 0, 0,
+               0, 0, 0
+      receipt  newNode, which calls the weigher, is called from 7 places; 0 of them under
+               the lock
+  A6  HOLDS  Every entry that leaves, leaves through one method
+      where    services/Cache.java:474 (exit), :475 (the only map.remove)
+      receipt  map.remove appears 1 time in Cache.java, policy.onRemove 1 time, both inside
+               exit (lines 474 to 486)
+      receipt  exit is called from 10 places, for 6 causes: EXPIRED, EVICTED, REMOVED,
+               CLEARED, INVALIDATED, DEPENDENCY
+      receipt  later stages that added a line to it: stage 6 bytes +1, stage 7 loading +1,
+               stage 8 store +1, stage 9 depend +4, stage 16 durable +1; lines of it
+               rewritten: 0
+  A7  HOLDS  A write decides everything that can refuse it before it changes anything
+      where    services/Cache.java:329 (selectVictims), :334 (admit), :339 (the first
+               change)
+      receipt  2 refusals in write(), the last on line 336; 7 lines that change state, the
+               first on line 339
+      receipt  before the decision, lines 325 and 326 act: they clear entries already past
+               their deadline
+      receipt  the oracle compares the audit before and after every refusal: VERDICT: PASS 
+               seeds 6, operations 308400, checks 126460, failures 0
+  A8  HOLDS  Levels, sessions and the manager HAVE a cache; nothing extends it
+      where    services/LeveledCache.java:39
+      receipt  0 classes extend Cache; 0 static instances in the product
+      receipt  Cache.java in the diff of stage 11 (levels): "same"; of stage 13 (assembly):
+               "same"
+  A9  HOLDS  A concern adds a field to the node; the write path keeps its signature
+      where    services/Cache.java:321 (write), models/Node.java:8
+      receipt  write(Node) arrived in stage 4; its declaration changed in 0 of the 12 later
+               diffs
+      receipt  Node.java was opened by 8 stages (2, 3, 6, 7, 8, 10, 12, 14) and now has 14
+               fields
+
+B. Where each decision lives
+   under each: its file and line in the last stage, the recorded diff that brought the
+   line in, and how many later diffs rewrote that line
+  D01  the rule links the cache's own node
+       strategies/LruPolicy.java:17         stage  2, new file       rewritten since: 0
+  D02  the list is a class
+       models/NodeList.java:10              stage  1, new file       rewritten since: 0
+  D03  the rule offers candidates
+       strategies/EvictionPolicy.java:23    stage  2, new file       rewritten since: 0
+  D04  one lock, not read-write, not striped
+       services/Cache.java:62               stage  4, added line     rewritten since: 0
+  D05  the lock is inside: one-step putIfAbsent
+       services/Cache.java:232              stage  4, added line     rewritten since: 0
+  D06  one funnel for every exit
+       services/Cache.java:474              stage  5, added line     rewritten since: 0
+  D07  decide, then mutate
+       services/Cache.java:379              stage  6, added line     rewritten since: 0
+  D08  a refusal is counted, not thrown
+       services/Cache.java:331              stage  6, added line     rewritten since: 0
+  D09  a miss is null; a null value is refused
+       services/Cache.java:216              stage  1, new file       rewritten since: 0
+  D10  expiry: lazy, a bounded purge, a sweep
+       services/Cache.java:550              stage  3, added line     rewritten since: 0
+  D11  heap pairs are left to go stale
+       models/ExpiryHeap.java:27            stage  3, new file       rewritten since: 0
+  D12  events told after the lock
+       services/Cache.java:501              stage  5, added line     rewritten since: 0
+  D13  get itself loads, one load per key
+       services/Cache.java:679              stage  7, added line     rewritten since: 0
+  D14  store writes queued, one flusher
+       services/Cache.java:75               stage  8, added line     rewritten since: 0
+  D15  a write the store refuses leaves the cache
+       services/Cache.java:800              stage  8, added line     rewritten since: 0
+  D16  a cycle is refused at the door
+       models/DependencyGraph.java:29       stage  9, new file       rewritten since: 0
+  D17  protection is a question to the rule
+       strategies/EvictionPolicy.java:28    stage 10, added line     rewritten since: 0
+  D18  admission is a question to the rule
+       strategies/EvictionPolicy.java:36    stage 12, added line     rewritten since: 0
+  D19  levels are whole caches
+       services/LeveledCache.java:39        stage 11, new file       rewritten since: 0
+  D20  a transaction is layers outside the cache
+       services/Session.java:28             stage 14, new file       rewritten since: 0
+  D21  first commit wins, by version
+       services/Cache.java:956              stage 14, added line     rewritten since: 0
+  D22  undo is the write-set that came back
+       services/WriteCommand.java:24        stage 15, new file       rewritten since: 0
+  D23  the journal is written under the lock
+       services/Cache.java:369              stage 16, added line     rewritten since: 0
+  D24  the journal holds values and deadlines
+       repository/Journal.java:55           stage 16, new file       rewritten since: 0
+  D25  CLOCK's sweep clears bits as it looks
+       strategies/ClockPolicy.java:48       stage  2, new file       rewritten since: 0
+  D26  LFU: a map from count to list
+       strategies/LfuPolicy.java:18         stage  2, new file       rewritten since: 0
+  D27  audit() is a public test hook
+       services/Cache.java:1071             stage  1, new file       rewritten since: 0
+  D28  a ttl in a transaction counts from the SET
+       services/Session.java:66             stage 14, new file       rewritten since: 0
+  D29  a rule by name, in one place
+       strategies/Policies.java:13          stage  2, new file       rewritten since: 0
+  D30  a configuration that means nothing is refused
+       services/CacheBuilder.java:220       stage 13, added line     rewritten since: 0
+  D31  the manager is an object you create
+       services/CacheManager.java:15        stage 13, new file       rewritten since: 0
+  D32  no weigher means weight 1
+       services/CacheBuilder.java:41        stage  6, added line     rewritten since: 0
+  D33  one dummy node makes the list a ring
+       models/NodeList.java:11              stage  1, new file       rewritten since: 0
+  D34  get-or-create by name, in one step
+       services/CacheManager.java:21        stage 13, new file       rewritten since: 0
+  D35  a wrapper is a rule around a rule
+       strategies/PolicyWrapper.java:12     stage 10, new file       rewritten since: 0
+  D36  pinning answers one question
+       strategies/PinningPolicy.java:13     stage 12, new file       rewritten since: 0
+  D37  time is an interface the cache is handed
+       models/Clock.java:7                  stage  3, new file       rewritten since: 0
+  D38  commands are a table of handlers
+       services/CommandLoop.java:19         stage 13, new file       rewritten since: 0
+  38 of 38 lines found and in a recorded diff; 0 of them rewritten by a later stage
+
+C. The weak points, located (prep/drills/u14/lab/Owned.java makes four of them show)
+  W1  Cache is one large class                 services/Cache.java:49
+      1099 lines of 3645 in 54 product files (30 in 100); opened by 13 of 15 stages; the
+      next largest is LeveledCache, 368 lines
+  W2  the journal is written under the lock    services/Cache.java:369
+      inside write(), which put calls on line 221, between lock() on 219 and unlock() on 223
+  W3  write-through is serial                  services/Cache.java:769
+      one flusher at a time empties the queue, so store calls never overlap
+  W4  a refused update keeps the old value     services/Cache.java:331
+      the write returns false to put, and put returns nothing to the caller
+  W5  CLOCK changes bits while only looking    strategies/ClockPolicy.java:48
+      keys() walks coldFirst() too: services/Cache.java:186
+  W6  the levels are serial                    services/LeveledCache.java:38
+      one more lock around a move between two whole caches
+
+D. Cache.java, stage by stage (from each stage's recorded diff)
+   stage             lines   added  rewritten  taken out
+    1 core             83       0          0          0
+    2 rules           103      21          8          1
+    3 expiry          187      85          6          1
+    4 threads         348     181          8         20
+    5 exits           489     144          3          3
+    6 bytes           527      39          2          1
+    7 loading         613      86          4          0
+    8 store           746     133          1          0
+    9 depend          857     112          3          1
+   10 depevict        894      37          4          0
+   11 levels          894       0          0          0   not opened
+   12 wrappers        932      38          0          0
+   13 assembly        932       0          0          0   not opened
+   14 transact       1013      81          0          0
+   15 undo           1017       4          1          0
+   16 durable        1099      99          4         17
+   after stage 1: 1060 lines added, 44 rewritten, 44 taken out
+
+VERDICT: PASS  9 of 9 claims hold; 38 of 38 cited lines exist and are in a recorded diff

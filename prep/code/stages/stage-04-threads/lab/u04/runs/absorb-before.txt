@@ -1,0 +1,8 @@
+  .\Absorb.java:109: error: cannot find symbol
+  .\Absorb.java:48: error: cannot find symbol
+  .\Absorb.java:49: error: cannot find symbol
+  .\Absorb.java:53: error: cannot find symbol
+  .\Absorb.java:60: error: cannot find symbol
+    symbol:   method getRandom()
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no getRandom in the stage the checks do not compile: the rep starts here

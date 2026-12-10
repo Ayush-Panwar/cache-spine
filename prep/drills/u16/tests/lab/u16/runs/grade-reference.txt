@@ -1,0 +1,9 @@
+ok    the cache as it is: your tests pass (60039 checks, all passed)
+ok    m1 caught    a read does not count as a use
+ok    m2 caught    the cache holds one entry more than its capacity
+ok    m3 caught    a read returns an entry whose time has passed
+ok    m4 caught    a full cache drops the most recently used entry
+ok    m5 caught    a removed entry still counts against the capacity
+ok    m6 caught    an update of a held key, when full, evicts another entry
+ok    m7 caught    an update does not count as a use
+VERDICT: PASS  the tests pass on the cache and fail on 7 of 7 broken ones

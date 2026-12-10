@@ -1,0 +1,11 @@
+one heavy newcomer: a, b, c of 2 bytes each, asked for once each; big is 6 bytes
+  against the first victim  big admitted at its ask number 2   heard [EVICTED a, EVICTED b,
+      EVICTED c]
+  the stage, against all    big admitted at its ask number 4   heard [EVICTED a, EVICTED b,
+      EVICTED c]
+hot read 5 times, cold pinned, n put 3 times; the two wrappers in both orders
+  picks its own victim   Pinning(Admission(LRU))   [cold, n] rejected 1
+  picks its own victim   Admission(Pinning(LRU))   [cold, hot] rejected 3
+  the stage              Pinning(TinyLfu(LRU))     [cold, hot] rejected 3
+  the stage              TinyLfu(Pinning(LRU))     [cold, hot] rejected 3
+VERDICT: PASS  first-victim admits at ask 2; own-victim differs by order; the stage does not

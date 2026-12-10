@@ -1,0 +1,557 @@
+package services;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.BiFunction;
+import models.Audit;
+import models.CacheStats;
+import models.Clock;
+import models.ExpiryHeap;
+import models.Node;
+import models.RemovalCause;
+import models.RemovalEvent;
+import strategies.EvictionPolicy;
+import strategies.ExpiryPolicy;
+import strategies.RemovalListener;
+import strategies.Weigher;
+
+/**
+ * The cache: a map from each key to its node, and an order over the nodes that says
+ * which one
+ * leaves when there is no room.
+ * The order belongs to the eviction rule, which is handed each node.
+ * One lock guards everything; code the caller supplied never runs while it is held.
+ */
+public class Cache<K, V> {
+    public static final long NO_TTL = 0;
+    private static final long NEVER = Long.MAX_VALUE;
+    // expired entries cleared by one write, at most
+    private static final int PURGE = 16;
+
+    private int capacity;
+    private final Map<K, Node<K, V>> map = new HashMap<>();
+    private EvictionPolicy<K, V> policy;
+    private final Clock clock;
+    private final long defaultTtl;
+    private final ExpiryPolicy expiry;
+    private final ExpiryHeap<K, V> heap = new ExpiryHeap<>();
+    private final ReentrantLock lock = new ReentrantLock();
+    private volatile Thread sweeper;
+    private final CacheStats stats = new CacheStats();
+    private final RemovalListener<K, V> listener;
+    private final List<RemovalEvent<K, V>> events = new ArrayList<>();
+    private final Weigher<K, V> weigher;
+    private long weight;
+
+    public Cache(int capacity) {
+        this(new CacheBuilder<K, V>().capacity(capacity));
+    }
+
+    public Cache(int capacity, EvictionPolicy<K, V> policy) {
+        this(new CacheBuilder<K, V>().capacity(capacity).policy(() -> policy));
+    }
+
+    Cache(CacheBuilder<K, V> b) {
+        if (b.capacity <= 0) {
+            throw new IllegalArgumentException("capacity must be positive");
+        }
+        this.capacity = b.capacity;
+        this.clock = b.clock;
+        this.defaultTtl = b.defaultTtl;
+        this.expiry = b.expiry;
+        this.listener = b.listener;
+        this.weigher = b.weigher;
+        this.policy = b.policy.get();
+        if (b.sweepEvery > 0) startSweeper(b.sweepEvery, PURGE);
+    }
+
+    // ---- reading ----
+
+    public V get(K key) {
+        lock.lock();
+        try {
+            Node<K, V> node = find(key);
+            if (node != null) {
+                policy.onAccess(node);
+                if (node.ttl > 0) {
+                    node.expiresAt = expiry.afterRead(clock.now(), node.ttl,
+                            node.expiresAt);
+                }
+                stats.hits++;
+                return node.value;
+            }
+            stats.misses++;
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+        return null;
+    }
+
+    /** The value, if it is live, without counting as a use. */
+    public V peek(K key) {
+        lock.lock();
+        try {
+            Node<K, V> node = find(key);
+            return node == null ? null : node.value;
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    public boolean containsKey(K key) {
+        lock.lock();
+        try {
+            Node<K, V> node = find(key);
+            return node != null;
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    public int size() {
+        lock.lock();
+        try {
+            return map.size();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /** The keys, the one that would be evicted first at the front. */
+    public List<K> keys() {
+        lock.lock();
+        try {
+            List<K> keys = new ArrayList<>();
+            for (Node<K, V> node : policy.coldFirst()) keys.add(node.key);
+            return keys;
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /**
+     * The node for this key if it is live. An expired one leaves here, and counts
+     * as absent.
+     */
+    private Node<K, V> find(K key) {
+        Node<K, V> node = map.get(key);
+        if (node == null || node.expiresAt > clock.now()) return node;
+        exit(node, RemovalCause.EXPIRED);
+        return null;
+    }
+
+    // ---- writing ----
+
+    public void put(K key, V value) {
+        put(key, value, defaultTtl);
+    }
+
+    /**
+     * Store a value that stops being live `ttl` ticks from now; NO_TTL means it
+     * never expires.
+     */
+    public void put(K key, V value, long ttl) {
+        if (key == null || value == null) {
+            throw new IllegalArgumentException("null key or value");
+        }
+        Node<K, V> fresh = newNode(key, value, ttl);
+        lock.lock();
+        try {
+            write(fresh);
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    /**
+     * Store only if the key has no live value. Returns the value already there, or
+     * null if this one went in.
+     */
+    public V putIfAbsent(K key, V value) {
+        if (key == null || value == null) {
+            throw new IllegalArgumentException("null key or value");
+        }
+        Node<K, V> fresh = newNode(key, value, defaultTtl);
+        lock.lock();
+        try {
+            Node<K, V> node = find(key);
+            if (node != null) return node.value;
+            write(fresh);
+            return null;
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    /** Store only if the key has a live value. */
+    public boolean replace(K key, V value) {
+        if (key == null || value == null) {
+            throw new IllegalArgumentException("null key or value");
+        }
+        Node<K, V> fresh = newNode(key, value, defaultTtl);
+        lock.lock();
+        try {
+            Node<K, V> node = find(key);
+            if (node == null) return false;
+            return write(fresh);
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    /**
+     * Replace the value by a function of the value. The function is the caller's
+     * code, so it runs
+     * outside the lock: read, compute, then store only if nobody wrote in between;
+     * otherwise again.
+     */
+    public V compute(K key, BiFunction<? super K, ? super V,
+            ? extends V> function) {
+        while (true) {
+            V seen;
+            lock.lock();
+            try {
+                Node<K, V> node = find(key);
+                seen = node == null ? null : node.value;
+            } finally {
+                lock.unlock();
+                afterUnlock();
+            }
+            V next = function.apply(key, seen);
+            if (next == null) {
+                throw new IllegalArgumentException("null key or value");
+            }
+            Node<K, V> fresh = newNode(key, next, defaultTtl);
+            lock.lock();
+            try {
+                Node<K, V> node = find(key);
+                if ((node == null ? null : node.value) != seen) continue;
+                write(fresh);
+                return next;
+            } finally {
+                lock.unlock();
+                afterUnlock();
+            }
+        }
+    }
+
+    /**
+     * A node that is not in the cache yet. Whatever calls the caller's code to fill
+     * it in runs here, before the lock.
+     */
+    private Node<K, V> newNode(K key, V value, long ttl) {
+        Node<K, V> node = new Node<>(key, value);
+        node.ttl = ttl;
+        if (value != null) node.weight = weigher.weigh(key, value);
+        return node;
+    }
+
+    /**
+     * The one write path. Called under the lock. It first decides everything that
+     * could refuse
+     * the write, and only then changes anything: a refused write leaves the cache
+     * as it was.
+     */
+    private boolean write(Node<K, V> fresh) {
+        K key = fresh.key;
+        V value = fresh.value;
+        long ttl = fresh.ttl;
+        expireDue(PURGE);
+        Node<K, V> node = find(key);
+        long need = node == null ? fresh.weight : fresh.weight - node.weight;
+        List<Node<K, V>> victims = fresh.weight > capacity ? null
+                : selectVictims(need, node);
+        if (victims == null) {
+            stats.rejected++;
+            return false;
+        }
+        for (Node<K, V> victim : victims) {
+            exit(victim, RemovalCause.EVICTED);
+        }
+        long earlier = node == null ? NEVER : node.expiresAt;
+        if (node != null) {
+            tell(node, RemovalCause.REPLACED);
+            node.value = value;
+            policy.onAccess(node);
+            node.ttl = ttl;
+            node.expiresAt = ttl <= 0 ? NEVER : expiry.afterUpdate(clock.now(), ttl,
+                    node.expiresAt);
+            weight += fresh.weight - node.weight;
+            node.weight = fresh.weight;
+        } else {
+            node = fresh;
+            node.expiresAt = ttl <= 0 ? NEVER : expiry.afterCreate(clock.now(),
+                    ttl);
+            map.put(key, node);
+            policy.onInsert(node);
+            weight += node.weight;
+            stats.inserts++;
+        }
+        if (node.expiresAt < earlier) heap.add(node);
+        return true;
+    }
+
+    /**
+     * Decide: the entries that would have to leave to make this much room, coldest
+     * first.
+     * Null if no such set exists. It changes nothing.
+     */
+    private List<Node<K, V>> selectVictims(long need, Node<K, V> self) {
+        long free = capacity - weight;
+        if (need <= free) return List.of();
+        List<Node<K, V>> victims = new ArrayList<>();
+        for (Node<K, V> candidate : policy.coldFirst()) {
+            if (candidate == self) continue;
+            victims.add(candidate);
+            free += candidate.weight;
+            if (need <= free) return victims;
+        }
+        return null;
+    }
+
+    /**
+     * Change the budget on a live cache. Shrinking it is one more operation that
+     * needs room: decide who leaves under the new budget, then let them go
+     * through the one way out. A resize that cannot be met changes nothing.
+     */
+    public boolean resize(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("capacity must be positive");
+        }
+        lock.lock();
+        try {
+            expireDue(PURGE);
+            int old = this.capacity;
+            this.capacity = capacity;
+            List<Node<K, V>> victims = selectVictims(0, null);
+            if (victims == null) {
+                this.capacity = old;
+                stats.rejected++;
+                return false;
+            }
+            for (Node<K, V> victim : victims) {
+                exit(victim, RemovalCause.EVICTED);
+            }
+            return true;
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    public V remove(K key) {
+        lock.lock();
+        try {
+            return erase(key);
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    /**
+     * An explicit delete, under the lock: the entry leaves and the old value is
+     * returned.
+     */
+    private V erase(K key) {
+        Node<K, V> node = find(key);
+        if (node == null) return null;
+        exit(node, RemovalCause.REMOVED);
+        return node.value;
+    }
+
+    public void clear() {
+        lock.lock();
+        try {
+            for (Node<K, V> node : new ArrayList<>(map.values())) {
+                exit(node, RemovalCause.CLEARED);
+            }
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    // ---- leaving ----
+
+    /**
+     * The one way out. Every entry that leaves, for any cause, leaves through here
+     * and is told once.
+     */
+    private void exit(Node<K, V> node, RemovalCause cause) {
+        map.remove(node.key);
+        policy.onRemove(node);
+        weight -= node.weight;
+        tell(node, cause);
+    }
+
+    /**
+     * Count it, and queue the event. The listener hears it after the lock is
+     * released.
+     */
+    private void tell(Node<K, V> node, RemovalCause cause) {
+        stats.exit(cause);
+        if (listener != null) events.add(new RemovalEvent<>(node, cause));
+    }
+
+    /**
+     * Everything that must not run under the lock runs here, straight after it is
+     * released.
+     */
+    private void afterUnlock() {
+        if (lock.isHeldByCurrentThread()) return;
+        deliver();
+    }
+
+    private void deliver() {
+        if (listener == null) return;
+        List<RemovalEvent<K, V>> batch;
+        lock.lock();
+        try {
+            if (events.isEmpty()) return;
+            batch = new ArrayList<>(events);
+            events.clear();
+        } finally {
+            lock.unlock();
+        }
+        int failed = 0;
+        for (RemovalEvent<K, V> event : batch) {
+            try {
+                listener.onRemoval(event);
+            } catch (RuntimeException thrown) {
+                failed++;
+            }
+        }
+        if (failed == 0) return;
+        lock.lock();
+        try {
+            stats.listenerFailures += failed;
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /**
+     * Clear entries whose deadline has passed, at most `maxWork` of them. Returns
+     * how many left.
+     */
+    public int sweep(int maxWork) {
+        lock.lock();
+        try {
+            return expireDue(maxWork);
+        } finally {
+            lock.unlock();
+            afterUnlock();
+        }
+    }
+
+    private int expireDue(int maxWork) {
+        long now = clock.now();
+        int cleared = 0;
+        while (cleared < maxWork) {
+            Node<K, V> node = heap.pollDue(now);
+            if (node == null) break;
+            // the entry already left: the pair was stale
+            if (map.get(node.key) != node) {
+                continue;
+            }
+            // its deadline moved out: pair it again
+            if (node.expiresAt > now) {
+                if (node.expiresAt != NEVER) heap.add(node);
+                continue;
+            }
+            exit(node, RemovalCause.EXPIRED);
+            cleared++;
+        }
+        return cleared;
+    }
+
+    /**
+     * A background thread that clears the expired. It calls the same sweep a caller
+     * could, on this cache.
+     */
+    public void startSweeper(long periodMillis, int maxWork) {
+        Thread thread = new Thread(() -> {
+            try {
+                while (!Thread.currentThread().isInterrupted()) {
+                    Thread.sleep(periodMillis);
+                    sweep(maxWork);
+                }
+            } catch (InterruptedException stop) {
+                Thread.currentThread().interrupt();
+            }
+        }, "cache-sweeper");
+        thread.setDaemon(true);
+        sweeper = thread;
+        thread.start();
+    }
+
+    public void close() {
+        Thread running = sweeper;
+        if (running != null) running.interrupt();
+    }
+
+    // ---- the rule ----
+
+    /**
+     * Change the rule on a live cache. The new rule is handed the entries coldest
+     * first, so it inherits the old order.
+     */
+    public void setPolicy(EvictionPolicy<K, V> next) {
+        lock.lock();
+        try {
+            List<Node<K, V>> order = new ArrayList<>();
+            for (Node<K, V> node : policy.coldFirst()) order.add(node);
+            policy = next;
+            for (Node<K, V> node : order) policy.onInsert(node);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public CacheStats stats() {
+        lock.lock();
+        try {
+            return stats.copy();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /**
+     * A copy of the inside, for the invariant sheet. A test hook: it is not part of
+     * what a caller uses.
+     */
+    public Audit<K> audit() {
+        lock.lock();
+        try {
+            Audit<K> audit = new Audit<>();
+            audit.capacity = capacity;
+            audit.index.addAll(map.keySet());
+            for (Node<K, V> node : policy.coldFirst()) audit.order.add(node.key);
+            audit.now = clock.now();
+            audit.heap = heap.earliest();
+            audit.stats = stats.copy();
+            audit.undelivered = events.size();
+            audit.weight = weight;
+            for (Node<K, V> node : map.values()) {
+                if (node.expiresAt != NEVER) {
+                    audit.deadlines.put(node.key, node.expiresAt);
+                }
+                audit.weights.put(node.key, node.weight);
+            }
+            return audit;
+        } finally {
+            lock.unlock();
+        }
+    }
+}

@@ -1,0 +1,22 @@
+{
+ "by": "lab/u23/drivers/Trace.java",
+ "ends": false,
+ "ordered": false,
+ "indexLabel": "on disk, in the store's directory",
+ "legend": "Each box is an entry the running process holds in memory. Under the boxes is what the directory holds: the snapshot and the log, each record put into words.",
+ "frames": [
+  {"op": "a process starts on an empty directory", "result": "nothing to replay", "list": [], "index": ["log-0: empty"]},
+  {"op": "SET a 1", "result": "1 record", "list": [{"key": "a", "value": "1", "note": "just written or rebuilt"}], "index": ["log-0, record 1: a=1"]},
+  {"op": "SET b 2", "result": "1 record", "list": [{"key": "a", "value": "1", "note": ""}, {"key": "b", "value": "2", "note": "just written or rebuilt"}], "index": ["log-0, record 1: a=1", "log-0, record 2: b=2"]},
+  {"op": "SET t short, for 10 ticks", "result": "the record says until tick 10", "list": [{"key": "a", "value": "1", "note": ""}, {"key": "b", "value": "2", "note": ""}, {"key": "t", "value": "short (until tick 10)", "note": "just written or rebuilt"}], "index": ["log-0, record 1: a=1", "log-0, record 2: b=2", "log-0, record 3: t=short until tick 10"]},
+  {"op": "BEGIN, SET a 10, DEL b, SET c 3", "result": "waiting in the session's layer: nothing in the store, nothing on disk", "list": [{"key": "a", "value": "1", "note": ""}, {"key": "b", "value": "2", "note": ""}, {"key": "t", "value": "short (until tick 10)", "note": ""}], "index": ["log-0, record 1: a=1", "log-0, record 2: b=2", "log-0, record 3: t=short until tick 10"]},
+  {"op": "COMMIT", "result": "three changes, 1 record", "list": [{"key": "a", "value": "10", "note": "just written or rebuilt"}, {"key": "c", "value": "3", "note": "just written or rebuilt"}, {"key": "t", "value": "short (until tick 10)", "note": ""}], "index": ["log-0, record 1: a=1", "log-0, record 2: b=2", "log-0, record 3: t=short until tick 10", "log-0, record 4: a=10 + b gone + c=3"]},
+  {"op": "the process dies; a new one starts", "result": "the snapshot (none), then 4 records", "list": [{"key": "a", "value": "10", "note": "just written or rebuilt"}, {"key": "c", "value": "3", "note": "just written or rebuilt"}, {"key": "t", "value": "short (until tick 10)", "note": "just written or rebuilt"}], "index": ["log-0, record 1: a=1", "log-0, record 2: b=2", "log-0, record 3: t=short until tick 10", "log-0, record 4: a=10 + b gone + c=3"]},
+  {"op": "10 ticks pass; the process dies; a new one starts", "result": "t's record is read and skipped: it is past tick 10", "list": [{"key": "a", "value": "10", "note": ""}, {"key": "c", "value": "3", "note": ""}], "index": ["log-0, record 1: a=1", "log-0, record 2: b=2", "log-0, record 3: t=short until tick 10", "log-0, record 4: a=10 + b gone + c=3"]},
+  {"op": "SAVE", "result": "the live entries become the snapshot; a new, empty log", "list": [{"key": "a", "value": "10", "note": ""}, {"key": "c", "value": "3", "note": ""}], "index": ["snapshot: the log that follows it is log-1", "snapshot, entry 1: a=10", "snapshot, entry 2: c=3", "log-1: empty"]},
+  {"op": "SET d 4", "result": "1 record, in the new log", "list": [{"key": "a", "value": "10", "note": ""}, {"key": "c", "value": "3", "note": ""}, {"key": "d", "value": "4", "note": "just written or rebuilt"}], "index": ["snapshot: the log that follows it is log-1", "snapshot, entry 1: a=10", "snapshot, entry 2: c=3", "log-1, record 1: d=4"]},
+  {"op": "SET e 5, and the process dies half way into the record", "result": "no process is running; half a record is on disk", "list": [], "index": ["snapshot: the log that follows it is log-1", "snapshot, entry 1: a=10", "snapshot, entry 2: c=3", "log-1, record 1: d=4", "log-1, half a record: fcf13ab5 S ZQ NQ 9"]},
+  {"op": "a new process starts", "result": "the torn half fails its checksum and is cut off the file", "list": [{"key": "a", "value": "10", "note": ""}, {"key": "c", "value": "3", "note": ""}, {"key": "d", "value": "4", "note": ""}], "index": ["snapshot: the log that follows it is log-1", "snapshot, entry 1: a=10", "snapshot, entry 2: c=3", "log-1, record 1: d=4"]},
+  {"op": "SET f 6", "result": "1 record, on a line of its own", "list": [{"key": "a", "value": "10", "note": ""}, {"key": "c", "value": "3", "note": ""}, {"key": "d", "value": "4", "note": ""}, {"key": "f", "value": "6", "note": "just written or rebuilt"}], "index": ["snapshot: the log that follows it is log-1", "snapshot, entry 1: a=10", "snapshot, entry 2: c=3", "log-1, record 1: d=4", "log-1, record 2: f=6"]}
+ ]
+}

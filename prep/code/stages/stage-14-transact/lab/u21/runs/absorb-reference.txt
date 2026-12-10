@@ -1,0 +1,10 @@
+ok    1  countOf and keysOf after three plain SETs
+ok    2  an overwrite moves the key from the old value to the new
+ok    3  a DELETE takes the key out
+ok    4  an open transaction's writes are not in the index
+ok    5  after COMMIT all of them are, and a listener never saw half
+ok    6  a ROLLBACK and a refused COMMIT leave the index alone
+ok    7  an entry past its deadline is not counted, swept or not
+ok    8  an evicted entry leaves the index
+ok    9  clear empties it
+VERDICT: PASS  9 of 9 checks

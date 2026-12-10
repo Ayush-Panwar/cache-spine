@@ -1,0 +1,21 @@
+{
+ "by": "lab/u21/drivers/Trace.java",
+ "ends": false,
+ "ordered": false,
+ "indexLabel": "ann's open layers, innermost first",
+ "legend": "Each box is a key the store holds, with its value and the number of the write that made it. That is all bob can see. Under the boxes are the layers ann has open, which only ann can see.",
+ "frames": [
+  {"op": "SET a 1", "result": "straight into the store", "list": [{"key": "a", "value": "1 (write 1)", "note": "just written"}], "index": []},
+  {"op": "BEGIN", "result": "", "list": [{"key": "a", "value": "1 (write 1)", "note": ""}], "index": ["layer 1: empty"]},
+  {"op": "SET a 2", "result": "", "list": [{"key": "a", "value": "1 (write 1)", "note": ""}], "index": ["layer 1: a=2"]},
+  {"op": "BEGIN", "result": "", "list": [{"key": "a", "value": "1 (write 1)", "note": ""}], "index": ["layer 2: empty", "layer 1: a=2"]},
+  {"op": "SET b 3", "result": "", "list": [{"key": "a", "value": "1 (write 1)", "note": ""}], "index": ["layer 2: b=3", "layer 1: a=2"]},
+  {"op": "bob: GET a", "result": "bob reads 1", "list": [{"key": "a", "value": "1 (write 1)", "note": ""}], "index": ["layer 2: b=3", "layer 1: a=2"]},
+  {"op": "COMMIT", "result": "all layers into the store", "list": [{"key": "a", "value": "2 (write 2)", "note": "just written"}, {"key": "b", "value": "3 (write 3)", "note": "just written"}], "index": []},
+  {"op": "SET c 4", "result": "straight into the store", "list": [{"key": "a", "value": "2 (write 2)", "note": ""}, {"key": "b", "value": "3 (write 3)", "note": ""}, {"key": "c", "value": "4 (write 4)", "note": "just written"}], "index": []},
+  {"op": "bob: GET b", "result": "bob reads 3", "list": [{"key": "a", "value": "2 (write 2)", "note": ""}, {"key": "b", "value": "3 (write 3)", "note": ""}, {"key": "c", "value": "4 (write 4)", "note": ""}], "index": []},
+  {"op": "ROLLBACK", "result": "refused: no transaction", "list": [{"key": "a", "value": "2 (write 2)", "note": ""}, {"key": "b", "value": "3 (write 3)", "note": ""}, {"key": "c", "value": "4 (write 4)", "note": ""}], "index": []},
+  {"op": "bob: GET a", "result": "bob reads 2", "list": [{"key": "a", "value": "2 (write 2)", "note": ""}, {"key": "b", "value": "3 (write 3)", "note": ""}, {"key": "c", "value": "4 (write 4)", "note": ""}], "index": []},
+  {"op": "COMMIT", "result": "refused: no transaction", "list": [{"key": "a", "value": "2 (write 2)", "note": ""}, {"key": "b", "value": "3 (write 3)", "note": ""}, {"key": "c", "value": "4 (write 4)", "note": ""}], "index": []}
+ ]
+}

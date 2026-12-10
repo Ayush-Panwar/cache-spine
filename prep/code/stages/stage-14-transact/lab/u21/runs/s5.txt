@@ -1,0 +1,9 @@
+a counter: ann and bob each read it and write back one more
+  hits = 10, written by write number 1
+  ann's COMMIT accepted: hits = 11, written by write number 2
+  bob's COMMIT refused: conflict on hits: it changed after this transaction first saw it
+  hits = 11, seen-by = null   none of bob's writes went in
+  bob starts again: reads 11, writes 12, COMMIT accepted: hits = 12
+ann: BEGIN, SET a outer, BEGIN
+  the second BEGIN is refused: already in a transaction
+VERDICT: PASS  the second COMMIT was refused whole; but a BEGIN inside a BEGIN is refused

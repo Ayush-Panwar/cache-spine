@@ -1,0 +1,7 @@
+capacity 3, least recently used; derived is computed from base
+  three puts, get derived   coldest first [base, other, derived]
+  put new                   coldest first [other, new]
+  the listener heard        [EVICTED base=1, DEPENDENCY derived=2]
+  one slot was needed; 2 entries left, and the second was the most recently used entry in
+      the cache
+VERDICT: PASS  evicting base took derived with it: 2 exits for 1 slot

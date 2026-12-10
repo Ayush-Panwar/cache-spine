@@ -1,0 +1,7 @@
+  ok  1 shrink the budget from 10 to 5: the coldest leave until it fits
+  ok  2 every one of those exits is told, once, as an eviction
+  ok  3 the new budget is the budget from then on
+  ok  4 growing the budget evicts nothing, and the room is usable
+  ok  5 a budget of zero is refused, as it is at construction, and nothing changes
+  ok  6 20,000 random operations with a resize now and then: never over the budget of the moment
+VERDICT: PASS  6 of 6 checks

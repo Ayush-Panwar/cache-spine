@@ -1,0 +1,17 @@
+schedule: a writer is updating k when its deadline passes and the sweep comes
+  every entry lives 5 ticks; k is put at tick 0
+  W: put(k, 2) at tick 3. The value is set. W is stopped before the rule moves k
+  and before the deadline is renewed: it still says tick 5
+  the clock moves to tick 6
+  S: sweep, while W is stopped. S ran to its end and cleared 1 entry: k, under W
+  W's call threw java.lang.NullPointerException
+  the map holds [], the rule holds [] coldest first, capacity 3
+  the sheet: every rule on it holds
+  get(k) = null
+schedule: the sweep is removing the expired k when a writer puts k again
+  S: sweep at tick 6. k is out of the map; S is stopped before the rule unlinks it.
+  W: put(k, 2), while S is stopped. W ran to its end
+  the map holds [k], the rule holds [k] coldest first, capacity 3
+  the sheet: every rule on it holds
+  get(k) = 2
+VERDICT: PASS  reproduced: the unlocked sweep took k from under the writer

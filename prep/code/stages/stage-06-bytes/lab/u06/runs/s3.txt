@@ -1,0 +1,12 @@
+budget 10, three entries of 3: weight 9
+  put d, 5 bytes       keys [c, d]   weight 8
+                       told: [EVICTED a=aaa, EVICTED b=bbb]
+a value heavier than the whole budget
+  put big, 11 bytes    threw NullPointerException   keys []   weight 0
+                       told: [EVICTED c=ccc, EVICTED d=ddddd]
+an update that grows the coldest entry: a from 3 bytes to 8
+  put a, 8 bytes       threw NullPointerException   keys [c]   weight 3
+                       told: [EVICTED a=aaa, EVICTED b=bbb, REPLACED a=aaa]
+  get a                null
+  the sheet: []
+VERDICT: PASS  one put, two exits; oversized emptied the cache; a growing update evicted itself

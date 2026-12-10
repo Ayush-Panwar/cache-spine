@@ -1,0 +1,10 @@
+visit ann                waiting [ann]              came back []                 first: ann
+visit bob                waiting [ann, bob]         came back []                 first: ann
+visit cy                 waiting [ann, bob, cy]     came back []                 first: ann
+visit bob                waiting [ann, cy]          came back [bob]              first: ann
+visit ann                waiting [cy]               came back [ann, bob]         first: cy
+visit dee                waiting [cy, dee]          came back [ann, bob]         first: cy
+visit bob                waiting [cy, dee]          came back [ann, bob]         first: cy
+visit cy                 waiting [dee]              came back [ann, bob, cy]     first: dee
+visit eve                waiting [dee, eve]         came back [ann, bob, cy]     first: dee
+VERDICT: PASS  9 visits, 3 users taken out of the list, 2 still waiting

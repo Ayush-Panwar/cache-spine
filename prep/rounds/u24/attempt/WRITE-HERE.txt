@@ -1,0 +1,11 @@
+Your answer to the round goes in this folder:
+
+  Main.java                    the numbered lines you agreed, what is out, the ledger;
+                               java Main dir is the command line
+  models/                      your data types
+  services/KeyValueStore.java  package services
+  services/CommandLoop.java    package services
+  repository/                  whatever writes to the disk
+  tests, and a README          they are part of what you hand over
+
+Grade it from prep/rounds/u24:   bash lab/u24/drill/grade.sh

@@ -1,0 +1,36 @@
+  ok     [written] v1 at tick 0, v2 at tick 10. As of 0
+             v1
+  ok     [written] as of 9: the last write at or before
+             v1
+  ok     [written] as of 10
+             v2
+  ok     [written] as of 999: no deadline, so still v2
+             v2
+  ok     [written] as of -1: before the first write
+             null
+  ok     [written] a key never written
+             null
+  WRONG  [written] compute at tick 20 is a write too
+             v2   (expected v2+)
+  ok     [written] and the tick before it still reads v2
+             v2
+  ok     [expired] t=x at tick 20 for 5 ticks. As of 24
+             x
+  WRONG  [expired] as of 25: it had stopped being live
+             x   (expected null)
+  WRONG  [expired] at tick 25 the entry has left, and its past with it
+             x   (expected null)
+  WRONG  [commit] a write in an open transaction has no time yet
+             v2   (expected v2+)
+  WRONG  [commit] it is written at the tick of the COMMIT, 30
+             v2   (expected tx)
+  WRONG  [commit] and not at the tick of the SET
+             v2   (expected v2+)
+  WRONG  [removed] remove(k): no past
+             v2   (expected null)
+  WRONG  [removed] written again at 30: a new entry, a new history
+             v2   (expected null)
+  WRONG  [evicted] capacity 2: k was pushed out, and has no past
+             again   (expected null)
+the grader: FAIL  8 of 17 checks
+VERDICT: PASS  the grader refused the wrong version

@@ -1,0 +1,10 @@
+ok    1  keys() is the eviction order: lowest priority first
+ok    2  the lowest priority leaves, though it was the last one used
+ok    3  equal priorities: the least recently used of them leaves
+ok    4  written again, an entry stays in its priority
+ok    5  expired first: the expired entry leaves, whatever its priority, and nobody is evicted
+ok    6  a removed entry is forgotten by the rule
+ok    7  setPolicy on a live cache: the new rule takes over the entries
+ok    8  under pinning(): the lowest priority is pinned, the next lowest leaves
+ok    9  a budget in bytes: victims are taken in the same order until it fits
+VERDICT: PASS  9 of 9 checks

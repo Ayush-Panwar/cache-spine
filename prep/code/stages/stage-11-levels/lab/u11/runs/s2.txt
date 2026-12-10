@@ -1,0 +1,4 @@
+three levels of two entries each; three puts
+  L1 [b, c] L2 [] L3 []
+  get a -> null, after asking 3 levels: L1 dropped it, and L2 and L3 were never given anything
+VERDICT: PASS  3 levels exist, L2 and L3 hold 0 entries, and the victim of L1 is gone

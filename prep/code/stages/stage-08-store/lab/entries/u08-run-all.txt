@@ -1,0 +1,17 @@
+VERDICT: PASS  no invalidateNamespace yet: the checks do not compile; the rep starts here
+VERDICT: PASS  7 of 7 checks
+VERDICT: PASS  12 of 12 checks
+VERDICT: PASS  7 meetings; 5 writes lost by dying; 1 reader waited under write-through
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 268187, checks 72030, failures 0
+VERDICT: PASS  3 values written, 2 readable, 0 after a restart: the cache is the only copy
+VERDICT: PASS  one thread: right; two writers: cache k=2, store k=1, for good
+VERDICT: PASS  the cache and the store both hold k=2; 50 puts waited for 50 calls to the store
+VERDICT: PASS  50 puts, 5 flushes; 3 wrong answers: a lost, x back, 1 write for a read
+VERDICT: PASS  a read back as 1, x gone, 0 writes for a read; a stale price 10 remains
+VERDICT: PASS  invalidate left 3 rows; one refused write: a is held, every call throws
+VERDICT: PASS  the refused entry left, told once; b reached the store; storeFailures 1
+VERDICT: PASS  steps/s7/Cache.java and services/Cache.java differ in 2 lines: the package
+VERDICT: PASS  StoreMain ran to its end: 14 lines of state, 1 refusal told as INVALIDATED
+VERDICT: PASS  9 frames, 3 flushes forced before the batch was full, 7 calls to the store
+VERDICT: PASS  wrong: cache k=2, store k=1; this stage: cache k=2, store k=2

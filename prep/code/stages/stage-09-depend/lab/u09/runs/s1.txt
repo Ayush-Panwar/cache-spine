@@ -1,0 +1,4 @@
+price = 100, tax = 18; the program adds them and stores total = 118
+  put price=200         price = 200, tax = 18, total = 118
+  price + tax is 218; the cache answers 118 for total, as a hit
+VERDICT: PASS  total is still 118 after price became 200: the cache was never told

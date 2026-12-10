@@ -1,0 +1,7 @@
+Absorb.java:59: error: cannot find symbol
+Absorb.java:77: error: cannot find symbol
+Absorb.java:88: error: cannot find symbol
+Absorb.java:114: error: cannot find symbol
+4 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no resize in the stage the checks do not compile: the rep starts here

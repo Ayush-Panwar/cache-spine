@@ -1,0 +1,11 @@
+the grader, on lab/u16/wrong:
+  | ok    1  nobody has visited: null
+  | ok    2  three visitors, each once: the earliest
+  | ok    3  the earliest comes back: the next one is first
+  | ok    4  one taken from the middle: the order of the rest holds
+  | FAIL  5  a third visit does not bring a user back   got [bob, ann]
+  | FAIL  6  everybody has come back: null   got ann
+  | FAIL  7  a fourth and fifth visit change nothing; a new user is first   got [ann, dee]
+  | FAIL  8  20,000 seeded visits agree with a plain count   got visit 201: 139 waiting, not 136
+  | VERDICT: FAIL  4 of 8 checks failed
+VERDICT: PASS  the grader refused the wrong answer: 4 of 8 checks did not hold

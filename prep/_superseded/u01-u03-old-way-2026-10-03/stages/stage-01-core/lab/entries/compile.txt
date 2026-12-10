@@ -1,0 +1,8 @@
+javac javac 26.0.2.1
+files compiled:
+  Main.java
+  lab/oracle/Invariants.java
+  lab/oracle/RandomOps.java
+  models/Entry.java
+  services/Cache.java
+status: OK

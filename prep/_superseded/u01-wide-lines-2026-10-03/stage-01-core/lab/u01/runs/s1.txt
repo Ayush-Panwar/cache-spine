@@ -1,0 +1,5 @@
+put a, b, c, d, e     size 5
+get a -> 1
+get z -> null
+we wanted room for 2 and it holds 5
+VERDICT: PASS  step 1 keeps every key it is given: 5 of 5

@@ -1,0 +1,7 @@
+capacity 2, least frequently used
+put a for 5 ticks, get a, get a; 5 ticks pass; put a again
+  step 1   the rule heard: onAccess(a)   a's count 4
+           then put b, put c: b leaves
+  step 2   the rule heard: onRemove(a), onInsert(a)   a's count 1
+           then put b, put c: a leaves
+VERDICT: PASS  step 1 promoted a dead entry, count 4; step 2 inserted a new one, count 1

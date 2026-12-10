@@ -1,0 +1,16 @@
+VERDICT: PASS  with no resize in the stage the checks do not compile: the rep starts here
+VERDICT: PASS  6 of 6 checks
+VERDICT: PASS  BytesMain ran to its end: 6 lines of state, 1 refusal that told nobody
+VERDICT: PASS  10 of 10 checks
+VERDICT: PASS  5 of 5 interactions behaved as printed above
+VERDICT: PASS  4 lies, and the sheet was clean after every one
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 267424, checks 72030, failures 0
+VERDICT: PASS  capacity 10 held 25 bytes in 5 entries, evicted nothing: it counts entries
+VERDICT: PASS  weight 14, budget 10: counted, not bounded; no weigher: weight 2, 2 entries
+VERDICT: PASS  one put, two exits; oversized emptied the cache; a growing update evicted itself
+VERDICT: PASS  both guards hold; but a put refused half way had already evicted 2 entries
+VERDICT: PASS  steps/s5/Cache.java and services/Cache.java differ in 2 lines: the package
+VERDICT: PASS  the put that cannot fit was refused and changed nothing; the others fitted
+VERDICT: PASS  8 frames, 3 evictions, 1 refusal, 1 expiry
+VERDICT: PASS  wrong: 2 refusals, each at weight 11 of 10 (I9); finished: 2 refusals, weight 9

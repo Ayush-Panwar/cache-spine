@@ -1,0 +1,30 @@
+id	axis	failure (short)	disposition	home	how it is made to happen here
+F01	between concerns	an expired entry promoted or counted	FORCE	u03	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F02	between concerns	a stale heap pair removes a key that was put again	FORCE	u03	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F03	between concerns	the sweeper and a writer on one key	FORCE	u04	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F04	between concerns	a read lock on an LRU read	FORCE	u04	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F05	between concerns	check-then-act putIfAbsent	FORCE	u04	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F06	between concerns	a listener called under the lock	FORCE	u05	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F07	between concerns	an exit told twice, or never	FORCE	u05	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F08	between concerns	store, then weigh: over budget after a refusal	FORCE	u06	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F09	between concerns	a weigher that lies	FORCE	u06	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F10	between concerns	a loaded value stored over a newer write	FORCE	u07	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F11	between concerns	a slow load under the lock	FORCE	u07	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F12	between concerns	a dirty entry evicted unflushed	FORCE	u08	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F13	between concerns	two writers in two orders	FORCE	u08	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F14	between concerns	a cycle accepted	FORCE	u09	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F15	between concerns	children recomputed before parents	FORCE	u09	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F16	between concerns	an edge left after its entry is gone	FORCE	u09	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F17	between concerns	every key protected, nothing to evict	FORCE	u10	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F18	between concerns	a key in two levels, or in none	FORCE	u11	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F19	between concerns	lock order across levels	FORCE	u11	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F20	between concerns	a heavy newcomer admitted against one small victim	FORCE	u12	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F21	between concerns	the wrapper order reversed	FORCE	u12	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F22	between concerns	a key expiring under an open transaction	FORCE	u21	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F23	between concerns	two sessions committing one key	FORCE	u21	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F24	between concerns	a listener told of a write that was rolled back	FORCE	u21	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F25	between concerns	undo of an entry already expired	FORCE	u22	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F26	between concerns	redo surviving a new write	FORCE	u22	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F27	between concerns	a crash between the change and its log record	FORCE	u23	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F28	between concerns	a torn last record	FORCE	u23	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh
+F29	between concerns	a log replayed twice	FORCE	u23	a wrong version or a forced interleaving in that stage's lab, run once by stage.sh

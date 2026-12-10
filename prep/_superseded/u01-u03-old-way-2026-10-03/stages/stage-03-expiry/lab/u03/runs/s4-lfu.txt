@@ -1,0 +1,4 @@
+A used three times, B once        keys: [A, B]
+remove(B): the lowest bucket is empty  keys: [A]
+evict() = A
+VERDICT: PASS evict() after a removal returned the key that was left

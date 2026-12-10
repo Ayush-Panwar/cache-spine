@@ -1,0 +1,3 @@
+LeveledCache.java, the stage against step 14: 4 lines differ
+  (the package line, old and new, and two import lines)
+VERDICT: PASS  step 14's LeveledCache is the stage's, in another package

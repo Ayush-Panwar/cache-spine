@@ -1,0 +1,4 @@
+    10 keys held; remove the newest:     10 keys compared
+  1000 keys held; remove the newest:   1000 keys compared
+100000 keys held; remove the newest: 100000 keys compared
+VERDICT: PASS a removal compared every key held, at every size

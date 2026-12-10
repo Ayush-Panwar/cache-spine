@@ -1,0 +1,411 @@
+{
+ "previous": "design/final",
+ "files": {
+  "Main.java": {
+   "status": "same",
+   "lines": 117,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/Audit.java": {
+   "status": "same",
+   "lines": 36,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/CacheStats.java": {
+   "status": "same",
+   "lines": 62,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/Clock.java": {
+   "status": "same",
+   "lines": 11,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/Command.java": {
+   "status": "same",
+   "lines": 8,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/ConflictException.java": {
+   "status": "same",
+   "lines": 12,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/DependencyGraph.java": {
+   "status": "same",
+   "lines": 125,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/ExpiryHeap.java": {
+   "status": "same",
+   "lines": 43,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/FrequencySketch.java": {
+   "status": "same",
+   "lines": 50,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/LevelSpec.java": {
+   "status": "same",
+   "lines": 19,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/LevelStats.java": {
+   "status": "same",
+   "lines": 44,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/Load.java": {
+   "status": "same",
+   "lines": 32,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/ManualClock.java": {
+   "status": "same",
+   "lines": 16,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/Node.java": {
+   "status": "same",
+   "lines": 28,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/NodeList.java": {
+   "status": "same",
+   "lines": 74,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/RemovalCause.java": {
+   "status": "same",
+   "lines": 13,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/RemovalEvent.java": {
+   "status": "same",
+   "lines": 33,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/StoreWrite.java": {
+   "status": "same",
+   "lines": 17,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/Write.java": {
+   "status": "same",
+   "lines": 33,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "models/WriteLayer.java": {
+   "status": "same",
+   "lines": 59,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "repository/Codec.java": {
+   "status": "same",
+   "lines": 18,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "repository/HeapStorage.java": {
+   "status": "new",
+   "lines": 30,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "repository/Journal.java": {
+   "status": "same",
+   "lines": 234,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "repository/MapStore.java": {
+   "status": "same",
+   "lines": 36,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "repository/Storage.java": {
+   "status": "new",
+   "lines": 16,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "repository/Store.java": {
+   "status": "same",
+   "lines": 13,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/Cache.java": {
+   "status": "same",
+   "lines": 1099,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/CacheBuilder.java": {
+   "status": "same",
+   "lines": 244,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/CacheManager.java": {
+   "status": "same",
+   "lines": 32,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/CommandLoop.java": {
+   "status": "same",
+   "lines": 83,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/History.java": {
+   "status": "same",
+   "lines": 37,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/LeveledCache.java": {
+   "status": "same",
+   "lines": 368,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/Session.java": {
+   "status": "same",
+   "lines": 157,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/StoredCache.java": {
+   "status": "new",
+   "lines": 48,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/WriteCommand.java": {
+   "status": "same",
+   "lines": 30,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/ClockPolicy.java": {
+   "status": "same",
+   "lines": 64,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/CommitAll.java": {
+   "status": "same",
+   "lines": 19,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/CommitRule.java": {
+   "status": "same",
+   "lines": 14,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/EvictionPolicy.java": {
+   "status": "same",
+   "lines": 39,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/ExpireAfterAccess.java": {
+   "status": "same",
+   "lines": 16,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/ExpireAfterWrite.java": {
+   "status": "same",
+   "lines": 16,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/ExpiryPolicy.java": {
+   "status": "same",
+   "lines": 14,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/FifoPolicy.java": {
+   "status": "same",
+   "lines": 24,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/LeastImpactPolicy.java": {
+   "status": "same",
+   "lines": 34,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/LfuPolicy.java": {
+   "status": "same",
+   "lines": 88,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/Loader.java": {
+   "status": "same",
+   "lines": 9,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/LruPolicy.java": {
+   "status": "same",
+   "lines": 28,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/MergeIntoParent.java": {
+   "status": "same",
+   "lines": 17,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/ParentGuardPolicy.java": {
+   "status": "same",
+   "lines": 22,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/PinningPolicy.java": {
+   "status": "same",
+   "lines": 15,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/Policies.java": {
+   "status": "same",
+   "lines": 21,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/PolicyWrapper.java": {
+   "status": "same",
+   "lines": 42,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/RemovalListener.java": {
+   "status": "same",
+   "lines": 11,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/TinyLfuPolicy.java": {
+   "status": "same",
+   "lines": 41,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/Weigher.java": {
+   "status": "same",
+   "lines": 9,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/WriteBehind.java": {
+   "status": "same",
+   "lines": 17,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/WritePolicy.java": {
+   "status": "same",
+   "lines": 11,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "strategies/WriteThrough.java": {
+   "status": "same",
+   "lines": 8,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  }
+ }
+}

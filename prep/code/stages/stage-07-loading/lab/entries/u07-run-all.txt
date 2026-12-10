@@ -1,0 +1,21 @@
+Note: lab\u07\steps\s2\Run.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+VERDICT: PASS  with no getAsync in the stage the grader refuses it: the rep starts here
+VERDICT: PASS  5 of 5 checks
+VERDICT: PASS  a loaded value of 26 against a budget of 10: returned, refused, not kept
+VERDICT: PASS  a loaded value expired and was loaded again; an absence left like any entry
+VERDICT: PASS  12 of 12 checks
+VERDICT: PASS  LoadingMain ran to its end: 1 load for 8 threads, 1 failure, a write kept
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 267424, checks 72030, failures 0
+VERDICT: PASS  3 gets of one key called the loader 1 time; with no loader a miss is null
+VERDICT: PASS  under the lock the reader waited for the load; after the unlock it did not
+VERDICT: PASS  8 threads, one key: 8 loader calls before, 1 after, and all 8 answered both times
+VERDICT: PASS  a failed load: 1 of 8 told and 7 left waiting before; all 8 told after
+VERDICT: PASS  4 of 4 cases stored the overtaken value before; 0 of 4 after
+VERDICT: PASS  its own key: a stack overflow before, a named failure after; another key loads
+VERDICT: PASS  3 gets of a missing key: 3 loader calls before, 1 remembered, 2 after 10 ticks
+VERDICT: PASS  the 2 files of step 7 are the stage's own, the package line aside
+VERDICT: PASS  5 of 5 earlier entry files print what they printed before this stage
+VERDICT: PASS  9 frames, 3 loader calls, 2 loads overtaken and neither stored
+VERDICT: PASS  wrong: the load stored over a later write (I11 broken); finished: it did not

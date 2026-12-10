@@ -1,0 +1,19 @@
+VERDICT: PASS  with no TenantCaches in the stage the checks do not compile: the rep starts here
+VERDICT: PASS  7 of 7 checks
+VERDICT: PASS  every concern fired; the sheet held at 20000 readings; every exit told once
+VERDICT: PASS  AssemblyMain: 3 configurations refused, 1 cache for one name, 2 error lines
+VERDICT: PASS  15 diffs: 50 classes added, 94 earlier lines rewritten, Cache changed in 13
+VERDICT: PASS  unit twelve's stage does not compile against the checks: no manager, no loop
+VERDICT: PASS  15 of 15 checks
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 288000, checks 90030, failures 0
+VERDICT: PASS  the two orders gave the same 3 lines and differed after 0 of 20000 operations
+VERDICT: PASS  all 4 meaningless configurations were built, and none said a word
+VERDICT: PASS  the step builders are the stage's and unit twelve's; 2 lines differ, the package
+VERDICT: PASS  4 of 4 refused before a cache existed, 0 sweeper threads; 5 of 5 others built
+VERDICT: PASS  look-then-put built 2 caches for one name; the second caller's write is lost
+VERDICT: PASS  1 cache for one name under the forced schedule; 3 sweepers, 0 after close()
+VERDICT: PASS  one bad line ended the loop: 2 of 6 lines answered; SET b 2 never ran
+VERDICT: PASS  6 of 6 lines answered, 2 with ERR; SET b 2 ran; QUIT ends the loop
+VERDICT: PASS  11 of 11 earlier entry files print, byte for byte, what they printed before
+VERDICT: PASS  11 frames recorded; 1 put refused, 5 exits heard, the cache empty at the end

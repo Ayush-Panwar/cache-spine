@@ -1,0 +1,13 @@
+step 6, which refuses nothing
+  capacity 0: put a=1, get a -> null, size 0
+  capacity -1: put a=1, get a -> null, size 0
+  capacity 2: put a=null, get a -> null, size 1
+  capacity 2: put null=1, get null -> 1, size 2
+
+step 7, the same inputs
+  new Cache(0)    refused: capacity must be positive
+  new Cache(-1)   refused: capacity must be positive
+  put a=null      refused: null key or value
+  put null=1      refused: null key or value
+  after the refused puts: size 0
+VERDICT: PASS  step 6 took 3 bad inputs without a word, step 7 refused all 4 and stored nothing

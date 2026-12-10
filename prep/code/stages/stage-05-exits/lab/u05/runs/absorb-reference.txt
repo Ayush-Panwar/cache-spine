@@ -1,0 +1,8 @@
+  ok  1 a miss on a key that was evicted is a ghost hit
+  ok  2 a miss on a key never stored is not
+  ok  3 the key is forgotten once it is hit
+  ok  4 only an eviction is remembered: not a replaced value, a remove, an expiry or a clear
+  ok  5 at most `limit` keys are remembered, the oldest forgotten first
+  ok  6 six keys in a ring, capacity 4: 600 misses, 594 ghost hits, SIZE; capacity 8 misses 6
+  ok  7 six hundred keys once each, capacity 4: 600 misses, 0 ghost hits, NOT SIZE
+VERDICT: PASS  7 of 7 checks

@@ -1,0 +1,12 @@
+capacity 3; put A, B, C      size 3
+get(A) -> 1                   A was just used
+put D                        size 3
+get(A) -> null
+get(B) -> 2
+get(C) -> 3
+get(D) -> 4
+
+the key that left:       A
+the key used just before: A
+
+VERDICT: PASS size stayed at 3 of 3; the key that left was A, the one read a moment before

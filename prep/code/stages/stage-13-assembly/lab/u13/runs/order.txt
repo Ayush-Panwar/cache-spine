@@ -1,0 +1,12 @@
+capacity 3, least recently used; a is pinned; then d is put twice
+  Pinning(Admission(LRU))
+    three puts, pin a      keys [a, b, c]
+    put d                  keys [a, b, c]  refused 1
+    put d again            keys [a, c, d]  refused 1
+  Admission(Pinning(LRU))
+    three puts, pin a      keys [a, b, c]
+    put d                  keys [a, b, c]  refused 1
+    put d again            keys [a, c, d]  refused 1
+20000 seeded operations on both: evicted 623 and 623, refused 3513 and 3513
+operations after which the two differed: 0
+VERDICT: PASS  the two orders gave the same 3 lines and differed after 0 of 20000 operations

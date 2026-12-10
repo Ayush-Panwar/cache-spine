@@ -1,0 +1,20 @@
+VERDICT: PASS  with no getAverage in the stage the grader refuses it: the rep starts here
+VERDICT: PASS  6 of 6 checks
+VERDICT: PASS  ExpiryMain ran to its end: 2 expired reads, 1 swept, 1 that never expires
+VERDICT: PASS  10 of 10 checks
+VERDICT: PASS  4 rules, 5 meetings: never promoted, never kept past a live entry, pairs repaired
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  javac refused it: unit two's put takes a key and a value, not a time
+VERDICT: PASS  I4 held: 25441 reads of an expired key, 0 returned
+VERDICT: PASS  seeds 6, operations 31058, checks 54000, failures 0
+VERDICT: PASS  RulesMain prints, byte for byte, the 11 lines it printed in stage 2
+VERDICT: PASS  a returned at tick 9, not at 10; c never expired; d, dead, still held: size 2
+VERDICT: PASS  step 1 promoted a dead entry, count 4; step 2 inserted a new one, count 1
+VERDICT: PASS  step 2 evicted a live entry past a dead one; step 3 did not; 16 per write
+VERDICT: PASS  step 3 lost a live entry twice, threw once; step 4 kept all; pairs 1000 against 1
+VERDICT: PASS  no sweep: 3 dead entries held for ever; sweep(2) cleared 2, the next call 1
+VERDICT: PASS  write: gone at 16; access: alive at 16, gone at 26; 1000 reads pushed 0 pairs
+VERDICT: PASS  step 7's two files (187 and 75 lines) are the product's but for the package line
+VERDICT: PASS  two swapped numbers compiled: size 4, dead at tick 3; the builder: size 3, alive
+VERDICT: PASS  11 frames, 1 eviction (c), 2 expiries (a, then b), 0 pairs left
+VERDICT: PASS  wrong: I3 broke at the update, then a live entry was evicted; finished: clean

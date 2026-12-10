@@ -1,0 +1,13 @@
+1. the value grows after it was weighed. budget 10
+   the cache says weight 9; the three values now hold 309 characters; the sheet: []
+   put a again, the same object: keys [a, b, c]   rejected 1
+   (it is weighed again, at 103, and no longer fits)
+2. the weigher says 0. budget 10, 1,000 puts
+   the cache says weight 0; it holds 1000 entries; the sheet: []
+3. the weigher says -5 for one key. budget 10
+   the cache says weight 10; beside the liar it holds 15 bytes in [liar, a, b, c]
+   the sheet: []
+4. the weigher throws.
+   put b threw IllegalStateException to the caller; keys [a]   weight 3
+   the next put works: true   the sheet: []
+VERDICT: PASS  4 lies, and the sheet was clean after every one

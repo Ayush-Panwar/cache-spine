@@ -1,0 +1,3 @@
+no lock:  VERDICT: PASS  5 frames; 4 entries at the end, B did not wait
+one lock: VERDICT: PASS  5 frames; 3 entries at the end, B waited
+VERDICT: PASS  2 recordings of 5 frames each

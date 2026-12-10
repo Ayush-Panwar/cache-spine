@@ -1,0 +1,3 @@
+  steps/s7/Cache.java = services/Cache.java, the package line aside
+  steps/s7/CacheBuilder.java = services/CacheBuilder.java, the package line aside
+VERDICT: PASS  the 2 files of step 7 are the stage's own, the package line aside

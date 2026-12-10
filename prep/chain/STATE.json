@@ -1,0 +1,12 @@
+{
+  "type": "done",
+  "unit": "u02",
+  "startedAt": "2026-10-03T06:01:50.213Z",
+  "updatedAt": "2026-10-03T06:30:39.415Z",
+  "warnings": [
+    "look found something broken",
+    "3 page check(s) warned"
+  ],
+  "spent": 10.04,
+  "reason": "1 unit(s) built. Pause for the learner: open D:/LLD-trial/cache-spine/prep/u02.html (or node prep/build/out/serve.js, then http://127.0.0.1:8732/cache-spine/prep/u02.html), read prep/chain/CHAIN-LOG.md, then rerun node prep/chain.js --pause N to continue."
+}

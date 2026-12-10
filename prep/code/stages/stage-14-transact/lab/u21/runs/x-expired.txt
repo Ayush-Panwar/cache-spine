@@ -1,0 +1,9 @@
+ann reads price = 40 (it lives 5 ticks); 5 ticks pass; ann SETs total 80 from it
+  COMMIT refused: conflict on price: it changed after this transaction first saw it
+  total = null
+ann SETs k over a value that lives 5 ticks; 5 ticks pass
+  COMMIT refused: conflict on k: it changed after this transaction first saw it   k = null
+ann reads ghost = null; bob SETs ghost to live 2 ticks; it expires; ann COMMITs
+  COMMIT accepted: the key was absent when seen and is absent now, and absent has one
+      number, 0
+VERDICT: PASS  2 commits refused for an expired key; 1 absent-to-absent change went unseen

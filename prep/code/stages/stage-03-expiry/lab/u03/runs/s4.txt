@@ -1,0 +1,20 @@
+A. put x for 10 at tick 0, again for 10 at tick 8 (good until 18), put y at tick 12, get x
+B. put k for 5 at tick 0, put k with no time to live at tick 2, put w at tick 5, get k
+C. put k for 5 at tick 0, get k at tick 5 (null: it left), put k again, get k
+D. one key put for 10 ticks, 1,000 times, at one tick: how many pairs the heap holds
+step 3's cache: whatever pair comes to the top is removed
+  A. get x -> null   at tick 12; the pair written at tick 0 removed it
+  B. get k -> null   an entry that never expires was removed
+  C. the put threw NullPointerException
+     the rule was told to forget a node it had already forgotten
+  D. pairs 1000
+step 4's cache: a pair at the top is checked against the map and the node
+  A. get x -> 2
+  B. get k -> new
+  C. get k -> new   the sheet: []
+  D. pairs 1
+step 4, a deadline that moves IN: put e for 100 at tick 0, put e for 5
+  pairs [5:e, 100:e]   the second put pushed one: 5 is earlier than 100
+  tick 5, put z: keys [z]   pairs [100:e]   e left on time; its old pair stays
+  tick 100, put q: pairs []   the old pair came to the top, matched nothing, was dropped
+VERDICT: PASS  step 3 lost a live entry twice, threw once; step 4 kept all; pairs 1000 against 1

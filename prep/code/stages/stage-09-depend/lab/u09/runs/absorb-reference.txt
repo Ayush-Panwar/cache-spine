@@ -1,0 +1,8 @@
+  ok  no changed keys, or keys nothing depends on: an empty order
+  ok  one changed key: the same list as order(key)
+  ok  two changed keys: everything below either, each listed once
+  ok  each key comes after everything in the list it depends on
+  ok  a changed key under another changed key is listed, before what hangs from it
+  ok  asking for an order changes nothing in the graph
+  ok  on 200 keys, each computed from up to three others, 50 sets of four changed keys
+VERDICT: PASS  7 of 7 checks

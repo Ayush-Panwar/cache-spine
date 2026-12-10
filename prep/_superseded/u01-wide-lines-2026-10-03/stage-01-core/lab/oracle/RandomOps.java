@@ -1,0 +1,106 @@
+package lab.oracle;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Random;
+import models.Audit;
+import services.Cache;
+
+/**
+ * The random-operation oracle. Fixed seeds; thousands of random operations on the cache with every
+ * concern it has switched on; the invariant sheet read after every operation; and every answer
+ * compared with a model that is too simple to be wrong. It ends in one line: VERDICT.
+ */
+public final class RandomOps {
+    private static final long[] SEEDS = {1, 2, 3, 4, 5, 6};
+    private static final int OPS = 3000;
+    private static final int KEYS = 24;
+    private static final int CAPACITY = 8;
+    private static final List<String> FAILURES = new ArrayList<>();
+    private static long operations;
+    private static long checks;
+
+    public static void main(String[] args) throws Exception {
+        for (long seed : SEEDS) exact(seed);
+        for (long seed : SEEDS) stack(seed);
+        for (String failure : FAILURES.subList(0, Math.min(10, FAILURES.size()))) System.out.println("  " + failure);
+        if (FAILURES.isEmpty()) {
+            System.out.println("VERDICT: PASS  seeds " + SEEDS.length + ", operations " + operations + ", checks " + checks + ", failures 0");
+        } else {
+            System.out.println("VERDICT: FAIL  seeds " + SEEDS.length + ", operations " + operations + ", checks " + checks + ", failures " + FAILURES.size());
+        }
+    }
+
+    private static void fail(String run, long seed, String what) {
+        FAILURES.add(run + " seed " + seed + ": " + what);
+    }
+
+    private static <K> void sheet(String run, long seed, Audit<K> audit) {
+        checks++;
+        for (String broken : Invariants.check(audit)) fail(run, seed, broken);
+    }
+
+    /**
+     * The plain cache, built with nothing but a capacity, against the simplest model of a
+     * least-recently-used cache: a LinkedHashMap in access order. Every get must give the same
+     * answer and the two must hold the same keys in the same order. This run is the same in every
+     * stage: a later concern, left at its default, must not change the core.
+     */
+    private static void exact(long seed) {
+        Random random = new Random(seed);
+        Cache<Integer, Integer> cache = new Cache<>(CAPACITY);
+        LinkedHashMap<Integer, Integer> model = new LinkedHashMap<>(16, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<Integer, Integer> eldest) {
+                return size() > CAPACITY;
+            }
+        };
+        for (int i = 0; i < OPS; i++) {
+            int key = random.nextInt(KEYS);
+            operations++;
+            if (random.nextBoolean()) {
+                Integer got = cache.get(key);
+                Integer want = model.get(key);
+                if (!Objects.equals(got, want)) fail("exact", seed, "op " + i + " get " + key + " gave " + got + ", the model has " + want);
+            } else {
+                int value = random.nextInt(1000);
+                cache.put(key, value);
+                model.put(key, value);
+            }
+            checks++;
+            if (!cache.keys().equals(new ArrayList<>(model.keySet()))) fail("exact", seed, "op " + i + " keys " + cache.keys() + ", the model has " + model.keySet());
+            sheet("exact", seed, cache.audit());
+        }
+    }
+
+    /** The cache with every concern this stage has, all on at once, driven through every operation it has. */
+    private static void stack(long seed) {
+        Random random = new Random(seed);
+        Map<Integer, Integer> model = new HashMap<>();          // the last value written for each key
+        Cache<Integer, Integer> cache = new Cache<>(CAPACITY);
+        for (int i = 0; i < OPS; i++) {
+            int key = random.nextInt(KEYS);
+            int value = random.nextInt(1000);
+            int op = random.nextInt(100);
+            String at = "op " + i + " ";
+            if (op < 35) {
+                operations++;
+                Integer got = cache.get(key);
+                Integer want = model.get(key);
+                boolean right = got == null || got.equals(want);
+                if (!right) fail("stack", seed, at + "get " + key + " gave " + got + ", last written " + want);
+            }
+            if (op >= 35 && op < 65) {
+                operations++;
+                cache.put(key, value);
+                model.put(key, value);
+            }
+            Audit<Integer> audit = cache.audit();
+            sheet("stack", seed, audit);
+        }
+    }
+}

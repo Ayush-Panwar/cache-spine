@@ -1,0 +1,25 @@
+  ok  six changes are six records, one line each
+  ok  a new process on the same directory rebuilds the same store
+  ok  a value with a space, an empty value and a line break come back
+  ok  a deleted key stays deleted
+  ok  set for 10 ticks, restarted after 4: still there 9 ticks after the set
+  ok  and gone 10 ticks after the set
+  ok  a process started after the deadline does not bring the entry back
+  ok  an open transaction has written nothing
+  ok  COMMIT of three changes is one record
+  ok  ROLLBACK writes no record
+  ok  the committed transaction is rebuilt whole
+  ok  a transaction torn in the middle of its record is rebuilt as none of it
+  ok  half a record at the end of the log does not stop the start
+  ok  a write made after the torn record survives the next start
+  ok  every record replayed a second time gives the same store
+  ok  after save() there is a file named snapshot and the log is empty
+  ok  no file named snapshot.tmp is left behind
+  ok  a new process rebuilds the store from the snapshot
+  ok  and from the snapshot plus the records after it
+  ok  SAVE on the command line answers OK
+  ok  an undo is logged: the rebuilt store has the undone value
+  ok  the undo history is not kept across a restart
+  ok  save() on a cache built without a directory throws IllegalStateException
+  ok  and such a cache works as before
+VERDICT: PASS  24 checks

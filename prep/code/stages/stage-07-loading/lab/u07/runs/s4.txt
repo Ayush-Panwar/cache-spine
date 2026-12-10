@@ -1,0 +1,11 @@
+step 3's cache: 8 threads ask for k, and the loader throws
+  loader calls: 1; threads that were told it failed: 1; threads still waiting: 7
+  loads still registered for k: [k]  (nothing will ever answer them)
+this step's cache: the same 8 threads
+  loader calls: 1; threads that were told it failed: 8; threads still waiting: 0
+    a caller caught: load failed (cause: database down)
+    a caller caught: load failed: k (cause: database down)
+  stored: 0; loads registered: []; failures counted: 1, loads counted: 0
+  the next get asks again: get k -> the database is back
+    loader calls: 2, stored: 1, loads counted: 1
+VERDICT: PASS  a failed load: 1 of 8 told and 7 left waiting before; all 8 told after

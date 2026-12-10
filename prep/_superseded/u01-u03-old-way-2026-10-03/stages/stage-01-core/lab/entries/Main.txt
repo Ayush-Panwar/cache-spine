@@ -1,0 +1,20 @@
+capacity 3
+put A=1, B=2, C=3      order, hottest first: [C, B, A]
+   R1 ok     get(A) is 1
+get(A)                 order, hottest first: [A, C, B]
+put D=4                order, hottest first: [D, A, C]
+   R3 ok     B, the least recently used, left
+   R2 ok     size is 3 of 3
+put C=30               order, hottest first: [C, D, A]
+   R1 ok     C is now 30
+   R2 ok     replacing a value did not grow the cache
+put E=5                order, hottest first: [E, C, D]
+   R3 ok     A left; C stayed, because replacing its value counted as a use
+   R1 ok     get(Z) is null: a miss
+   R5 ok     put(null, 1) refused
+   R5 ok     put(F, null) refused
+   R5 ok     get(null) refused
+   R2 ok     capacity 0 refused
+   R4 has no run here: get and put contain no loop
+
+VERDICT: PASS the demo checked R1, R2, R3 and R5; 0 checks broken

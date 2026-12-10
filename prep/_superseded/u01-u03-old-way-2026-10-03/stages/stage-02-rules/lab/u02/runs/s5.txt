@@ -1,0 +1,9 @@
+script 1: capacity 3; put A; get(A) three times; put B; put C; put D
+  lru: A left
+  lfu: B left
+script 2: capacity 3; put A, B, C; get(A); get(A); get(B); get(C); put D
+  lfu: B left
+script 3: capacity 3; put A, B, C; get(A); get(B); get(C); put D; put E
+  lfu: A left for D, then D left for E
+
+VERDICT: PASS lru lost the key read most; lfu kept it, and let a newcomer go first

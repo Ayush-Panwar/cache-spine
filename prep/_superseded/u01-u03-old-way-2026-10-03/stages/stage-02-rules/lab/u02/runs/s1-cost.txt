@@ -1,0 +1,5 @@
+services/Cache.java, stage 1 against step 1 (diff, counted):
+  lines rewritten in place: 4
+  lines in step 1 that are new or rewritten: 6
+  places in the file that changed: 6
+VERDICT: PASS the second rule could not be added without editing Cache.java

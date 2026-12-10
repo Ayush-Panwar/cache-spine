@@ -1,0 +1,10 @@
+lines, counted with wc:
+  stage 1  services/Cache.java            95
+  stage 1  models/Entry.java              14
+  step 2   services/Cache.java            76
+  step 2   models/Entry.java              12
+  step 2   strategies/EvictionPolicy.java 23
+  step 2   strategies/LruPolicy.java      80
+  before: 109 lines in 2 files
+  after:  191 lines in 4 files
+VERDICT: PASS the list code is in LruPolicy and no longer in Cache

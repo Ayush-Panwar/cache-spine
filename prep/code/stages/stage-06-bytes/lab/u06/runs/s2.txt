@@ -1,0 +1,9 @@
+capacity(10) and a weigher: an entry weighs the length of its value
+  put a, put b, 3 bytes each   keys [a, b]         weight 6
+  put a again, 1 byte          keys [b, a]         weight 4
+  remove b                     keys [a]            weight 1
+  clear                        keys []             weight 0
+  put a, b, c of 3, d of 5     keys [a, b, c, d]   weight 14
+the sheet: [I9 weight 14 over the budget 10]
+no weigher, new Cache(2), three puts      keys [b, c]   weight 2
+VERDICT: PASS  weight 14, budget 10: counted, not bounded; no weigher: weight 2, 2 entries

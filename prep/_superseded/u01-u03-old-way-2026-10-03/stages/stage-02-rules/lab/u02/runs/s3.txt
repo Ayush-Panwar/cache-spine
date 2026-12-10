@@ -1,0 +1,5 @@
+capacity 3; put A, B, C; get(A); put D
+new Cache<>(3):                       B left
+new Cache<>(3, new FifoPolicy<>()):   A left
+
+VERDICT: PASS the same two answers as the flag gave, and Cache.java was not opened

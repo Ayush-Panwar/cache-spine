@@ -1,0 +1,19 @@
+every change is in the log before the call returns
+  3 sets, then a transaction of 3 changes: 4 records in the log (a transaction is one record)
+  live:    {a=10, c=3, t=short}
+the process dies here (nothing is closed), and a new one starts on the same directory
+  rebuilt: {a=10, c=3, t=short}
+an entry whose deadline passed while the process was down is not brought back
+  rebuilt at tick 10: {a=10, c=3}
+SAVE: a snapshot, and a new empty log
+  after SAVE: 0 records in the log, the snapshot has 2 entries
+  one more set, restart: {a=10, c=3, d=4}   snapshot, then the log after it
+the last record is torn: the process died in the middle of writing it
+  restart: {a=10, c=3, d=4, e=5}   every whole record is there; the torn one is cut off
+  and the log goes on after the cut: {a=10, c=3, d=4, e=5, f=6}
+replaying the same log twice gives the same store
+  true
+undo is a change like any other: it is logged; the piles themselves are not kept
+  set f, undo, restart: f = 6, and a new session has nothing to undo: false
+no directory given: nothing is logged, and SAVE says so
+  this cache was built without a journal

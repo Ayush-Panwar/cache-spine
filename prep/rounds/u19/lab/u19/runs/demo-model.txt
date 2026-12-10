@@ -1,0 +1,22 @@
+1. put a, put b, get a, put c, at capacity 2
+   -> keys [a, c], get(b) = null
+   as required
+2. addDependency(total, discount), and discount is not cached
+   -> refused (both entries must be in the cache)
+   as required
+3. addDependency(price, total), and total is computed from price
+   -> refused (cycle: total depends on price); order(price) is still [subtotal, tax, total]
+   as required
+4. order(price), order(tax), order(total)
+   -> [subtotal, tax, total], [total], []
+   as required
+5. put(price) again
+   -> keys [qty, price], order(price) = []
+   as required
+6. put a, b, c; b depends on a; put d, at capacity 3
+   -> keys [c, d]
+   as required
+7. the same four puts and the same edge, with skipParents
+   -> keys [a, c, d]
+   as required
+VERDICT: PASS  7 of 7 requirement lines shown to hold

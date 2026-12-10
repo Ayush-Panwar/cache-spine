@@ -1,0 +1,9 @@
+Grade.java:32: error: cannot find symbol
+Grade.java:42: error: cannot find symbol
+Grade.java:103: error: cannot find symbol
+Grade.java:129: error: cannot find symbol
+Grade.java:217: error: cannot find symbol
+Grade.java:218: error: cannot find symbol
+6 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  unit twenty-one's stage does not compile against the checks: no undo, no redo

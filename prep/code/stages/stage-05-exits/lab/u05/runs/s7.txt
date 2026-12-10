@@ -1,0 +1,9 @@
+step 6's cache: a listener that throws on the first event it is given
+  3 entries expire; sweep threw: java.lang.IllegalStateException: listener failed
+  the sweep itself worked: size 0, 3 entries left
+  the listener was called 1 time, and heard []: 2 exits were never told
+step 7: each call caught, the failures counted
+  3 entries expire; sweep returned 3 and threw: nothing
+  the listener was called 3 times, and heard [EXPIRED t2=2, EXPIRED t3=3]
+  listenerFailures: 1
+VERDICT: PASS  uncaught: sweep threw, 2 of 3 never told; caught: 3 calls, 1 failure counted

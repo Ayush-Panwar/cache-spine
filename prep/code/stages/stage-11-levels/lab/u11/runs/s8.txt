@@ -1,0 +1,9 @@
+five puts, then get a
+  L1 [e, a] L2 [c, d] L3 [b]   told: []
+put b=B2, and b sits in L3 with the value B
+  L1 [a, b] L2 [d, e] L3 [c]   told: []
+  b is in 1 level, and get b -> B2
+remove c, which sits in L3
+  remove c -> C   told: [REMOVED c=C]
+  L1 [a, b] L2 [d, e] L3 []
+VERDICT: PASS  after the write b is in 1 level; the delete found c in L3 and told it once

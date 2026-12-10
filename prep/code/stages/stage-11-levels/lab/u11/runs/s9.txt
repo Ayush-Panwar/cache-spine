@@ -1,0 +1,6 @@
+two levels of one entry each; t has ten ticks to live
+  t stays in L1; 10 ticks later get t -> null   told: [EXPIRED t=T]
+the same, and a second put hands t down
+  L1 [u] L2 [t]
+  10 ticks later get t -> T; 1000 ticks after that get t -> T   told: []
+VERDICT: PASS  in L1 t expired at 10 ticks; handed down, t was still answered 1010 ticks on

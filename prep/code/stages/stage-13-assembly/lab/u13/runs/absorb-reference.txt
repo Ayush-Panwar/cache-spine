@@ -1,0 +1,8 @@
+ok    1  a tenant holds at most its own capacity
+ok    2  fifty puts by one tenant evict nothing of another's
+ok    3  the same tenant twice is the same cache, registered under the tenant's name
+ok    4  a tenant with no capacity set gets the default
+ok    5  a capacity below one is refused, and the tenant then gets the default
+ok    6  a capacity for a tenant whose cache exists is refused; the cache keeps its own
+ok    7  forty tenants, forty capacities, each cache has its own
+VERDICT: PASS  7 of 7 checks

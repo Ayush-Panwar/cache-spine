@@ -1,0 +1,15 @@
+the finished cache, services/Cache.java
+  put a=1  keys [a]  size 1  sheet holds
+  put b=2  keys [a, b]  size 2  sheet holds
+  put c=3  keys [b, c]  size 2  sheet holds
+  get a -> null
+
+the wrong cache, lab/u01/wrong/Cache.java
+  put a=1  keys [a]  size 1  sheet holds
+  put b=2  keys [a, b]  size 2  sheet holds
+  put c=3  keys [b, c]  size 3  sheet BROKEN
+      I1 the map holds [a, b, c] and the rule holds [b, c]
+      I2 3 entries, capacity 2
+  get a    threw NullPointerException
+      in models.NodeList.unlink, which wrote through a link that was null
+VERDICT: BROKEN, AS EXPECTED  caught by the sheet at put c=3, one step before get a threw

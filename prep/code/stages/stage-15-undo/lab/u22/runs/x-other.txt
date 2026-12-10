@@ -1,0 +1,9 @@
+ann: SET a 1, SET shared mine.   bob: SET shared theirs
+  ann undo -> conflict on shared: it changed after this transaction first saw it
+  shared = theirs, a = 1
+  ann undo -> conflict on shared: it changed after this transaction first saw it
+  the refused command is still on top of ann's pile, and SET a 1 is under it, out of reach
+  bob undo -> true    shared = mine, at write 2: the number ann's SET gave it
+  ann undo -> true    shared = null
+  ann undo -> true    a = null
+VERDICT: PASS  ann's undo was refused 2 times; after bob's own undo, ann's 2 undos applied

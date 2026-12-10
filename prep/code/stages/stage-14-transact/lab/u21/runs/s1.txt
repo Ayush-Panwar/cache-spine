@@ -1,0 +1,12 @@
+the cache of unit thirteen with no capacity set: a key-value store
+  from = 100, to = 0. Move 30 across: two writes that belong together
+  after the first write, another client reads   from = 70, to = 0   total 70
+  the listener has already been told            [REPLACED from=100]
+  the mover changes its mind here: there is nothing to take the first write back with
+the command line of unit thirteen
+  SET a 1    OK
+  BEGIN      ERR unknown command BEGIN
+  SET a 2    OK
+  ROLLBACK   ERR unknown command ROLLBACK
+  GET a      2
+VERDICT: PASS  a reader saw a total of 70 between the two writes; BEGIN is unknown

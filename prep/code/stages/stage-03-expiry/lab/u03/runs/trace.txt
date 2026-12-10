@@ -1,0 +1,2 @@
+evicted [c], expired [a, b]
+VERDICT: PASS  11 frames, 1 eviction (c), 2 expiries (a, then b), 0 pairs left

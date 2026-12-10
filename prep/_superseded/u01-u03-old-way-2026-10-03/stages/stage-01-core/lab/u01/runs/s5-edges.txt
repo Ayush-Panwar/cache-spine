@@ -1,0 +1,12 @@
+1. a capacity of zero
+   new Cache(0)   -> accepted
+   put(A, 1)      -> NullPointerException, thrown from inside the list code
+2. a null value
+   put(A, null)   -> accepted; size 1
+   get(A)         -> null   (held)
+   get(Z)         -> null   (never put)
+3. a null key
+   put(null, 7)   -> accepted; size 1
+   get(null)      -> 7
+
+VERDICT: PASS asked 3 questions; 3 have an answer nobody chose

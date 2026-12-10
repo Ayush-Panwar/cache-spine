@@ -1,0 +1,23 @@
+{
+ "by": "lab/u22/drivers/Trace.java",
+ "ends": false,
+ "ordered": false,
+ "indexLabel": "ann's two piles, newest first",
+ "legend": "Each box is a key in the store: its value, and under it the number of the write that made it. Under the boxes are ann's two piles. A command is shown by its number, in the order ann made them, and by the writes it applies when it is done or redone.",
+ "frames": [
+  {"op": "SET x 1", "result": "OK", "list": [{"key": "x", "value": "1", "note": "write 1"}], "index": ["done #1: x=1"]},
+  {"op": "SET x 2", "result": "OK", "list": [{"key": "x", "value": "2", "note": "write 2"}], "index": ["done #2: x=2", "done #1: x=1"]},
+  {"op": "DEL x", "result": "OK", "list": [], "index": ["done #3: x gone", "done #2: x=2", "done #1: x=1"]},
+  {"op": "UNDO", "result": "true", "list": [{"key": "x", "value": "2", "note": "write 2"}], "index": ["done #2: x=2", "done #1: x=1", "undone #3: x gone"]},
+  {"op": "UNDO", "result": "true", "list": [{"key": "x", "value": "1", "note": "write 1"}], "index": ["done #1: x=1", "undone #2: x=2", "undone #3: x gone"]},
+  {"op": "REDO", "result": "true", "list": [{"key": "x", "value": "2", "note": "write 2"}], "index": ["done #2: x=2", "done #1: x=1", "undone #3: x gone"]},
+  {"op": "UNDO", "result": "true", "list": [{"key": "x", "value": "1", "note": "write 1"}], "index": ["done #1: x=1", "undone #2: x=2", "undone #3: x gone"]},
+  {"op": "SET x 3", "result": "OK; the undone pile was emptied", "list": [{"key": "x", "value": "3", "note": "write 7"}], "index": ["done #4: x=3", "done #1: x=1"]},
+  {"op": "REDO", "result": "false: nothing to redo", "list": [{"key": "x", "value": "3", "note": "write 7"}], "index": ["done #4: x=3", "done #1: x=1"]},
+  {"op": "BEGIN, SET a 1, SET b 2, DEL x, COMMIT", "result": "OK: one command of three writes", "list": [{"key": "a", "value": "1", "note": "write 8"}, {"key": "b", "value": "2", "note": "write 9"}], "index": ["done #5: a=1, b=2, x gone", "done #4: x=3", "done #1: x=1"]},
+  {"op": "UNDO", "result": "true", "list": [{"key": "x", "value": "3", "note": "write 7"}], "index": ["done #4: x=3", "done #1: x=1", "undone #5: a=1, b=2, x gone"]},
+  {"op": "REDO", "result": "true", "list": [{"key": "a", "value": "1", "note": "write 8"}, {"key": "b", "value": "2", "note": "write 9"}], "index": ["done #5: a=1, b=2, x gone", "done #4: x=3", "done #1: x=1"]},
+  {"op": "bob: SET a 9", "result": "OK; bob's change is on bob's pile, not on ann's", "list": [{"key": "a", "value": "9", "note": "write 13"}, {"key": "b", "value": "2", "note": "write 9"}], "index": ["done #5: a=1, b=2, x gone", "done #4: x=3", "done #1: x=1"]},
+  {"op": "UNDO", "result": "refused: conflict on a: it changed after this transaction first saw it", "list": [{"key": "a", "value": "9", "note": "write 13"}, {"key": "b", "value": "2", "note": "write 9"}], "index": ["done #5: a=1, b=2, x gone", "done #4: x=3", "done #1: x=1"]}
+ ]
+}

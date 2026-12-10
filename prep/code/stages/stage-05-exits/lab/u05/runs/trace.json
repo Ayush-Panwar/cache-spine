@@ -1,0 +1,18 @@
+{
+ "by": "lab/u05/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the listener has heard",
+ "legend": "Each box is an entry the cache holds, the most recently used on the left. Under the boxes is everything the listener has been told so far; what the last step added is marked.",
+ "frames": [
+  {"op": "put a", "result": "nothing told", "list": [{"key": "a", "value": "1", "mark": "new"}], "index": []},
+  {"op": "put b", "result": "nothing told", "list": [{"key": "b", "value": "2", "mark": "new"}, {"key": "a", "value": "1"}], "index": []},
+  {"op": "put c", "result": "told: EVICTED a=1", "list": [{"key": "c", "value": "3", "mark": "new"}, {"key": "b", "value": "2"}], "index": ["EVICTED a=1"]},
+  {"op": "put b=20", "result": "told: REPLACED b=2", "list": [{"key": "b", "value": "20", "mark": "moved"}, {"key": "c", "value": "3"}], "index": ["EVICTED a=1", "REPLACED b=2"]},
+  {"op": "remove b", "result": "told: REMOVED b=20", "list": [{"key": "c", "value": "3"}], "index": ["EVICTED a=1", "REPLACED b=2", "REMOVED b=20"]},
+  {"op": "put t, to live 5", "result": "nothing told", "list": [{"key": "t", "value": "9", "mark": "new"}, {"key": "c", "value": "3"}], "index": ["EVICTED a=1", "REPLACED b=2", "REMOVED b=20"]},
+  {"op": "5 ticks pass", "result": "nothing told", "list": [{"key": "t", "value": "9", "note": "past its deadline, still held"}, {"key": "c", "value": "3"}], "index": ["EVICTED a=1", "REPLACED b=2", "REMOVED b=20"]},
+  {"op": "sweep", "result": "told: EXPIRED t=9", "list": [{"key": "c", "value": "3"}], "index": ["EVICTED a=1", "REPLACED b=2", "REMOVED b=20", "EXPIRED t=9"]},
+  {"op": "clear", "result": "told: CLEARED c=3", "list": [], "index": ["EVICTED a=1", "REPLACED b=2", "REMOVED b=20", "EXPIRED t=9", "CLEARED c=3"]}
+ ],
+ "verdict": "VERDICT: PASS  9 frames, 5 events, one of each cause"
+}

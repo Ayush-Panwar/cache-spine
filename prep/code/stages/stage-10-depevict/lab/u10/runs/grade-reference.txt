@@ -1,0 +1,14 @@
+ok    1  no option: evicting a parent still takes its dependent
+ok    2  skipParents: the coldest entry is a parent and stays
+ok    3 skipParents: with its dependent gone, it is a victim again
+ok    4  nobody may leave: the put is refused and changes nothing
+ok    5  the only entry that could leave is the one being written
+ok    6  skipParents outlives setPolicy
+ok    7  leastImpact: the entry that costs least to compute again leaves
+ok    8  an update takes the new cost
+ok    9  impact counts what is computed from the entry
+ok    10 equal impacts: the rule's own order decides
+ok    11 both options: least impact among those that may leave
+ok    12 protection is from eviction only: remove still cascades
+ok    13 with no option the cache is unit nine's
+VERDICT: PASS  13 of 13 checks

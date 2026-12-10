@@ -1,0 +1,17 @@
+one cache, every concern on, 20000 seeded operations from one thread
+  the byte budget           puts refused, nothing changed: 4653
+  the rule (LFU)            evicted: 2598
+  expiry                    expired: 975
+  the caller's remove       removed: 635
+  an update                 old values replaced: 3223
+  dependencies              left because a parent changed or left: 123
+  dependencies              edges refused (a cycle, or an entry not there): 1002
+  pinning                   pins that found their entry: 341
+  the store                 reads on a miss: 4636
+  the store                 writes and deletes that reached it: 6415
+  loading                   loads: 4636
+  the one funnel            exits counted 7554, events the listener heard 7554
+  the invariant sheet       read 20000 times, broken 0
+then 4 threads, 5000 operations each, on the same cache
+  thrown 0, the sheet afterwards broken 0, every exit counted was heard: true
+VERDICT: PASS  every concern fired; the sheet held at 20000 readings; every exit told once

@@ -1,0 +1,11 @@
+step 3: a pile, on unit twenty-one's cache
+  SET x 1        x = 1      x is at write 1
+  SET x 2        x = 2      x is at write 2
+  undo -> true   x = 1      x is at write 3
+  undo -> conflict on x: it changed after this transaction first saw it
+                 x = 1      the client wanted x gone
+the same thing by hand: what does applyAll return for SET y 1?
+  {y gone} expects y at write 4
+  it expects y where SET y 1 left it. An undo above it that puts a value back is
+  a new write with a new number, and this set is then refused.
+VERDICT: PASS  the first undo left x at write 3, the second was refused: conflict on x

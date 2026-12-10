@@ -1,0 +1,26 @@
+Note: lab\u11\drivers\WrongRun.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+VERDICT: PASS  the stage has no grow and no shrink: the checks do not compile
+VERDICT: PASS  7 of 7 checks
+VERDICT: PASS  13 of 13 checks
+VERDICT: PASS  5 meetings, each as the page says
+VERDICT: PASS  LevelsMain: a get that cost 63, 1 eviction told, 3 levels reported
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 287044, checks 90030, failures 0
+VERDICT: PASS  1 entry evicted, and the read of it afterwards is a miss
+VERDICT: PASS  handed down, t expired at 10 ticks; moved up at 9, it expired 1 tick later
+VERDICT: PASS  without the lock B saw t in 0 levels; with it B waited and read T
+VERDICT: PASS  1 edge refused by one level alone; above the levels, 1 dependent left
+VERDICT: PASS  a loader on one level loaded a held key; behind the levels, 3 reads, 1 load
+VERDICT: PASS  step 14's LeveledCache is the stage's, in another package
+VERDICT: PASS  times 2, 10, 1 and 63; 3 levels reported
+VERDICT: PASS  3 levels exist, L2 and L3 hold 0 entries, and the victim of L1 is gone
+VERDICT: PASS  5 puts, 5 entries held across 3 levels; and 3 levels built for 1 entry
+VERDICT: PASS  levels grew 1, 1, 2, 2, 3; a was read 3 times and is still in L3
+VERDICT: PASS  a moved from L3 to L1 on a hit; 1 entry left the levels, 0 told
+VERDICT: PASS  1 real exit told (EVICTED b); 1 move told as an exit (REMOVED a)
+VERDICT: PASS  a move told 0 events; b was in 2 levels; EVICTED b was told while b is held
+VERDICT: PASS  after the write b is in 1 level; the delete found c in L3 and told it once
+VERDICT: PASS  in L1 t expired at 10 ticks; handed down, t was still answered 1010 ticks on
+VERDICT: PASS  11 frames, 14 changes of level, 2 exits told
+VERDICT: PASS  a lock per level: 2 threads deadlocked, by the JVM's report; one lock: 0

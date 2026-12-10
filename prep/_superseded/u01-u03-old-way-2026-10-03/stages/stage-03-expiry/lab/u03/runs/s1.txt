@@ -1,0 +1,5 @@
+put A with a time to live of 60000 milliseconds
+get(A), straight away: 1
+To see A expire, this program would have to wait a minute.
+Nothing in it can make the time pass.
+VERDICT: PASS A is served before its deadline; the rest cannot be run

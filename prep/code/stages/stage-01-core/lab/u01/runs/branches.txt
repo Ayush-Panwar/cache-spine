@@ -1,0 +1,4 @@
+lines of Cache that exist for an empty end of the list (each one an else)
+  step 4, head and tail may be null    3
+  step 5, one sentinel                 0
+VERDICT: PASS  3 special cases in step 4, none in step 5

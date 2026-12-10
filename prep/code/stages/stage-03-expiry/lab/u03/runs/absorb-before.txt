@@ -1,0 +1,27 @@
+.\Absorb.java:56: error: cannot find symbol
+        check("1 an empty cache averages 0", cache.getAverage(), 0);
+  symbol:   method getAverage()
+  location: variable cache of type Cache<String,Integer>
+.\Absorb.java:61: error: cannot find symbol
+        check("2 three entries: 10, 20, 30", cache.getAverage(), 20);
+  symbol:   method getAverage()
+  location: variable cache of type Cache<String,Integer>
+.\Absorb.java:64: error: cannot find symbol
+        check("3 an update counts the new value and not the old", cache.getAverage(),
+  symbol:   method getAverage()
+  location: variable cache of type Cache<String,Integer>
+.\Absorb.java:69: error: cannot find symbol
+                cache.getAverage(), 170.0 / 3);
+  symbol:   method getAverage()
+  location: variable cache of type Cache<String,Integer>
+.\Absorb.java:78: error: cannot find symbol
+                cache.getAverage(), 35);
+  symbol:   method getAverage()
+  location: variable cache of type Cache<String,Integer>
+.\Absorb.java:111: error: cannot find symbol
+            double got = cache.getAverage();
+  symbol:   method getAverage()
+  location: variable cache of type Cache<String,Integer>
+6 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no getAverage in the stage the grader refuses it: the rep starts here

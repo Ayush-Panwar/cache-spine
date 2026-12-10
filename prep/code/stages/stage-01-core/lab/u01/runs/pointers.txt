@@ -1,0 +1,4 @@
+lines of Cache that read or write .prev or .next
+  step 5, the list inside Cache        12
+  step 6, the list in NodeList         0
+VERDICT: PASS  12 lines of pointer work left Cache; none is left in it

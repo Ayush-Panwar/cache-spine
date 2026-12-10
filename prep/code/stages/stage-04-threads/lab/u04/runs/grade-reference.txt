@@ -1,0 +1,9 @@
+  ok  stage three still holds: least recently used leaves
+  ok  putIfAbsent stores once and answers with the value already there
+  ok  replace stores only when the key is held
+  ok  compute hands the function the value, or null, and stores its answer
+  ok  6 threads put 3,000 keys and all are there; 8 threads leave it sound
+  ok  8 threads: one putIfAbsent goes in; 16,000 computes are all kept
+  ok  compute's function runs outside the lock, and runs again if overtaken
+  ok  sweepEvery clears 50 expired entries nobody reads; close() returns
+VERDICT: PASS  8 of 8 checks

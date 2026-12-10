@@ -1,0 +1,9 @@
+six lines from one client, through an if for each command word
+  SET a 1    OK
+  GET a      1
+  GET        (no answer)
+  SET b 2    (no answer)
+  FLY away   (no answer)
+  GET b      (no answer)
+  the loop ended with ArrayIndexOutOfBoundsException; answered 2 of 6 lines
+VERDICT: PASS  one bad line ended the loop: 2 of 6 lines answered; SET b 2 never ran

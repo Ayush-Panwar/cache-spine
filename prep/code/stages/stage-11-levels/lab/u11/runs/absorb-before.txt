@@ -1,0 +1,9 @@
+Absorb.java:58: error: cannot find symbol
+Absorb.java:72: error: cannot find symbol
+Absorb.java:90: error: cannot find symbol
+Absorb.java:104: error: cannot find symbol
+Absorb.java:114: error: cannot find symbol
+Absorb.java:115: error: cannot find symbol
+6 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  the stage has no grow and no shrink: the checks do not compile

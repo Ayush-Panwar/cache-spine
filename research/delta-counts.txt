@@ -1,0 +1,18 @@
+snapshot rows            752439
+live rows                765957
+snapshot distinct texts  593308
+live rows with a text absent from the snapshot      13518
+  distinct new texts                                13515
+  of those rows, cache-family mentions              505
+  distinct cache-family delta texts (delta-rows.tsv) 505
+    family cache        385
+    family lru_lfu_mru  236
+    family evict        39
+    family ttl          54
+    family kv           45
+    family redis        56
+    family memcache     3
+CONTROL 1 (positive, same matcher): rows with \bjava\b   snapshot 16908   live 17386
+CONTROL 2 (positive, family matcher): family rows       snapshot 3954   live 4459
+CONTROL 3 (known new row): delta texts with "lru" and "topological"  7  (must be >= 1)
+CONTROL 4 (negative): delta texts that ARE in the snapshot          0  (must be 0)

@@ -1,0 +1,9 @@
+step 1: unit twenty-one's store, nothing changed
+  SET x 1, SET x 2                  x = 2
+  the client wants the 1 back. Methods of Session with undo or redo in the name: 0
+  the command line, UNDO         -> ERR unknown command UNDO
+what applyAll hands back, and nobody reads
+  applyAll({x=3}) returned          {x=2} expects x at write 3
+                                    x = 3
+  applyAll(what it returned)        x = 2
+VERDICT: PASS  no undo in the session; applying what applyAll returned put x back to 2

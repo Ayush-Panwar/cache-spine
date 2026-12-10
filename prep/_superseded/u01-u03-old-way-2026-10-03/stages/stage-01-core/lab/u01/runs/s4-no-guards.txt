@@ -1,0 +1,8 @@
+the list, and the call                       without the guards
+empty list:      linkHot(A)                  NullPointerException
+one node [A]:    unlink(A)                   NullPointerException
+three [A B C]:   unlink(A), the hottest      NullPointerException
+three [A B C]:   unlink(C), the coldest      NullPointerException
+three [A B C]:   unlink(B), the middle       fine
+
+VERDICT: PASS ran 5 shapes; 4 throw without a guard; only a node with two neighbours is safe

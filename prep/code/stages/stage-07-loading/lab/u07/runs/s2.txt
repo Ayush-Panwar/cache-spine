@@ -1,0 +1,8 @@
+step 1's cache: the loader runs under the lock
+  thread loading: get slow, and its loader has not returned
+  thread reader:  get hot, a key that is cached
+  the reader is WAITING for a lock held by loading
+this step's cache: the loader runs after the unlock
+  the same two threads
+  the reader is answered: get hot -> 1, while the loader was still running
+VERDICT: PASS  under the lock the reader waited for the load; after the unlock it did not

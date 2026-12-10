@@ -1,0 +1,19 @@
+VERDICT: PASS  with no GhostKeys in the stage the grader refuses it: the rep starts here
+VERDICT: PASS  7 of 7 checks
+VERDICT: PASS  ExitsMain ran to its end: five causes, the counters, two awkward listeners
+VERDICT: PASS  10 of 10 checks
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 267424, checks 72030, failures 0
+VERDICT: PASS  4 left: 2 evictions told, 2 expiries not; 3 places remove by hand
+VERDICT: PASS  4 left, 4 told, each once with its cause; 1 place removes, 3 call it
+VERDICT: PASS  under the lock: size 3 of 2, 2 threads deadlocked; after it: size 2, none
+VERDICT: PASS  5 causes heard, each exit once; an expired key is told EXPIRED, not REMOVED
+VERDICT: PASS  asked with get, b was evicted; with containsKey, a; a peek told an expiry
+VERDICT: PASS  inserts = live + left after each of 10 operations; 3 hits of 4 gets
+VERDICT: PASS  uncaught: sweep threw, 2 of 3 never told; caught: 3 calls, 1 failure counted
+VERDICT: PASS  no guard: the listener saw 1 = 1 + 1 inside the put; guard: 2 = 1 + 1
+VERDICT: PASS  the 2 files of step 8 are the stage's own, the package line aside
+VERDICT: PASS  3 of 3 earlier entry files print what they printed before this stage
+VERDICT: PASS  9 frames, 5 events, one of each cause
+VERDICT: PASS  told once each time: 3 times on the caller's thread, 1 on the sweeper's
+VERDICT: PASS  wrong: 1 exit told 2 times, and the put threw; finished: 1 exit told 1 time

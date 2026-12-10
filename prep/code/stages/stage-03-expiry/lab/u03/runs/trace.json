@@ -1,0 +1,20 @@
+{
+ "by": "lab/u03/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the heap's pairs, deadline:key",
+ "legend": "Each box is a node, the most recently used on the left. Under the key is the tick it stops being live. Under the boxes are the pairs the heap holds, earliest first; a pair can be stale.",
+ "frames": [
+  {"op": "put a for 10", "list": [{"key": "a", "value": "until 10", "mark": "new"}], "index": ["10:a"]},
+  {"op": "put b for 30", "list": [{"key": "b", "value": "until 30", "mark": "new"}, {"key": "a", "value": "until 10"}], "index": ["10:a", "30:b"]},
+  {"op": "put c", "list": [{"key": "c", "value": "never", "mark": "new"}, {"key": "b", "value": "until 30"}, {"key": "a", "value": "until 10"}], "index": ["10:a", "30:b"]},
+  {"op": "the clock moves to 10", "list": [{"key": "c", "value": "never"}, {"key": "b", "value": "until 30"}, {"key": "a", "value": "until 10"}], "index": ["10:a", "30:b"]},
+  {"op": "get a", "result": "null; a had expired and left", "list": [{"key": "c", "value": "never"}, {"key": "b", "value": "until 30"}], "index": ["10:a", "30:b"]},
+  {"op": "put a", "list": [{"key": "a", "value": "never", "mark": "new"}, {"key": "c", "value": "never"}, {"key": "b", "value": "until 30"}], "index": ["30:b"]},
+  {"op": "put b for 30 again", "list": [{"key": "b", "value": "until 40", "mark": "moved"}, {"key": "a", "value": "never"}, {"key": "c", "value": "never"}], "index": ["30:b"]},
+  {"op": "the clock moves to 30", "list": [{"key": "b", "value": "until 40"}, {"key": "a", "value": "never"}, {"key": "c", "value": "never"}], "index": ["30:b"]},
+  {"op": "put d", "evicted": "c", "list": [{"key": "d", "value": "never", "mark": "new"}, {"key": "b", "value": "until 40"}, {"key": "a", "value": "never"}], "index": ["40:b"]},
+  {"op": "the clock moves to 40", "list": [{"key": "d", "value": "never"}, {"key": "b", "value": "until 40"}, {"key": "a", "value": "never"}], "index": ["40:b"]},
+  {"op": "put e", "result": "b had expired and left", "list": [{"key": "e", "value": "never", "mark": "new"}, {"key": "d", "value": "never"}, {"key": "a", "value": "never"}], "index": []}
+ ],
+ "verdict": "VERDICT: PASS  11 frames, 1 eviction (c), 2 expiries (a, then b), 0 pairs left"
+}

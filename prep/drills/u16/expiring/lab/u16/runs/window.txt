@@ -1,0 +1,5 @@
+hits at tick 0, 6 and 12; time to live 10
+                             count after each hit
+  a write starts the time again   1  2  3
+  the deadline of the first hit   1  2  1
+VERDICT: PASS  the third hit counts 3 under the first rule and 1 under the second

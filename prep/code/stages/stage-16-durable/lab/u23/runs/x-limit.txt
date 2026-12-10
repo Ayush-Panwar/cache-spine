@@ -1,0 +1,6 @@
+set p, and the journal cannot write its record: put throws "the disk refused the record"
+  the process is still running. p in memory: unwritable. records in the log: 1
+  rebuilt by a new process: {a=1}
+  a crash cannot do this: a dead process shows its memory to nobody. A failed write in a
+      live process can
+VERDICT: PASS  the limit is real: a failed log write left p in memory and not in the log

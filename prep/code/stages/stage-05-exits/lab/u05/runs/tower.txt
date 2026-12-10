@@ -1,0 +1,4 @@
+  RulesMain: the 11 lines it printed in the stage before, byte for byte
+  ExpiryMain: the 15 lines it printed in the stage before, byte for byte
+  ThreadsMain: the 10 lines it printed in the stage before, byte for byte
+VERDICT: PASS  3 of 3 earlier entry files print what they printed before this stage

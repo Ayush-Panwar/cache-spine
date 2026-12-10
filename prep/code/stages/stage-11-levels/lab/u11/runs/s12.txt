@@ -1,0 +1,7 @@
+two caches of unit ten as two levels: base in the lower, derived in the upper
+  upper.addDependency(derived, base) -> refused: both entries must be in the cache
+this step: one graph above the levels
+  derived (L1) is computed from base (L2): L1 [derived] L2 [base]
+  put base again        L1 [base] L2 []   told: [DEPENDENCY derived=2]
+  get derived -> null: this cache has nothing to ask for a value it does not hold
+VERDICT: PASS  1 edge refused by one level alone; above the levels, 1 dependent left

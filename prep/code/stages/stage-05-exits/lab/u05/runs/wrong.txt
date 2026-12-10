@@ -1,0 +1,11 @@
+the wrong version: deliver walks the queue, with no batch taken under the lock
+  writer: put b evicts a, and its listener call waits
+  main:   get zz, a miss, delivers on its way out
+  the listener heard [EVICTED a=1, EVICTED a=1]
+  exits counted: 1, told: 2
+  the writer's put threw: java.util.ConcurrentModificationException
+the finished cache, the same two threads
+  the listener heard [EVICTED a=1]
+  exits counted: 1, told: 1
+  the writer's put threw: nothing
+VERDICT: PASS  wrong: 1 exit told 2 times, and the put threw; finished: 1 exit told 1 time

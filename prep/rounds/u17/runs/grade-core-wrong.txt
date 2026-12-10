@@ -1,0 +1,17 @@
+the core, through new TabKeeper(limit)
+  ok       1 a page that is not in memory is null
+  ok       1 what was opened is what a visit returns
+  ok       2 a new url into a full keeper drops the tab not looked at for longest
+  ok       3 a visit is a look
+  NOT YET  3 an open of a kept url replaces the page, is a look, drops nobody
+           open a, open b, open b again at limit 2 left [b]; nobody should have left
+  ok       4 no call walks the tabs: 200,000 calls at a limit of 50,000 inside two seconds
+  ok       5 a limit below 1 is refused
+  ok       5 a null url and a null page are refused, and nothing changes
+  ok       6 urls() lists the next to be dropped first
+  NOT YET  1-3, 6 20,000 seeded calls agree with a model at every step
+           call 31: urls() is [u2, u13, u1, u10, u9, u7, u0] where the model has [u11, u2,
+           u13, u1, u10, u9, u7, u0]
+the first that does not hold: 3 an open of a kept url replaces the page, is a look, drops nobody
+the oracle said: FAIL  8 of 10 requirement checks hold
+VERDICT: PASS  the oracle refused wrong/core

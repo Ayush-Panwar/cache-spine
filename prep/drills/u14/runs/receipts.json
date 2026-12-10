@@ -1,0 +1,784 @@
+{
+ "claims": {
+  "A1": {
+   "text": "The four rules and their factory were never opened after stage 2",
+   "where": "strategies/LruPolicy.java:10",
+   "receipt": [
+    "5 files in 14 later diffs: 70 of 70 marked \"same\"",
+    "5 of 5 byte-identical between stage 2 and stage 16"
+   ],
+   "holds": true,
+   "files": 5,
+   "later": 14,
+   "same": 70,
+   "total": 70,
+   "identical": 5
+  },
+  "A2": {
+   "text": "The rule interface grew by methods that have a body, so no rule was reopened",
+   "where": "strategies/EvictionPolicy.java:28 (protects), :36 (admit)",
+   "receipt": [
+    "opened in 2 later stages (10, 12); 0 of its earlier lines rewritten",
+    "4 methods without a body, the same 4 that stage 2 wrote"
+   ],
+   "holds": true,
+   "opened": [
+    10,
+    12
+   ],
+   "abstractCount": 4,
+   "rewritten": 0
+  },
+  "A3": {
+   "text": "The list is a class of its own, and it stopped changing at stage 2",
+   "where": "models/NodeList.java:10",
+   "receipt": [
+    "\"same\" in 14 of 14 later diffs; 4 rule classes build one"
+   ],
+   "holds": true,
+   "same": 14,
+   "later": 14,
+   "users": 4
+  },
+  "A4": {
+   "text": "The lock is a private field of the cache; no method hands it out",
+   "where": "services/Cache.java:62",
+   "receipt": [
+    "taken at 34 places, all in Cache.java; 0 public methods return or take a lock",
+    "0 classes wrap a cache to make it thread-safe"
+   ],
+   "holds": true,
+   "locks": 34,
+   "leaks": 0,
+   "wrappers": 0
+  },
+  "A5": {
+   "text": "The caller's code runs with the lock released",
+   "where": "services/Cache.java:309 (weigher), 310 (cost function), 522 (listener)",
+   "receipt": [
+    "weigher :309; cost function :310; listener :522; loader :711; store write :786; store delete :784",
+    "holds of the lock around each of those 6 calls, in its own method: 0, 0, 0, 0, 0, 0",
+    "newNode, which calls the weigher, is called from 7 places; 0 of them under the lock"
+   ],
+   "holds": true,
+   "calls": [
+    {
+     "name": "weigher",
+     "line": 309,
+     "depth": 0
+    },
+    {
+     "name": "cost function",
+     "line": 310,
+     "depth": 0
+    },
+    {
+     "name": "listener",
+     "line": 522,
+     "depth": 0
+    },
+    {
+     "name": "loader",
+     "line": 711,
+     "depth": 0
+    },
+    {
+     "name": "store write",
+     "line": 786,
+     "depth": 0
+    },
+    {
+     "name": "store delete",
+     "line": 784,
+     "depth": 0
+    }
+   ],
+   "sites": 7,
+   "under": []
+  },
+  "A6": {
+   "text": "Every entry that leaves, leaves through one method",
+   "where": "services/Cache.java:474 (exit), :475 (the only map.remove)",
+   "receipt": [
+    "map.remove appears 1 time in Cache.java, policy.onRemove 1 time, both inside exit (lines 474 to 486)",
+    "exit is called from 10 places, for 6 causes: EXPIRED, EVICTED, REMOVED, CLEARED, INVALIDATED, DEPENDENCY",
+    "later stages that added a line to it: stage 6 bytes +1, stage 7 loading +1, stage 8 store +1, stage 9 depend +4, stage 16 durable +1; lines of it rewritten: 0"
+   ],
+   "holds": true,
+   "from": 474,
+   "to": 486,
+   "callers": 10,
+   "causes": [
+    "EXPIRED",
+    "EVICTED",
+    "REMOVED",
+    "CLEARED",
+    "INVALIDATED",
+    "DEPENDENCY"
+   ],
+   "grew": [
+    {
+     "stage": 6,
+     "concern": "bytes",
+     "added": 1,
+     "rewritten": 0
+    },
+    {
+     "stage": 7,
+     "concern": "loading",
+     "added": 1,
+     "rewritten": 0
+    },
+    {
+     "stage": 8,
+     "concern": "store",
+     "added": 1,
+     "rewritten": 0
+    },
+    {
+     "stage": 9,
+     "concern": "depend",
+     "added": 4,
+     "rewritten": 0
+    },
+    {
+     "stage": 16,
+     "concern": "durable",
+     "added": 1,
+     "rewritten": 0
+    }
+   ]
+  },
+  "A7": {
+   "text": "A write decides everything that can refuse it before it changes anything",
+   "where": "services/Cache.java:329 (selectVictims), :334 (admit), :339 (the first change)",
+   "receipt": [
+    "2 refusals in write(), the last on line 336; 7 lines that change state, the first on line 339",
+    "before the decision, lines 325 and 326 act: they clear entries already past their deadline",
+    "the oracle compares the audit before and after every refusal: VERDICT: PASS  seeds 6, operations 308400, checks 126460, failures 0"
+   ],
+   "holds": true,
+   "refusals": 2,
+   "lastNo": 336,
+   "firstChange": 339,
+   "changes": 7,
+   "purge": 325
+  },
+  "A8": {
+   "text": "Levels, sessions and the manager HAVE a cache; nothing extends it",
+   "where": "services/LeveledCache.java:39",
+   "receipt": [
+    "0 classes extend Cache; 0 static instances in the product",
+    "Cache.java in the diff of stage 11 (levels): \"same\"; of stage 13 (assembly): \"same\""
+   ],
+   "holds": true,
+   "ext": 0,
+   "single": 0
+  },
+  "A9": {
+   "text": "A concern adds a field to the node; the write path keeps its signature",
+   "where": "services/Cache.java:321 (write), models/Node.java:8",
+   "receipt": [
+    "write(Node) arrived in stage 4; its declaration changed in 0 of the 12 later diffs",
+    "Node.java was opened by 8 stages (2, 3, 6, 7, 8, 10, 12, 14) and now has 14 fields"
+   ],
+   "holds": true,
+   "born": 4,
+   "later": 12,
+   "touched": 0,
+   "nodeOpened": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    10,
+    12,
+    14
+   ],
+   "fields": 14
+  }
+ },
+ "where": {
+  "D01": {
+   "text": "the rule links the cache's own node",
+   "file": "strategies/LruPolicy.java",
+   "line": 17,
+   "cite": "strategies/LruPolicy.java:17",
+   "stage": 2,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D02": {
+   "text": "the list is a class",
+   "file": "models/NodeList.java",
+   "line": 10,
+   "cite": "models/NodeList.java:10",
+   "stage": 1,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D03": {
+   "text": "the rule offers candidates",
+   "file": "strategies/EvictionPolicy.java",
+   "line": 23,
+   "cite": "strategies/EvictionPolicy.java:23",
+   "stage": 2,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D04": {
+   "text": "one lock, not read-write, not striped",
+   "file": "services/Cache.java",
+   "line": 62,
+   "cite": "services/Cache.java:62",
+   "stage": 4,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D05": {
+   "text": "the lock is inside: one-step putIfAbsent",
+   "file": "services/Cache.java",
+   "line": 232,
+   "cite": "services/Cache.java:232",
+   "stage": 4,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D06": {
+   "text": "one funnel for every exit",
+   "file": "services/Cache.java",
+   "line": 474,
+   "cite": "services/Cache.java:474",
+   "stage": 5,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D07": {
+   "text": "decide, then mutate",
+   "file": "services/Cache.java",
+   "line": 379,
+   "cite": "services/Cache.java:379",
+   "stage": 6,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D08": {
+   "text": "a refusal is counted, not thrown",
+   "file": "services/Cache.java",
+   "line": 331,
+   "cite": "services/Cache.java:331",
+   "stage": 6,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D09": {
+   "text": "a miss is null; a null value is refused",
+   "file": "services/Cache.java",
+   "line": 216,
+   "cite": "services/Cache.java:216",
+   "stage": 1,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D10": {
+   "text": "expiry: lazy, a bounded purge, a sweep",
+   "file": "services/Cache.java",
+   "line": 550,
+   "cite": "services/Cache.java:550",
+   "stage": 3,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D11": {
+   "text": "heap pairs are left to go stale",
+   "file": "models/ExpiryHeap.java",
+   "line": 27,
+   "cite": "models/ExpiryHeap.java:27",
+   "stage": 3,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D12": {
+   "text": "events told after the lock",
+   "file": "services/Cache.java",
+   "line": 501,
+   "cite": "services/Cache.java:501",
+   "stage": 5,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D13": {
+   "text": "get itself loads, one load per key",
+   "file": "services/Cache.java",
+   "line": 679,
+   "cite": "services/Cache.java:679",
+   "stage": 7,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D14": {
+   "text": "store writes queued, one flusher",
+   "file": "services/Cache.java",
+   "line": 75,
+   "cite": "services/Cache.java:75",
+   "stage": 8,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D15": {
+   "text": "a write the store refuses leaves the cache",
+   "file": "services/Cache.java",
+   "line": 800,
+   "cite": "services/Cache.java:800",
+   "stage": 8,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D16": {
+   "text": "a cycle is refused at the door",
+   "file": "models/DependencyGraph.java",
+   "line": 29,
+   "cite": "models/DependencyGraph.java:29",
+   "stage": 9,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D17": {
+   "text": "protection is a question to the rule",
+   "file": "strategies/EvictionPolicy.java",
+   "line": 28,
+   "cite": "strategies/EvictionPolicy.java:28",
+   "stage": 10,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D18": {
+   "text": "admission is a question to the rule",
+   "file": "strategies/EvictionPolicy.java",
+   "line": 36,
+   "cite": "strategies/EvictionPolicy.java:36",
+   "stage": 12,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D19": {
+   "text": "levels are whole caches",
+   "file": "services/LeveledCache.java",
+   "line": 39,
+   "cite": "services/LeveledCache.java:39",
+   "stage": 11,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D20": {
+   "text": "a transaction is layers outside the cache",
+   "file": "services/Session.java",
+   "line": 28,
+   "cite": "services/Session.java:28",
+   "stage": 14,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D21": {
+   "text": "first commit wins, by version",
+   "file": "services/Cache.java",
+   "line": 956,
+   "cite": "services/Cache.java:956",
+   "stage": 14,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D22": {
+   "text": "undo is the write-set that came back",
+   "file": "services/WriteCommand.java",
+   "line": 24,
+   "cite": "services/WriteCommand.java:24",
+   "stage": 15,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D23": {
+   "text": "the journal is written under the lock",
+   "file": "services/Cache.java",
+   "line": 369,
+   "cite": "services/Cache.java:369",
+   "stage": 16,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D24": {
+   "text": "the journal holds values and deadlines",
+   "file": "repository/Journal.java",
+   "line": 55,
+   "cite": "repository/Journal.java:55",
+   "stage": 16,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D25": {
+   "text": "CLOCK's sweep clears bits as it looks",
+   "file": "strategies/ClockPolicy.java",
+   "line": 48,
+   "cite": "strategies/ClockPolicy.java:48",
+   "stage": 2,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D26": {
+   "text": "LFU: a map from count to list",
+   "file": "strategies/LfuPolicy.java",
+   "line": 18,
+   "cite": "strategies/LfuPolicy.java:18",
+   "stage": 2,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D27": {
+   "text": "audit() is a public test hook",
+   "file": "services/Cache.java",
+   "line": 1071,
+   "cite": "services/Cache.java:1071",
+   "stage": 1,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D28": {
+   "text": "a ttl in a transaction counts from the SET",
+   "file": "services/Session.java",
+   "line": 66,
+   "cite": "services/Session.java:66",
+   "stage": 14,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D29": {
+   "text": "a rule by name, in one place",
+   "file": "strategies/Policies.java",
+   "line": 13,
+   "cite": "strategies/Policies.java:13",
+   "stage": 2,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D30": {
+   "text": "a configuration that means nothing is refused",
+   "file": "services/CacheBuilder.java",
+   "line": 220,
+   "cite": "services/CacheBuilder.java:220",
+   "stage": 13,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D31": {
+   "text": "the manager is an object you create",
+   "file": "services/CacheManager.java",
+   "line": 15,
+   "cite": "services/CacheManager.java:15",
+   "stage": 13,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D32": {
+   "text": "no weigher means weight 1",
+   "file": "services/CacheBuilder.java",
+   "line": 41,
+   "cite": "services/CacheBuilder.java:41",
+   "stage": 6,
+   "how": "added line",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D33": {
+   "text": "one dummy node makes the list a ring",
+   "file": "models/NodeList.java",
+   "line": 11,
+   "cite": "models/NodeList.java:11",
+   "stage": 1,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D34": {
+   "text": "get-or-create by name, in one step",
+   "file": "services/CacheManager.java",
+   "line": 21,
+   "cite": "services/CacheManager.java:21",
+   "stage": 13,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D35": {
+   "text": "a wrapper is a rule around a rule",
+   "file": "strategies/PolicyWrapper.java",
+   "line": 12,
+   "cite": "strategies/PolicyWrapper.java:12",
+   "stage": 10,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D36": {
+   "text": "pinning answers one question",
+   "file": "strategies/PinningPolicy.java",
+   "line": 13,
+   "cite": "strategies/PinningPolicy.java:13",
+   "stage": 12,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D37": {
+   "text": "time is an interface the cache is handed",
+   "file": "models/Clock.java",
+   "line": 7,
+   "cite": "models/Clock.java:7",
+   "stage": 3,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  },
+  "D38": {
+   "text": "commands are a table of handlers",
+   "file": "services/CommandLoop.java",
+   "line": 19,
+   "cite": "services/CommandLoop.java:19",
+   "stage": 13,
+   "how": "new file",
+   "rewritten": 0,
+   "ok": true
+  }
+ },
+ "weak": {
+  "W1": {
+   "text": "Cache is one large class",
+   "cite": "services/Cache.java:49",
+   "note": "1099 lines of 3645 in 54 product files (30 in 100); opened by 13 of 15 stages; the next largest is LeveledCache, 368 lines"
+  },
+  "W2": {
+   "text": "the journal is written under the lock",
+   "cite": "services/Cache.java:369",
+   "note": "inside write(), which put calls on line 221, between lock() on 219 and unlock() on 223"
+  },
+  "W3": {
+   "text": "write-through is serial",
+   "cite": "services/Cache.java:769",
+   "note": "one flusher at a time empties the queue, so store calls never overlap"
+  },
+  "W4": {
+   "text": "a refused update keeps the old value",
+   "cite": "services/Cache.java:331",
+   "note": "the write returns false to put, and put returns nothing to the caller"
+  },
+  "W5": {
+   "text": "CLOCK changes bits while only looking",
+   "cite": "strategies/ClockPolicy.java:48",
+   "note": "keys() walks coldFirst() too: services/Cache.java:186"
+  },
+  "W6": {
+   "text": "the levels are serial",
+   "cite": "services/LeveledCache.java:38",
+   "note": "one more lock around a move between two whole caches"
+  }
+ },
+ "cache": [
+  {
+   "stage": 1,
+   "concern": "core",
+   "lines": 83,
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "status": "new"
+  },
+  {
+   "stage": 2,
+   "concern": "rules",
+   "lines": 103,
+   "added": 21,
+   "changed": 8,
+   "removed": 1,
+   "status": "changed"
+  },
+  {
+   "stage": 3,
+   "concern": "expiry",
+   "lines": 187,
+   "added": 85,
+   "changed": 6,
+   "removed": 1,
+   "status": "changed"
+  },
+  {
+   "stage": 4,
+   "concern": "threads",
+   "lines": 348,
+   "added": 181,
+   "changed": 8,
+   "removed": 20,
+   "status": "changed"
+  },
+  {
+   "stage": 5,
+   "concern": "exits",
+   "lines": 489,
+   "added": 144,
+   "changed": 3,
+   "removed": 3,
+   "status": "changed"
+  },
+  {
+   "stage": 6,
+   "concern": "bytes",
+   "lines": 527,
+   "added": 39,
+   "changed": 2,
+   "removed": 1,
+   "status": "changed"
+  },
+  {
+   "stage": 7,
+   "concern": "loading",
+   "lines": 613,
+   "added": 86,
+   "changed": 4,
+   "removed": 0,
+   "status": "changed"
+  },
+  {
+   "stage": 8,
+   "concern": "store",
+   "lines": 746,
+   "added": 133,
+   "changed": 1,
+   "removed": 0,
+   "status": "changed"
+  },
+  {
+   "stage": 9,
+   "concern": "depend",
+   "lines": 857,
+   "added": 112,
+   "changed": 3,
+   "removed": 1,
+   "status": "changed"
+  },
+  {
+   "stage": 10,
+   "concern": "depevict",
+   "lines": 894,
+   "added": 37,
+   "changed": 4,
+   "removed": 0,
+   "status": "changed"
+  },
+  {
+   "stage": 11,
+   "concern": "levels",
+   "lines": 894,
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "status": "same"
+  },
+  {
+   "stage": 12,
+   "concern": "wrappers",
+   "lines": 932,
+   "added": 38,
+   "changed": 0,
+   "removed": 0,
+   "status": "changed"
+  },
+  {
+   "stage": 13,
+   "concern": "assembly",
+   "lines": 932,
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "status": "same"
+  },
+  {
+   "stage": 14,
+   "concern": "transact",
+   "lines": 1013,
+   "added": 81,
+   "changed": 0,
+   "removed": 0,
+   "status": "changed"
+  },
+  {
+   "stage": 15,
+   "concern": "undo",
+   "lines": 1017,
+   "added": 4,
+   "changed": 1,
+   "removed": 0,
+   "status": "changed"
+  },
+  {
+   "stage": 16,
+   "concern": "durable",
+   "lines": 1099,
+   "added": 99,
+   "changed": 4,
+   "removed": 17,
+   "status": "changed"
+  }
+ ],
+ "totals": {
+  "size": 1099,
+  "total": 3645,
+  "product": 54,
+  "share": 30,
+  "opened": 13,
+  "steps": 15,
+  "next": "LeveledCache",
+  "nextLines": 368,
+  "notOpened": [
+   11,
+   13
+  ],
+  "added": 1060,
+  "rewritten": 44,
+  "removed": 44,
+  "first": 83,
+  "claims": 9,
+  "held": 9,
+  "located": 38,
+  "cited": 38
+ }
+}

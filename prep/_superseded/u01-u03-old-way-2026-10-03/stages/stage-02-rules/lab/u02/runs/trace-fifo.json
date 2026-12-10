@@ -1,0 +1,31 @@
+{
+ "indexLabel": "map",
+ "ends": false,
+ "legend": "The rule is fifo. Boxes are the keys the rule holds, in the order it would let them go: the box on the right leaves next. Below them are the keys the map holds. Capacity is 3.",
+ "frames": [
+  {"op": "put(A, 1)", "result": "", "evicted": "",
+   "list": [{"key": "A", "value": "1", "mark": "victim", "note": "new, leaves next"}],
+   "index": ["A"]},
+  {"op": "put(B, 2)", "result": "", "evicted": "",
+   "list": [{"key": "B", "value": "2", "mark": "", "note": "new"}, {"key": "A", "value": "1", "mark": "victim", "note": "leaves next"}],
+   "index": ["A", "B"]},
+  {"op": "put(C, 3)", "result": "", "evicted": "",
+   "list": [{"key": "C", "value": "3", "mark": "", "note": "new"}, {"key": "B", "value": "2", "mark": "", "note": ""}, {"key": "A", "value": "1", "mark": "victim", "note": "leaves next"}],
+   "index": ["A", "B", "C"]},
+  {"op": "get(B)", "result": "2", "evicted": "",
+   "list": [{"key": "C", "value": "3", "mark": "", "note": ""}, {"key": "B", "value": "2", "mark": "", "note": "just used"}, {"key": "A", "value": "1", "mark": "victim", "note": "leaves next"}],
+   "index": ["A", "B", "C"]},
+  {"op": "get(A)", "result": "1", "evicted": "",
+   "list": [{"key": "C", "value": "3", "mark": "", "note": ""}, {"key": "B", "value": "2", "mark": "", "note": ""}, {"key": "A", "value": "1", "mark": "victim", "note": "just used, leaves next"}],
+   "index": ["A", "B", "C"]},
+  {"op": "get(A)", "result": "1", "evicted": "",
+   "list": [{"key": "C", "value": "3", "mark": "", "note": ""}, {"key": "B", "value": "2", "mark": "", "note": ""}, {"key": "A", "value": "1", "mark": "victim", "note": "just used, leaves next"}],
+   "index": ["A", "B", "C"]},
+  {"op": "put(D, 4)", "result": "", "evicted": "A",
+   "list": [{"key": "D", "value": "4", "mark": "", "note": "new"}, {"key": "C", "value": "3", "mark": "", "note": ""}, {"key": "B", "value": "2", "mark": "victim", "note": "leaves next"}],
+   "index": ["B", "C", "D"]},
+  {"op": "put(E, 5)", "result": "", "evicted": "B",
+   "list": [{"key": "E", "value": "5", "mark": "", "note": "new"}, {"key": "D", "value": "4", "mark": "", "note": ""}, {"key": "C", "value": "3", "mark": "victim", "note": "leaves next"}],
+   "index": ["C", "D", "E"]}
+ ]
+}

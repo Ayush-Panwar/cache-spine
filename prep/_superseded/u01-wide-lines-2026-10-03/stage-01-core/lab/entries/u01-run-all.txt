@@ -1,0 +1,11 @@
+lab/u01/runs/demo.txt:VERDICT: PASS  Main ran to its end and printed 10 lines
+lab/u01/runs/edges.txt:VERDICT: PASS  12 of 12 edges behaved as listed
+lab/u01/runs/grade-reference.txt:VERDICT: PASS  7 of 7 checks
+lab/u01/runs/oracle.txt:VERDICT: PASS  seeds 6, operations 29718, checks 54000, failures 0
+lab/u01/runs/s1.txt:VERDICT: PASS  step 1 keeps every key it is given: 5 of 5
+lab/u01/runs/s2.txt:VERDICT: PASS  step 2 stays at 2 entries, and threw out a, the key used last
+lab/u01/runs/s3.txt:VERDICT: PASS  step 3 evicts the right key, and one get touches the whole list
+lab/u01/runs/s4.txt:VERDICT: PASS  step 4 evicts the right key; a get writes 6 links at every size
+lab/u01/runs/s5.txt:VERDICT: PASS  step 5 keeps step 4's order with no special case; it held 3 at capacity 2
+lab/u01/runs/s6.txt:VERDICT: PASS  step 6 gives the same order and never held more than 2 entries at capacity 2
+lab/u01/runs/wrong.txt:VERDICT: BROKEN, AS EXPECTED  caught by the sheet at put c=3, one step before get a threw

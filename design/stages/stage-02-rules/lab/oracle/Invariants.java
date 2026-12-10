@@ -1,0 +1,36 @@
+package lab.oracle;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import models.Audit;
+
+/**
+ * The invariant sheet. One method reads one audit and returns every rule it finds
+ * broken.
+ * A rule that needs more than one audit (an exit told once, a refused put that
+ * changes nothing)
+ * is checked by the oracle, which holds the before and the after.
+ */
+public final class Invariants {
+    private Invariants() {
+    }
+
+    public static <K> List<String> check(Audit<K> a) {
+        List<String> broken = new ArrayList<>();
+
+        // I1  the map and the rule hold the same keys, each once
+        if (a.index.size() != a.order.size() || !new HashSet<>(a.index)
+                .equals(new HashSet<>(a.order))) {
+            broken.add("I1 the map holds " + a.index + " and the rule holds "
+                    + a.order);
+        }
+
+        // I2  never more entries than the capacity
+        if (a.index.size() > a.capacity) {
+            broken.add("I2 " + a.index.size() + " entries, capacity " + a.capacity);
+        }
+
+        return broken;
+    }
+}

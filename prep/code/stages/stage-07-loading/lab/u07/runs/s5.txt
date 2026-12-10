@@ -1,0 +1,12 @@
+step 4's cache: something happens to k while its load runs
+  a put of k during the load:     get k -> loaded;  the cache holds: loaded
+  a remove of k during the load:  get k -> loaded;  the cache holds: loaded
+  a clear during the load:        get k -> loaded;  the cache holds: loaded
+  put, remove, then B asks:   loader calls 1; B got: first load; the cache holds: first load
+this step's cache: the same four
+  a put of k during the load:     get k -> written;  the cache holds: written
+  a remove of k during the load:  get k -> loaded;  the cache holds: null
+  a clear during the load:        get k -> loaded;  the cache holds: null
+  put, remove, then B asks:   loader calls 2; B got: second load; the cache holds: second load
+    and thread A, whose load was overtaken, got: second load
+VERDICT: PASS  4 of 4 cases stored the overtaken value before; 0 of 4 after

@@ -1,0 +1,25 @@
+javac javac 26.0.2.1
+files compiled:
+  ExpiryMain.java
+  Main.java
+  RulesMain.java
+  lab/oracle/Invariants.java
+  lab/oracle/RandomOps.java
+  models/Audit.java
+  models/Clock.java
+  models/ExpiryHeap.java
+  models/ManualClock.java
+  models/Node.java
+  models/NodeList.java
+  services/Cache.java
+  services/CacheBuilder.java
+  strategies/ClockPolicy.java
+  strategies/EvictionPolicy.java
+  strategies/ExpireAfterAccess.java
+  strategies/ExpireAfterWrite.java
+  strategies/ExpiryPolicy.java
+  strategies/FifoPolicy.java
+  strategies/LfuPolicy.java
+  strategies/LruPolicy.java
+  strategies/Policies.java
+status: OK

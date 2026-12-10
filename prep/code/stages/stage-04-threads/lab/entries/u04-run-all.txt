@@ -1,0 +1,20 @@
+VERDICT: PASS  with no getRandom in the stage the checks do not compile: the rep starts here
+VERDICT: PASS  6 of 6 checks
+VERDICT: PASS  one lock: 7 of 7 wait. 4 stripes: 6 of 7 finish; evicts at 8 of 32
+VERDICT: PASS  8 of 8 checks
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  reproduced: 2 threads each stored a value under "only if absent"
+VERDICT: PASS  reproduced: 2 increments, the counter says 1; one update is lost
+VERDICT: PASS  reproduced: all 50 expired entries are still held, with no call to clear them
+VERDICT: PASS  seeds 6, operations 266364, checks 54030, failures 0
+VERDICT: PASS  an LRU read rewrites links (871 of 1000); a CLOCK read sets a bit
+VERDICT: PASS  reproduced: both schedules break stage 3's cache, one silently
+VERDICT: PASS  with the lock the second thread waits; nothing throws; the sheet holds
+VERDICT: PASS  1 value went in of 2 forced and 1 of 8 free; replace refused the missing key
+VERDICT: PASS  no deadlock; the overtaken function ran again; 16000 of 16000 increments kept
+VERDICT: PASS  50 of 50 swept with no call; close stops the thread; both orders leave k = 2
+VERDICT: PASS  ThreadsMain: sound after 8 threads; 1 of 8 stored; 16000 of 16000 kept; 50 swept
+VERDICT: PASS  2 recordings of 5 frames each
+VERDICT: PASS  reproduced: under the read lock 2 threads were inside the rule's list at once
+VERDICT: PASS  reproduced: the unlocked sweep took k from under the writer
+VERDICT: PASS  reproduced: the function under the lock deadlocks; the JVM reports it

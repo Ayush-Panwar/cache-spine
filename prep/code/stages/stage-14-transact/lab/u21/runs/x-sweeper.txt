@@ -1,0 +1,6 @@
+the sweeper thread runs every millisecond; 2000 transactions, each SETs two keys to live 3
+    ticks,
+  COMMITs, and then the clock moves one tick
+  commits seen half applied 0   audits not clean 0
+  at the end: size 0   the listener heard 4000 exits, 4000 of them EXPIRED
+VERDICT: PASS  2000 pairs committed under the sweeper; 4000 exits, each once; 0 half applied

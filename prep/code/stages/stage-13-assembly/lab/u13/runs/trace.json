@@ -1,0 +1,19 @@
+{
+ "by": "lab/u13/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Each box is an entry: its key, then its weight in bytes. The order is the rule's, least frequently used on the right: the first to be offered as a victim. 'pinned' and 'parent' mark an entry the rule protects. The budget is 12 bytes. Under the boxes are the keys the map holds.",
+ "frames": [
+  {"op": "put a (4 bytes)", "result": "queued for the store: 1; weight 4 of 12", "list": [{"key": "a", "value": "4", "note": "new"}], "index": ["a"]},
+  {"op": "put b (4 bytes)", "result": "the queue reached 2 and was written: store {a=aaaa, b=bbbb, cfg=cfg}; weight 8 of 12", "list": [{"key": "b", "value": "4", "note": "new"}, {"key": "a", "value": "4", "note": ""}], "index": ["a", "b"]},
+  {"op": "get cfg", "result": "a miss; read through the store: cfg; weight 11 of 12", "list": [{"key": "cfg", "value": "3", "note": "new"}, {"key": "b", "value": "4", "note": ""}, {"key": "a", "value": "4", "note": ""}], "index": ["a", "b", "cfg"]},
+  {"op": "get none", "result": "a miss; the store has no row: null; store reads 2; weight 12 of 12", "list": [{"key": "none", "value": "1", "note": "new"}, {"key": "cfg", "value": "3", "note": ""}, {"key": "b", "value": "4", "note": ""}, {"key": "a", "value": "4", "note": ""}], "index": ["a", "b", "cfg", "none"]},
+  {"op": "get none again", "result": "a hit on the remembered absence: null; store reads 2; weight 12 of 12", "list": [{"key": "none", "value": "1", "note": ""}, {"key": "cfg", "value": "3", "note": ""}, {"key": "b", "value": "4", "note": ""}, {"key": "a", "value": "4", "note": ""}], "index": ["a", "b", "cfg", "none"]},
+  {"op": "pin a", "result": "weight 12 of 12", "list": [{"key": "none", "value": "1", "note": ""}, {"key": "cfg", "value": "3", "note": ""}, {"key": "b", "value": "4", "note": ""}, {"key": "a", "value": "4", "mark": "pinned", "note": "pinned"}], "index": ["a", "b", "cfg", "none"]},
+  {"op": "b is computed from a", "result": "a is now a parent as well; weight 12 of 12", "list": [{"key": "none", "value": "1", "note": ""}, {"key": "cfg", "value": "3", "note": ""}, {"key": "b", "value": "4", "note": ""}, {"key": "a", "value": "4", "mark": "pinned", "note": "pinned, parent"}], "index": ["a", "b", "cfg", "none"]},
+  {"op": "put c (4 bytes)", "result": "refused; nothing changed; weight 12 of 12", "list": [{"key": "none", "value": "1", "note": ""}, {"key": "cfg", "value": "3", "note": ""}, {"key": "b", "value": "4", "note": ""}, {"key": "a", "value": "4", "mark": "pinned", "note": "pinned, parent"}], "index": ["a", "b", "cfg", "none"]},
+  {"op": "put c again", "result": "stored; weight 12 of 12", "evicted": "b", "list": [{"key": "none", "value": "1", "note": ""}, {"key": "c", "value": "4", "note": "new"}, {"key": "cfg", "value": "3", "note": ""}, {"key": "a", "value": "4", "mark": "pinned", "note": "pinned"}], "index": ["a", "c", "cfg", "none"]},
+  {"op": "100 ticks pass; sweep", "result": "swept 4; weight 0 of 12", "evicted": "a, c, cfg, none", "list": [], "index": []},
+  {"op": "flush", "result": "store {a=aaaa, b=bbbb, c=cccc, cfg=cfg}; weight 0 of 12", "list": [], "index": []}
+ ]
+}

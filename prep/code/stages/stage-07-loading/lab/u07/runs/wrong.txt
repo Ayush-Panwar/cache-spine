@@ -1,0 +1,8 @@
+k was put to live 5 ticks; 5 ticks pass; get k. The listener writes an expired key back.
+the order of events, in both: the miss is seen, the lock is released,
+the listener's put lands, the loader runs
+  wrong (the load is registered after the listener's put):
+    get k returned: loaded;  the cache holds: loaded
+  finished (registered in the hold that saw the miss):
+    get k returned: written back by the listener;  the cache holds: written back by the listener
+VERDICT: PASS  wrong: the load stored over a later write (I11 broken); finished: it did not

@@ -1,0 +1,41 @@
+tick 0: set(a, 1, ttl 10)
+    a is readable until tick 10; 0 to redo
+    map: {a=1, until tick 10}
+    can be undone: 1 change
+tick 3: set(a, 2)
+    a has no deadline now; get(a) is 2; 0 to redo
+    map: {a=2, no deadline}
+    can be undone: 2 changes
+tick 4: undo()
+    returned true; get(a) is 1; 1 to redo
+    map: {a=1, until tick 10}
+    can be undone: 1 change
+tick 4: set(b, x, ttl 5)
+    b is readable until tick 9; 0 to redo
+    map: {a=1, until tick 10}, {b=x, until tick 9}
+    can be undone: 2 changes
+tick 6: delete(b)
+    returned true; get(b) is null; 0 to redo
+    map: {a=1, until tick 10}
+    can be undone: 3 changes
+tick 10: get(a)
+    returned null: nothing was written, the clock reached a's deadline; 0 to redo
+    map: {a=1, dead since tick 10}
+    can be undone: 3 changes
+tick 12: undo()
+    returned true; get(b) is null; 1 to redo
+    map: {a=1, dead since tick 10}, {b=x, dead since tick 9}
+    can be undone: 2 changes
+tick 12: redo()
+    returned true; get(b) is null; 0 to redo
+    map: {a=1, dead since tick 10}
+    can be undone: 3 changes
+tick 12: delete(a)
+    returned false: an expired key is not there, so this is not a change; 0 to redo
+    map: {a=1, dead since tick 10}
+    can be undone: 3 changes
+tick 12: set(c, y)
+    a new change; get(c) is y; 0 to redo
+    map: {a=1, dead since tick 10}, {c=y, no deadline}
+    can be undone: 4 changes
+VERDICT: PASS  10 steps recorded; after each one, get() agreed with every entry's deadline

@@ -1,0 +1,8 @@
+set f 6, set f changed, delete f: 3 records. Two undos: 2 more
+    | f=6
+    | f=changed
+    | f gone
+    | f=changed
+    | f=6
+the process dies. rebuilt: {f=6}. A new session has something to undo: false, to redo: false
+VERDICT: PASS  2 undos are 2 records; the rebuilt store has f=6 and empty piles

@@ -1,0 +1,13 @@
+a sketch of 4 rows of 256 counters; 300 keys, key i asked for (i mod 7) + 1 times
+  1197 asks counted in 1024 counters: 232 estimates exact, 68 too high (by at most 6), 0 too
+      low
+an old favourite: asked for 100 times, then 2460 asks for other keys
+  estimate of old: 100 at once, 103 after 2559 asks in all, 51 after ask 2560
+admission(): step 4's run, the counts in the sketch
+  put n, its 1st ask        coldest first [a, b]   rejected 1
+  put n again and again     coldest first [b, n]   admitted at its ask number 7   heard
+      [EVICTED a=1]
+100000 keys, each put once, into a cache of 2 with admission()
+  counters 1024, whatever arrives   rejected 99706   admitted 294   coldest first
+      [once-99452, once-99981]
+VERDICT: PASS  0 estimates too low; 100 faded to 51 at ask 2560; n admitted at ask 7 again

@@ -1,0 +1,28 @@
+a transaction's writes are its own until COMMIT
+  ann, inside: x = 2, y = 9    bob: x = 1, y = null    the listener heard: []
+  after COMMIT, bob: x = 2, y = 9    the listener heard: [REPLACED x=1]
+ROLLBACK leaves the store as it was at BEGIN
+  x = 2, y = 9
+nested: an inner COMMIT goes to the transaction around it
+  inner COMMIT: depth 1, ann sees a = inner, bob sees a = null
+  inner ROLLBACK, outer COMMIT: a = inner, b = inner
+the other rule: one COMMIT saves every open transaction
+  three BEGINs, one ROLLBACK: depth 2, count 6
+  one COMMIT: depth 0, m = 1, n = 2, o = null, count 6
+  ROLLBACK with nothing open: no transaction
+two sessions change the same key: the first COMMIT wins, the second is refused whole
+  bob's COMMIT: conflict on x: it changed after this transaction first saw it
+  x = ann, z = null   none of bob's writes went in
+a time to live set inside a transaction counts from the SET
+  SET at tick 0 for 10, COMMIT at 6: at tick 10, t = null
+the same sessions on a cache WITH a capacity: an entry can be evicted under an open transaction
+  k was evicted by other writes: [p, q]
+  COMMIT: conflict on k: it changed after this transaction first saw it
+sessions on the command line
+  SET a 1    OK
+  BEGIN      OK
+  SET a 2    OK
+  GET a      2
+  ROLLBACK   OK
+  GET a      1
+  COMMIT     ERR no transaction

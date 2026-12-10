@@ -1,0 +1,12 @@
+what 1,000 reads write (capacity 8, all 8 keys held, the same reads for each rule)
+  LRU   of 1,000 reads: links rewritten 871; count raised 0; bit left set 0
+  LFU   of 1,000 reads: links rewritten 1000; count raised 1000; bit left set 0
+  FIFO  of 1,000 reads: links rewritten 0; count raised 0; bit left set 0
+  CLOCK of 1,000 reads: links rewritten 0; count raised 0; bit left set 1000
+a read of an expired entry, under CLOCK (8 entries that live 5 ticks; the clock moves 6)
+  entries held before 8 gets: 8; after: 0; so gets that took an entry out of the map: 8
+two reads at once, least recently used (capacity 3, holding a, b, c)
+  A: get(a). It is inside the rule, about to move a to the hot end.
+  B: get(b), while A is stopped. B is waiting for the lock
+  most threads inside the rule at one moment: 1
+VERDICT: PASS  an LRU read rewrites links (871 of 1000); a CLOCK read sets a bit

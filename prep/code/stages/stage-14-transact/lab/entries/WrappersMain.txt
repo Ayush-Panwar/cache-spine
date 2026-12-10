@@ -1,0 +1,20 @@
+a pinned entry is never a victim
+  pin a, put c          keys [a, c]   a is the coldest and stays
+  pin c too, put d      keys [a, c]   nothing may leave: refused, rejected = 1
+  unpin a, put d        keys [c, d]
+pinned bytes can make a budget impossible
+  a pinned at 8 of 10, put b of 5: keys [a], weight 8, rejected 1
+admission: a new key must have been asked for more than what it would push out
+  a and b read 5 times each, put n once      keys [a, b]   n lost
+  n put 6 more times                         keys [b, n]   n has now been asked for more than a
+room to spare: nobody leaves, so there is nothing to beat
+  keys [x]
+one heavy newcomer against several small entries
+  big (6 bytes) asked for 3 times against a, b, c asked once each: keys [a, b, c]   it must beat their sum, 3, not one of them
+  a 4th time                                 keys [big]
+the two wrappers in both orders, one trace
+  Pinning(TinyLfu(LRU)) keys [cold, hot] rejected 3
+  TinyLfu(Pinning(LRU)) keys [cold, hot] rejected 3
+  the cache hands the contest the real victims, so the order of the wrappers does not change the result
+no wrapper: pin is refused, not ignored
+  this cache was built without pinning

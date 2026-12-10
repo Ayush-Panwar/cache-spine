@@ -1,0 +1,11 @@
+ann: BEGIN, SET from 70, SET to 30, COMMIT
+  the listener heard  [REPLACED from=100, REPLACED to=0]
+  what the store held each time the listener was told:
+    from = 70, to = 30
+    from = 70, to = 30
+a time to live inside a transaction: SET t short, to live 10 ticks, at tick 0
+  tick 12, still open: ann reads t = short   (two ticks past the life it asked for)
+  ROLLBACK, and again: SET at tick 12, COMMIT at tick 18
+  10 ticks after the SET: t = short
+  15 ticks after the SET: t = short; 16 ticks after: t = null
+VERDICT: PASS  the commit was seen whole; but t lived 16 ticks from its SET, not 10

@@ -1,0 +1,8 @@
+base costs 1; report costs 50 and is computed from base; mid costs 10
+  put new                   least impact first [new, report, base]   heard [EVICTED mid=10]
+  impacts: new 5, report 50, base 1 + 50 = 51; mid, 10, was the least and left
+a second protector from the lab, Keeps(derived): derived may not leave; it is computed from
+    base
+  put new                   coldest first [other, new]   heard [EVICTED base=1, DEPENDENCY
+      derived=2]
+VERDICT: PASS  least impact left, 10 against 51; a protected entry left behind its parent

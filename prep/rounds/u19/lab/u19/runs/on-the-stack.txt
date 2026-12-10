@@ -1,0 +1,13 @@
+3. addDependency(price, total), and total is computed from price
+   -> refused
+   the same as the model
+5. put(price) again
+   -> keys [qty, price]
+   the same as the model
+6. put a, b, c; b depends on a; put d, at capacity 3
+   -> keys [c, d]
+   the same as the model
+7. the same four puts and the same edge, with skipParents()
+   -> keys [a, c, d]
+   the same as the model
+VERDICT: PASS  4 of 4 lines: the finished cache answers as the model does

@@ -1,0 +1,15 @@
+clear, on four entries with three edges
+  clear                 keys []   weight 0   told 4 times: [CLEARED total=118, DEPENDENCY
+        invoice=118, CLEARED price=100, CLEARED tax=18]
+a budget of 10 bytes: price 3, total 3 (from price), other 4
+  put big, 5 bytes      keys [other, big]   weight 9   told [EVICTED price=ppp, DEPENDENCY
+        total=ttt]
+the same three, but other is colder than total: coldest first is price, other, total
+  put big, 5 bytes      keys [big]   weight 5   told [EVICTED price=ppp, DEPENDENCY total=ttt,
+        EVICTED other=oooo]
+  5 bytes were needed; 3 entries left, 10 bytes
+price 3, total 3 (from price), other 4; total grows to 6 bytes
+  put total, 6 bytes    threw NullPointerException   told [EVICTED price=ppp, DEPENDENCY
+        total=ttt, REPLACED total=ttt]
+  [other]   total reads as null   weight 4
+VERDICT: PASS  clear told 4 once; a put needing 5 bytes freed 10; a put of total evicted total

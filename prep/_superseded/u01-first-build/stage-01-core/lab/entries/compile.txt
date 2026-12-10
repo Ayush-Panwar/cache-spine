@@ -1,0 +1,11 @@
+javac javac 26.0.2.1
+files compiled:
+  Main.java
+  lab/oracle/Invariants.java
+  lab/oracle/RandomOps.java
+  models/Audit.java
+  models/Entry.java
+  services/Cache.java
+  strategies/EvictionPolicy.java
+  strategies/LruPolicy.java
+status: OK

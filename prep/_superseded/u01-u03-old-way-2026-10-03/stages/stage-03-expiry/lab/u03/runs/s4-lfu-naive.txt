@@ -1,0 +1,4 @@
+A used three times, B once        keys: [A, B]
+remove(B): the lowest bucket is empty  keys: [A]
+evict() threw NullPointerException
+VERDICT: PASS evict() after a removal threw, as the page says

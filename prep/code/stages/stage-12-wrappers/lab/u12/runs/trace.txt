@@ -1,0 +1,27 @@
+Pinning(TinyLfu(LRU))
+  put hot      [hot]          admitted                                 
+  put cold     [hot, cold]    admitted                                 
+  get hot      [cold, hot]    a hit                                    
+  get hot      [cold, hot]    a hit                                    
+  pin cold     [cold, hot]    pinned                                   
+  put n        [cold, hot]    refused: n has been asked for 1 time     
+  put n        [cold, hot]    refused: n has been asked for 2 times    
+  put n        [cold, hot]    refused: n has been asked for 3 times    
+  put n        [cold, n]      admitted                                 left: [hot]
+  unpin cold   [cold, n]      no longer pinned                         
+  put m        [cold, n]      refused: m has been asked for 1 time     
+  put m        [n, m]         admitted                                 left: [cold]
+TinyLfu(Pinning(LRU))
+  put hot      [hot]          admitted                                 
+  put cold     [hot, cold]    admitted                                 
+  get hot      [cold, hot]    a hit                                    
+  get hot      [cold, hot]    a hit                                    
+  pin cold     [cold, hot]    pinned                                   
+  put n        [cold, hot]    refused: n has been asked for 1 time     
+  put n        [cold, hot]    refused: n has been asked for 2 times    
+  put n        [cold, hot]    refused: n has been asked for 3 times    
+  put n        [cold, n]      admitted                                 left: [hot]
+  unpin cold   [cold, n]      no longer pinned                         
+  put m        [cold, n]      refused: m has been asked for 1 time     
+  put m        [n, m]         admitted                                 left: [cold]
+VERDICT: PASS  12 frames in each order, frame for frame the same; 4 puts refused in each

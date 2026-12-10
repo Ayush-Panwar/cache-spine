@@ -1,0 +1,6 @@
+three levels of two entries each; five puts
+  L1 [d, e] L2 [b, c] L3 [a]
+  get a -> A: the oldest entry is at the bottom, and still answered
+a second cache, one put
+  L1 [a] L2 [] L3 []   levels built: 3
+VERDICT: PASS  5 puts, 5 entries held across 3 levels; and 3 levels built for 1 entry

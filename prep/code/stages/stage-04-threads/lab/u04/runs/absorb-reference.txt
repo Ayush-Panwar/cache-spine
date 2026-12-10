@@ -1,0 +1,7 @@
+  ok  an empty cache answers null
+  ok  one key held: it is the answer every time
+  ok  after 12 evictions, never an evicted key
+  ok  every held key comes up in 2,000 draws
+  ok  never an expired key
+  ok  6 threads putting and drawing: nothing throws, and it is still right
+VERDICT: PASS  6 of 6 checks

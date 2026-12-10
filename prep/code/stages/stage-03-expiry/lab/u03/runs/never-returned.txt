@@ -1,0 +1,6 @@
+4 rules, 2 expiry policies, 3 seeds, 5000 operations each
+  gets 53432, of which hits 14407
+  gets of a key whose deadline had passed: 25441
+  of those, returned a value: 0
+  hits with a value that was not the last written: 0
+VERDICT: PASS  I4 held: 25441 reads of an expired key, 0 returned

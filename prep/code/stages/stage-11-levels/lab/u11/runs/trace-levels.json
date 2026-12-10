@@ -1,0 +1,20 @@
+{
+ "by": "lab/u11/drivers/Trace.java",
+ "ends": false,
+ "ordered": false,
+ "indexLabel": "live keys",
+ "legend": "Each box is one entry: its key, its value, and under it the level that holds it. Up to three levels of two entries each; a read of L1, L2, L3 costs 1, 4, 16 and a write 2, 8, 32. The line above the boxes says what the operation returned, what it cost, and what the outside listener was told.",
+ "frames": [
+  {"op": "put a=1", "result": "time 2; told: nothing", "list": [{"key": "a", "value": "1", "note": "L1, new"}], "index": ["a"]},
+  {"op": "put b=1", "result": "time 2; told: nothing", "list": [{"key": "a", "value": "1", "note": "L1"}, {"key": "b", "value": "1", "note": "L1, new"}], "index": ["a", "b"]},
+  {"op": "put c=1", "result": "time 10; told: nothing", "list": [{"key": "b", "value": "1", "note": "L1"}, {"key": "c", "value": "1", "note": "L1, new"}, {"key": "a", "value": "1", "note": "L2, moved down"}], "index": ["a", "b", "c"]},
+  {"op": "put d=1", "result": "time 10; told: nothing", "list": [{"key": "c", "value": "1", "note": "L1"}, {"key": "d", "value": "1", "note": "L1, new"}, {"key": "a", "value": "1", "note": "L2"}, {"key": "b", "value": "1", "note": "L2, moved down"}], "index": ["a", "b", "c", "d"]},
+  {"op": "put e=1", "result": "time 42; told: nothing", "list": [{"key": "d", "value": "1", "note": "L1"}, {"key": "e", "value": "1", "note": "L1, new"}, {"key": "b", "value": "1", "note": "L2"}, {"key": "c", "value": "1", "note": "L2, moved down"}, {"key": "a", "value": "1", "note": "L3, moved down"}], "index": ["a", "b", "c", "d", "e"]},
+  {"op": "get a", "result": "returned 1; time 63; told: nothing", "list": [{"key": "e", "value": "1", "note": "L1"}, {"key": "a", "value": "1", "note": "L1, moved up"}, {"key": "c", "value": "1", "note": "L2"}, {"key": "d", "value": "1", "note": "L2, moved down"}, {"key": "b", "value": "1", "note": "L3, moved down"}], "index": ["a", "b", "c", "d", "e"]},
+  {"op": "put f=1", "result": "time 42; told: nothing", "list": [{"key": "a", "value": "1", "note": "L1"}, {"key": "f", "value": "1", "note": "L1, new"}, {"key": "d", "value": "1", "note": "L2"}, {"key": "e", "value": "1", "note": "L2, moved down"}, {"key": "b", "value": "1", "note": "L3"}, {"key": "c", "value": "1", "note": "L3, moved down"}], "index": ["a", "b", "c", "d", "e", "f"]},
+  {"op": "put g=1", "result": "time 42; told: EVICTED b=1", "evicted": "b=1", "list": [{"key": "f", "value": "1", "note": "L1"}, {"key": "g", "value": "1", "note": "L1, new"}, {"key": "e", "value": "1", "note": "L2"}, {"key": "a", "value": "1", "note": "L2, moved down"}, {"key": "c", "value": "1", "note": "L3"}, {"key": "d", "value": "1", "note": "L3, moved down"}], "index": ["a", "c", "d", "e", "f", "g"]},
+  {"op": "put c=2", "result": "time 42; told: nothing", "list": [{"key": "g", "value": "1", "note": "L1"}, {"key": "c", "value": "2", "note": "L1, written"}, {"key": "a", "value": "1", "note": "L2"}, {"key": "f", "value": "1", "note": "L2, moved down"}, {"key": "d", "value": "1", "note": "L3"}, {"key": "e", "value": "1", "note": "L3, moved down"}], "index": ["a", "c", "d", "e", "f", "g"]},
+  {"op": "get zz", "result": "returned null; time 21; told: nothing", "list": [{"key": "g", "value": "1", "note": "L1"}, {"key": "c", "value": "2", "note": "L1"}, {"key": "a", "value": "1", "note": "L2"}, {"key": "f", "value": "1", "note": "L2"}, {"key": "d", "value": "1", "note": "L3"}, {"key": "e", "value": "1", "note": "L3"}], "index": ["a", "c", "d", "e", "f", "g"]},
+  {"op": "remove e", "result": "returned 1; told: REMOVED e=1", "list": [{"key": "g", "value": "1", "note": "L1"}, {"key": "c", "value": "2", "note": "L1"}, {"key": "a", "value": "1", "note": "L2"}, {"key": "f", "value": "1", "note": "L2"}, {"key": "d", "value": "1", "note": "L3"}], "index": ["a", "c", "d", "f", "g"]}
+ ]
+}

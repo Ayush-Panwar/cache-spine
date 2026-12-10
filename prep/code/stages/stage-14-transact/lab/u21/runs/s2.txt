@@ -1,0 +1,13 @@
+ann: BEGIN, SET from 70, SET to 30
+  ann reads           from = 70, to = 30
+  bob reads           from = 100, to = 0
+  the listener heard  []
+ann: ROLLBACK
+  bob reads           from = 100, to = 0   the listener heard []
+ann: BEGIN, the same two SETs, COMMIT
+  bob reads           from = 70, to = 30
+  the listener heard  [REPLACED from=100, REPLACED to=0]
+  what the store held each time the listener was told, during the COMMIT:
+    from = 70, to = 0
+    from = 70, to = 30
+VERDICT: PASS  private until COMMIT; but half a COMMIT was seen: from = 70, to = 0

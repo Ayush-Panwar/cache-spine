@@ -1,0 +1,13 @@
+1. an entry evicted while its write is waiting
+  capacity 1; put a            dirty [a]   waiting: 1   store {}
+  put b evicts a               dirty []   waiting: 0   store {a=1, b=2}
+  get a -> 1
+2. a remove that is waiting, and a read
+  the store has x; remove x; get x -> null   the read emptied the queue first
+3. a value read from the store
+  write-through; get r         writes to the store made by that get: 0
+the sheet, with two writes waiting: []
+the next need: another program changes the row
+  put price=10; the store is set to 12 directly; get price -> 10
+  remove price                 store {}   the only way to drop it deletes the row
+VERDICT: PASS  a read back as 1, x gone, 0 writes for a read; a stale price 10 remains

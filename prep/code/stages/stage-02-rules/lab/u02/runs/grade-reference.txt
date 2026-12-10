@@ -1,0 +1,9 @@
+  ok  1 new Cache(capacity) is still LRU: 20,000 operations agree with a LinkedHashMap
+  ok  2 LRU by name: a read saves the entry
+  ok  3 FIFO: neither a read nor an update saves the entry
+  ok  4 LFU: the least used leaves; among equals, the one used longest ago
+  ok  5 CLOCK: a read gives a second chance, and only one
+  ok  6 a rule by name: lower case is accepted, an unknown name is refused
+  ok  7 setPolicy on a live cache: the order is inherited, then the new rule decides
+  ok  8 20,000 random operations, every rule, the rule switched now and then
+VERDICT: PASS  8 of 8 checks

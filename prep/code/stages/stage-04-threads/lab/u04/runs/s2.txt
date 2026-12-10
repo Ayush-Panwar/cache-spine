@@ -1,0 +1,15 @@
+schedule 1: two new keys, room for one (capacity 3, holding a and b)
+  A: put c. It counted 2 entries of 3: room. Stopped before it stores c.
+  B: put d, while A is stopped. B is waiting for the lock
+  A: released. Both calls have returned.
+  the map holds [b, c, d], the rule holds [b, c, d] coldest first, capacity 3
+  the sheet: every rule on it holds
+schedule 2: two new keys into a full cache (capacity 3, holding a, b, c)
+  A: put d. Full: it picked the coldest, a, to leave. Stopped before a is unlinked.
+  B: put e, while A is stopped. B is waiting for the lock
+  A: released. Both calls have ended.
+  the map holds [c, d, e], the rule holds [c, d, e] coldest first, capacity 3
+  the sheet: every rule on it holds
+8 threads, 20,000 gets and puts each, 64 keys, capacity 32, no schedule forced
+  threads that threw: 0; entries held: 32; rules of the sheet broken: 0
+VERDICT: PASS  with the lock the second thread waits; nothing throws; the sheet holds

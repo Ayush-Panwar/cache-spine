@@ -1,0 +1,13 @@
+looks one edge back
+  price from total      refused
+  price from invoice    accepted
+  put price=200         keys [total, invoice, price]   total reads as 118, invoice as 128
+  the sheet: I14 total depends on itself
+  the sheet: I14 price depends on itself
+  the sheet: I14 invoice depends on itself
+this stage
+  price from total      refused
+  price from invoice    refused
+  put price=200         keys [price]   total reads as null, invoice as null
+  the sheet: []
+VERDICT: PASS  one edge back let in a ring of 3 and served total at 118; this stage refused it

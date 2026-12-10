@@ -1,0 +1,6 @@
+tick 0: put A with a time to live of 5
+tick 3: get(A) = 1
+tick 4: get(A) = 1
+tick 5: get(A) = null
+tick 6: get(A) = null
+VERDICT: PASS the first miss is at tick 5, the deadline

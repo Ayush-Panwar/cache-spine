@@ -1,0 +1,2 @@
+heard, in order: [EVICTED a=1, REPLACED b=2, REMOVED b=20, EXPIRED t=9, CLEARED c=3]
+VERDICT: PASS  9 frames, 5 events, one of each cause

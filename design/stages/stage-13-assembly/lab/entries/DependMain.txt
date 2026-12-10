@@ -1,0 +1,11 @@
+total is computed from price and tax; invoice from total
+  price from invoice    refused: cycle: price would depend on invoice, which depends on price
+  total from missing    refused: both entries must be in the cache
+a value changes: what was computed from it is dropped
+  put price=200         keys [tax, price]   [REPLACED price=100, DEPENDENCY total=118, DEPENDENCY invoice=118]
+an entry leaves: what was computed from it leaves with it
+  remove tax            keys [price]   [REMOVED tax=18, DEPENDENCY total=236]
+recompute instead of drop: each entry after everything it depends on
+  put price=200         recomputed in order [total, invoice]   total = 218, invoice = 228
+no dependencies declared: a put drops nothing
+  keys [a]

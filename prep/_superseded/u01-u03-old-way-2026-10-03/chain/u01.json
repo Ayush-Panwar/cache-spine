@@ -1,0 +1,43 @@
+{
+  "unit": "u01",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session": "be457374-3bbb-4870-a32b-afcebfe202e2",
+  "transcript": "C:\\Users\\ayush\\.claude\\projects\\D--LLD-trial-cache-spine\\be457374-3bbb-4870-a32b-afcebfe202e2.jsonl",
+  "exit": 0,
+  "killed": false,
+  "claudeEstimate": 7.1399458000000005,
+  "priced": {
+    "cost": 7.14,
+    "responses": 44
+  },
+  "weekSharePct": 0.30318471337579617,
+  "warnings": [
+    "2 page check(s) warned"
+  ],
+  "wrongOrUnsure": [
+    "- WARN left, `drills`: \"the grader's self-test is not in stage-01-core\". The check wants a recorded",
+    "- WARN left, `verdicts`: `lab/u01/runs/oracle-on-wrong.txt` is quoted and its verdict is FAIL. It is",
+    "- I edited shared machinery: `build/dsl.js` `cold()` now leaves out the self-test sentence when a",
+    "- `stage.sh` was run once. `lab/u01/run-all.sh` and `unit.sh` were run several times while writing",
+    "- The server for the browser pass was started in the background (the prompt asks for it) and stopped",
+    "- Look: 8 \"worth a look\" contrast pairs under 4.5:1 (tag 3.60:1, note-lines 3.79:1, comments",
+    "4.37:1 and 3.72:1 on the red diff side, primary buttons 4.14:1, badge 4.50:1, given 3.60:1). All",
+    "- `audit()` returns `Map<String, Object>` (capacity, mapKeys, listKeys, listValues), untyped. Chosen",
+    "- \"A miss that is not a value\" is done as: null values refused, so `null` from `get` is only ever a",
+    "- Null is refused with `NullPointerException` (`Objects.requireNonNull`); the oracle accepts that or",
+    "- s2's \"the key that left was A\" depends on `HashMap`'s iteration order for the keys A, B, C on this",
+    "- s3 counts only the search; `ArrayList.remove(0)` also shifts and is not counted. The page says so.",
+    "- The counters in s3, s4, s5 are a public `steps` field marked \"measuring only\"; the product has none.",
+    "- R4 (O(1)) is not checked by `Main`; it prints that. The evidence is the s4/s5 counts.",
+    "- The oracle compares the hot-first ORDER with an LRU model; unit two must grow the model when the",
+    "- `Entry.prev`/`next` are public mutable fields.",
+    "- The memory answer is a count of fields, labelled as not measured.",
+    "- The entry section is kind `ground`, not `mechanism`, so the checks do not ask it for a spoken",
+    "- Reading grade and term checks are quiet, but whether the derivation reads well is for Stop 2.",
+    "- Scorecard movement for Stop 2 was not computed (FLOOR.md and PLAN section 11 not read); still owed.",
+    "- No FLOOR lines written (due after the last unit)."
+  ],
+  "startedAt": "2026-10-02T17:00:52.377Z",
+  "endedAt": "2026-10-02T17:17:32.053Z"
+}

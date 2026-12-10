@@ -1,0 +1,16 @@
+exits     remove k0, the top of a chain of 6: told 6 times, 5 with the cause DEPENDENCY; 0
+          entries and 0 edges left; the sheet: []
+expiry    rate expires at tick 10, quote is computed from it and has no deadline. At tick 10,
+          before anything touched rate: quote reads as 500, told 0
+          after one sweep: quote reads as null, told [EXPIRED rate=5, DEPENDENCY quote=500]
+loader    writer-1 puts price=200 and is held inside the loader of total; writer-2 puts tax=20
+          meanwhile: answered
+          loads: [total=218 by writer-1, total=220 by writer-1]; total reads as 220; price +
+          tax is 220
+budget    4 slots, all taken; price is the coldest and two entries hang from it. put x: keys
+          [other, x], told [EVICTED price=100, DEPENDENCY total=118, DEPENDENCY invoice=128]
+          10 bytes; price 3, total 3 from price; total grows to 8: rejected 1, told [], keys
+          [price, total], total reads as ttt
+threads   4 threads, 20000 operations each, on 16 keys in 12 slots: thrown []; the sheet at
+          the end: []
+VERDICT: PASS  5 of 5 meetings went as the page says

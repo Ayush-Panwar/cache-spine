@@ -1,0 +1,16 @@
+VERDICT: PASS  3 special cases in step 4, none in step 5
+VERDICT: PASS  8 of 8 checks
+VERDICT: PASS  Main ran to its end: 10 lines, and b left when c arrived
+VERDICT: PASS  javac refused it, 3 times over: head has private access in NodeList
+VERDICT: PASS  seeds 6, operations 29718, checks 54000, failures 0
+VERDICT: PASS  12 lines of pointer work left Cache; none is left in it
+VERDICT: PASS  a miss is null, and all 1000000 keys are still held: nothing ever leaves
+VERDICT: PASS  the size held at 2, and the entry that left was a, the one just read
+VERDICT: PASS  the least recently used entry left; a get touches every cell of the list
+VERDICT: PASS  the same entry left as in step 3, and a get writes 8 links at every size
+VERDICT: PASS  the same answers as step 4, at capacity 2 and at capacity 1
+VERDICT: PASS  the same answers as step 5, at capacity 2 and at capacity 1
+VERDICT: PASS  step 6 took 3 bad inputs without a word, step 7 refused all 4 and stored nothing
+VERDICT: PASS  the same answers; inside a put step 7 goes one over its capacity, step 8 never
+VERDICT: PASS  7 frames, 2 evictions (b, then c), and the cache ends holding [a, d]
+VERDICT: PASS  the wrong version broke I1 and I2, then threw; the finished cache broke nothing

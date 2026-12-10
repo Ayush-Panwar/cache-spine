@@ -1,0 +1,20 @@
+VERDICT: PASS  with no MRU in the stage the grader passes 0 of 6: the rep starts here
+VERDICT: PASS  6 of 6 checks
+VERDICT: PASS  4 rules, 10 operations, 4 different lists of victims
+VERDICT: PASS  8 of 8 checks
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  javac refused it, 1 times over: cannot be applied to given types
+VERDICT: PASS  javac refused it, 7 times over: error: cannot find symbol
+VERDICT: PASS  javac refused it, 5 times over: error: cannot find symbol
+VERDICT: PASS  seeds 6, operations 29964, checks 54000, failures 0
+VERDICT: PASS  RulesMain ran to its end: 4 rules, 1 refusal, 1 switch
+VERDICT: PASS  a second rule cost a second class: 79 lines copied to drop 2
+VERDICT: PASS  8 lines rewritten; 10000 of 10000 operations agree with unit one's cache
+VERDICT: PASS  both constructors give the same cache; the rule was told of 1 removal: b
+VERDICT: PASS  same cache, same operations: LRU evicted b, FIFO evicted a
+VERDICT: PASS  the least used left [c, d]; the tie went to [b]; a wrong lowest count was caught
+VERDICT: PASS  one keys() call changed who was evicted: [a, c, d] against [a, c, b]
+VERDICT: PASS  5 names gave a rule, 1 name was refused
+VERDICT: PASS  assigned: I1 broke, then NoSuchElementException; handed over: I1 held, 16 of 16
+VERDICT: PASS  4 recordings of 7 frames each
+VERDICT: PASS  wrong: I1 broke at the first eviction, size grew to 1004; finished: size 2

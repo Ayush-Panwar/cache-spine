@@ -1,0 +1,9 @@
+the caller wraps the rule by hand: policy(() -> new PinningPolicy<>(new LruPolicy<>()))
+  pin a, put c          coldest first [a, c]   heard [EVICTED b=2]
+  pin c too, put d      coldest first [a, c]   rejected 1   heard []   sheet []
+  unpin a, put d        coldest first [c, d]   heard [EVICTED a=1]
+the caller forgot the wrapper: new CacheBuilder().capacity(2).build()
+  pin a said true, put c    coldest first [b, c]
+the caller changed the rule: setPolicy(new FifoPolicy<>())
+  pin a, setPolicy, put c   coldest first [b, c]
+VERDICT: PASS  a pinned entry spared; all pinned: put refused; the pin lost in silence 2 ways

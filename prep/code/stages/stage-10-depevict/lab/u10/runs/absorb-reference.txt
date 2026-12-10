@@ -1,0 +1,11 @@
+ok    1  pin says whether the key was there
+ok    2  the coldest entry is pinned: the next coldest leaves
+ok    3  unpinned, it is a victim again
+ok    4  every entry pinned: the put is refused and changes nothing
+ok    5  a pinned entry can still be written, and stays pinned
+ok    6  a pinned entry can be removed; the others stay protected
+ok    7  a pinned dependent: the entry it is computed from stays too
+ok    8  both protections at once: the parent and the pinned key stay
+ok    9  a pin outlives setPolicy
+ok    10 a pinned entry still expires
+VERDICT: PASS  10 of 10 checks

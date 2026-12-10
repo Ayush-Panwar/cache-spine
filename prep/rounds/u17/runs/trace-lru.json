@@ -1,0 +1,17 @@
+{
+ "by": "lab/Trace.java",
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Each box is a tab in memory: the one that leaves last on the left, the one that leaves first on the right. Under the boxes are the urls the map holds.",
+ "frames": [
+  {"op": "open mail", "list": [{"key": "mail", "value": "", "mark": "new"}], "index": ["mail"]},
+  {"op": "visit mail", "result": "its page", "list": [{"key": "mail", "value": "", "mark": "moved"}], "index": ["mail"]},
+  {"op": "visit mail", "result": "its page", "list": [{"key": "mail", "value": "", "mark": "moved"}], "index": ["mail"]},
+  {"op": "open news", "list": [{"key": "news", "value": "", "mark": "new"}, {"key": "mail", "value": ""}], "index": ["mail", "news"]},
+  {"op": "open shop", "list": [{"key": "shop", "value": "", "mark": "new"}, {"key": "news", "value": ""}, {"key": "mail", "value": ""}], "index": ["mail", "news", "shop"]},
+  {"op": "open blog", "evicted": "mail", "list": [{"key": "blog", "value": "", "mark": "new"}, {"key": "shop", "value": ""}, {"key": "news", "value": ""}], "index": ["blog", "news", "shop"]},
+  {"op": "visit mail", "result": "null: not in memory", "list": [{"key": "blog", "value": ""}, {"key": "shop", "value": ""}, {"key": "news", "value": ""}], "index": ["blog", "news", "shop"]},
+  {"op": "open wiki", "evicted": "news", "list": [{"key": "wiki", "value": "", "mark": "new"}, {"key": "blog", "value": ""}, {"key": "shop", "value": ""}], "index": ["blog", "shop", "wiki"]}
+ ],
+ "verdict": "VERDICT: PASS  8 frames, dropped [mail, news]"
+}

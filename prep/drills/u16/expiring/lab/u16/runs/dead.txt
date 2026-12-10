@@ -1,0 +1,8 @@
+tick 0   40 keys put, each live for 10 ticks
+         size() 40
+tick 10  every one of them has expired
+         size() 40    nobody has looked, so nobody has left
+         peek(7) is null: true; size() 39    a read clears the one it looked at
+         put(100): size() 24    a write clears at most 16 of the dead, then adds 1
+         sweep: 23 cleared; size() 1    the live count
+VERDICT: PASS  size() said 40, 39 and 24 with at most 1 key live; after a sweep, 1

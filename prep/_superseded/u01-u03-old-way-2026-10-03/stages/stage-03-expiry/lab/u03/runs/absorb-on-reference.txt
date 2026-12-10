@@ -1,0 +1,6 @@
+case  an empty cache averages 0: ok
+case  three live entries: ok
+case  an expired entry nobody has cleared is not counted: ok
+case  every entry expired: 0: ok
+case  a replaced value, an eviction and a sweep: ok
+VERDICT: PASS 5 cases, 16 seeds of 2000 calls; getAverage() matched the live entries each time

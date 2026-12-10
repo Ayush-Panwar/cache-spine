@@ -1,0 +1,13 @@
+edge  capacity zero is refused: ok
+edge  null is refused and changes nothing: ok
+edge  a full cache loses exactly one: ok
+edge  a read saves the coldest key: ok
+edge  replacing a value counts as a use: ok
+edge  capacity one: ok
+edge  a miss changes nothing: ok
+edge  fifo: a read does not save the first key in: ok
+edge  lfu: a tie on the count leaves by least recent use: ok
+edge  clock: the hand passes a set bit once and takes a clear one: ok
+broken in edge "a switch keeps every key, 16 pairs" lru to lru, after the switch to lru
+  I1 broken: the map holds [1, 2, 3, 4] and the rule holds []
+VERDICT: FAIL edge "a switch keeps every key, 16 pairs" lru to lru, after the switch to lru

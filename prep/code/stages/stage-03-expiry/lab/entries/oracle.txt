@@ -1,0 +1,1 @@
+VERDICT: PASS  seeds 6, operations 31058, checks 54000, failures 0

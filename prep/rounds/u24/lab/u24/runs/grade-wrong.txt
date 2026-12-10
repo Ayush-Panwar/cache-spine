@@ -1,0 +1,40 @@
+The oracle on the model answer with repository/Journal.java replaced by
+lab/u24/wrong/repository/Journal.java (one line of the log for each change):
+  | HAND-OVER: what is in lab/u24/out/wrong-whole (tick the rest of the list on the page)
+  |   yes  the driver, Main.java, at the root
+  |   yes  the role folders (models/, services/; repository/ once something is stored)
+  |   yes  tests (1 file(s) with Test in the name)
+  |   yes  a README (50 lines)
+  | 
+  | THE ORACLE: one block per requirement line of the brief
+  |   R1  SET, GET, DEL: the replies
+  |         PASS  a miss is (nil); DEL says 1 or 0; a bad line is ERR, the loop goes on
+  |   R2  a key with seconds is gone at its deadline (lazy)
+  |         PASS  live at 9 seconds, gone at 10; a plain SET clears the deadline
+  |   R3  expired keys leave memory with nobody reading (active)
+  |         PASS  300 dead keys left on one purge(); a key set again for later stayed
+  |   R4  a transaction: own writes seen, others after COMMIT
+  |         PASS  the brief's own example, line for line; COMMIT with no BEGIN is ERR
+  |   R5  ROLLBACK, DEL and seconds inside a transaction
+  |         PASS  a rolled-back DEL and SET left nothing; seconds count from the SET
+  |   R6  two transactions, one key: the first COMMIT wins
+  |         PASS  the second COMMIT got ERR, none of its writes landed, it was closed
+  |   R7  eight clients reading and writing at once
+  |         PASS  12000 rounds of SET, GET, GET, DEL: every reply right, 272 keys held
+  |   R8  eight clients committing to one key at once
+  |         PASS  1200 commits said OK and the counter is 1200; a refused one was retried
+  |   R9  a restart brings back what was committed
+  |         PASS  what was committed came back; an open transaction and a dead key did not
+  |   R10 SAVE, then more writes, then a restart
+  |         PASS  the snapshot and the writes after it both came back: 49 keys
+  |   R11 the process dies at any byte of a COMMIT
+  |         FAIL  log cut at byte 105 of 175 gave a, b, c = 2 1 (nil): part of a transaction
+  |   R12 the command line: java Main dir
+  |         PASS  two processes in turn: the second read what the first wrote
+  |   X1  stretch: a transaction inside a transaction
+  |         PASS  an inner ROLLBACK dropped only its own writes; an inner COMMIT waited
+  |   X2  stretch: FIND value gives the keys that hold it
+  |         PASS  the index followed an overwrite, a delete, a commit and an expiry
+  | 
+  | VERDICT: FAIL  1 of 12 requirement lines do not hold: R11
+VERDICT: PASS  the oracle refused the wrong version, at R11

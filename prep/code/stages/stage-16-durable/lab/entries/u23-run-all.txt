@@ -1,0 +1,26 @@
+Note: lab\u23\drivers\Interactions.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+VERDICT: PASS  the stage as it stands makes the writer wait: the rep starts here
+VERDICT: PASS  8 checks
+VERDICT: PASS  DurableMain ran to its end: 8 headings
+VERDICT: PASS  24 checks
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 308400, checks 126460, failures 0
+VERDICT: PASS  3 entries before the restart, 0 after it: nothing outlives the process
+VERDICT: PASS  4 changes read back; a value with a space stopped the next start
+VERDICT: PASS  5 sets written, 5 read back, each key and value as it was written
+VERDICT: PASS  6 records for 6 changes; the rebuild equals the dead store; replay wrote 0
+VERDICT: PASS  2 tears. No checksum: 1 threw, 1 misread (10 for 105). Checksum: both skipped
+VERDICT: PASS  the write after a tear: lost with the half left in, kept with it cut off
+VERDICT: PASS  a commit as 3 records came back as 2 changes; as 1 record, as none
+VERDICT: PASS  300 records rebuilt 3 entries; after SAVE, 3 entries and 2 records did
+VERDICT: PASS  13 frames; 4 records after the commit; the torn record cut; a last restart equal
+VERDICT: PASS  a snapshot that died half way: in place, 2 of 4 entries left; renamed, 4 of 4
+VERDICT: PASS  a crash at each of 72 points: 71 as before the commit, 1 as after, 0 between
+VERDICT: PASS  the limit is real: a failed log write left p in memory and not in the log
+VERDICT: PASS  1000 records from 4 threads, none torn; each key's last record is its live value
+VERDICT: PASS  set for 10 ticks at tick 0, restarted at tick 4: gone at tick 10
+VERDICT: PASS  every record replayed twice, and 3 starts in a row: the same store
+VERDICT: PASS  a commit is 1 record; an open, rolled back, empty or refused one is 0
+VERDICT: PASS  2 undos are 2 records; the rebuilt store has f=6 and empty piles
+VERDICT: PASS  the reader waited on the lock; it saw v2 with v2's record already in the log

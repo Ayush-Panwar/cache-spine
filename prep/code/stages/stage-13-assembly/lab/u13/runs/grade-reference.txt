@@ -1,0 +1,16 @@
+ok    1  a write policy with no store is refused; with a store it builds
+ok    2  recompute with no loader is refused; with a loader it builds
+ok    3  remembering an absence with nothing to load from is refused
+ok    4  four eviction options, no capacity: each refused
+ok    5  a refused builder builds once it is given a capacity; no option at all builds
+ok    6  a second request for a name gets the same cache; its configuration is never run
+ok    7  two names, two caches; names() in order
+ok    8  a refused configuration registers no name
+ok    9  close() closes every cache: a write still queued reaches the store
+ok    10 SET, GET, GET of a missing key, DEL, DEL again
+ok    11 KEYS in order, CLEAR, KEYS
+ok    12 a missing argument, an unknown word, a bad number: an ERR line each; the loop goes on
+ok    13 SET with a time to live: there, then gone when it has passed
+ok    14 serve: lower case, a blank line skipped, an ERR line, QUIT ends it
+ok    15 two callers, one new name, arriving together: one cache, one configuration run
+VERDICT: PASS  15 of 15 checks

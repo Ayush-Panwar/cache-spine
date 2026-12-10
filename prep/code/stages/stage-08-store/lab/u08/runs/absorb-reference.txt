@@ -1,0 +1,8 @@
+  ok  it drops the keys of that namespace and says how many
+  ok  a key of another namespace stays, and so does users:1
+  ok  the store keeps every row
+  ok  each entry that left was told once, as INVALIDATED
+  ok  a namespace with no keys: zero, and nobody told
+  ok  a write that was waiting is not lost when its entry is dropped
+  ok  a load in flight for a key of the namespace does not store what it read
+VERDICT: PASS  7 of 7 checks

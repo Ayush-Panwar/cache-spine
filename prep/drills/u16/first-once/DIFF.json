@@ -1,0 +1,28 @@
+{
+ "stage": "drills/u16/first-once",
+ "previous": "design/final",
+ "files": {
+  "services/Cache.java": {
+   "status": "changed",
+   "lines": 1113,
+   "added": [
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207
+   ],
+   "changed": [],
+   "removed": 0
+  }
+ }
+}

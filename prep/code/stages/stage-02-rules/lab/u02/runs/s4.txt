@@ -1,0 +1,7 @@
+capacity 2, one Cache class, two rules
+                       LRU       FIFO
+  put a, put b    keys [a, b]    [a, b]
+  get a           keys [b, a]    [a, b]   the read moved a under LRU only
+  put c           keys [a, c]    [b, c]
+  who left             b         a
+VERDICT: PASS  same cache, same operations: LRU evicted b, FIFO evicted a

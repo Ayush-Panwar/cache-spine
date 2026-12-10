@@ -1,0 +1,9 @@
+put B, A     map [A, B]     rule [A, B]        the sheet holds
+tick 6. A expired at 5.
+get(A) = null
+             map [B]        rule [A, B]        I1 broken
+put C        map [B, C]     rule [C, A, B]     I1 broken
+put D        map [C, D]     rule [D, C, A]     I1 broken
+put E        map [C, D, E]  rule [E, D, C]     I2 broken
+capacity 2, and the map holds 3
+VERDICT: PASS the sheet broke at the read, and the map ended over capacity

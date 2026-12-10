@@ -1,0 +1,9 @@
+ok    1  nobody has visited: null
+ok    2  three visitors, each once: the earliest
+ok    3  the earliest comes back: the next one is first
+ok    4  one taken from the middle: the order of the rest holds
+ok    5  a third visit does not bring a user back
+ok    6  everybody has come back: null
+ok    7  a fourth and fifth visit change nothing; a new user is first
+ok    8  20,000 seeded visits agree with a plain count
+VERDICT: PASS  8 of 8 checks

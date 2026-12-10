@@ -1,0 +1,9 @@
+step 4's cache, capacity 2: "is a there?" asked with get
+  put a, put b                  coldest first [a, b]
+  get a != null -> true          coldest first [b, a]
+  put c                         heard [EVICTED b=2]
+step 5: the same question asked with containsKey
+  containsKey a -> true, peek a -> 1   coldest first [a, b]
+  put c                         heard [EVICTED a=1]
+  put t to live 5, 5 ticks pass, peek t -> null: heard [EXPIRED t=9]
+VERDICT: PASS  asked with get, b was evicted; with containsKey, a; a peek told an expiry

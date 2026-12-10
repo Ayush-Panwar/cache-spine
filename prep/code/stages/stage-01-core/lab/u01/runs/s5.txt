@@ -1,0 +1,11 @@
+capacity 2
+put a=1, put b=2      keys [a, b]
+get a -> 1            keys [b, a]
+put c=3               keys [a, c]
+get a -> 1
+get b -> null
+
+capacity 1: every put empties the list and fills it again
+put a=1, put b=2, put c=3      keys [c]
+get c -> 3                       keys [c]
+VERDICT: PASS  the same answers as step 4, at capacity 2 and at capacity 1

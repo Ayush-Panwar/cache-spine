@@ -1,0 +1,11 @@
+capacity 3: put a, put b, put c, get a, get a, get b
+  counts a=3 b=2 c=1          keys [c, b, a]
+  put d      left [c]         keys [d, b, a]
+  put e      left [c, d]      keys [e, b, a]   d came last and left first
+a tie: put a, put b, put c, get b, get a, get c
+  counts a=2 b=2 c=2          keys [b, a, c]
+  put d      left [b]         b was used longest ago, though a arrived first
+the rule alone: insert a, insert b, use a twice, remove b
+  a's count is 3, the lowest count moved up from 1 to 2, and no list has count 2
+  coldFirst() still offers [a]
+VERDICT: PASS  the least used left [c, d]; the tie went to [b]; a wrong lowest count was caught

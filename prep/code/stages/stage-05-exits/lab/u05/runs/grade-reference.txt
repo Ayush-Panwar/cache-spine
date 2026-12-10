@@ -1,0 +1,11 @@
+  ok  1 with no listener it is the cache it was: least recently used
+  ok  2 five ways to leave, each told with its cause
+  ok  3 remove returns the old value; an expired key gives null and is told EXPIRED
+  ok  4 peek and containsKey answer, are not a use and are not counted
+  ok  5 hits, misses and the hit rate
+  ok  6 inserts = live + left after each of 20,000 random operations
+  ok  7 over those operations every exit was told exactly once, for every cause
+  ok  8 the listener is not called under the lock: another thread reads the cache meanwhile
+  ok  9 a listener that reads the cache back sees the put finished
+  ok  10 a listener that throws: the call returns, the rest are told, the failure is counted
+VERDICT: PASS  10 of 10 checks

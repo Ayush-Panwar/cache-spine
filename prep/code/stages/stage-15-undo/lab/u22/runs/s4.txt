@@ -1,0 +1,11 @@
+step 4: the same session; a put-back keeps its number
+  SET x 1        x = 1      x is at write 1
+  SET x 2        x = 2      x is at write 2
+  DEL x          x = null   x is at write 0 (absent)
+  undo -> true   x = 2      x is at write 2
+  undo -> true   x = 1      x is at write 1
+  undo -> true   x = null
+  undo -> false  the pile is empty
+the client wants the 1 again. Methods of this session with redo in the name: 0
+  each undo called applyAll, which returned what the undo overwrote; the session dropped it
+VERDICT: PASS  3 undos in a row applied; x went back to write 2, then write 1, then absent

@@ -1,0 +1,15 @@
+a budget of 10 bytes; coldest first is price, other, total; total is computed from price
+  put big, 5 bytes      keys [other, big]   weight 9   told [EVICTED price=ppp, DEPENDENCY
+        total=ttt]
+coldest first is price, total, other; total grows to 6 bytes
+  put total, 6 bytes    keys [price, total]   weight 9   told [EVICTED other=oooo, REPLACED
+        total=ttt]
+only price and total are held, 6 bytes; total grows to 8 bytes
+  put total, 8 bytes    keys [price, total]   weight 6   told []   rejected 1   total reads as
+        ttt
+total from price and tax, invoice from total; then price from invoice
+  price from invoice    accepted
+  put price=300         keys [tax]   price reads as null
+  told [REPLACED price=100, DEPENDENCY total=118, DEPENDENCY invoice=118, DEPENDENCY
+        price=300]
+VERDICT: PASS  2 left for 5 bytes; 1 put refused; an accepted cycle made put price drop price

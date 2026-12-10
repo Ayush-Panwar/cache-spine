@@ -1,0 +1,39 @@
+  ok     [fifo] a, b, c received, a read since. nth(1)
+             a
+  ok     [fifo] nth(3)
+             c
+  ok     [fifo] nth(4): there are three
+             null
+  ok     [fifo] nth(0)
+             null
+  ok     [fifo] recent(2), newest first
+             [c, b]
+  ok     [fifo] recent(10): all three
+             [c, b, a]
+  ok     [evicted] e pushed out a: nth(1) is the oldest still held
+             b
+  ok     [evicted] recent(2)
+             [e, d]
+  ok     [removed] remove(b): nth(1)
+             c
+  ok     [expired] x and z past their deadline, nothing swept: nth(2)
+             null
+  ok     [expired] recent(2) is the live ones only
+             [y]
+  ok     [expired] weightOf(x)
+             0
+  ok     [lru] the order is the rule's: a was read, so nth(1)
+             b
+  ok     [lru] recent(1)
+             [a]
+  ok     [wrapped] a rule inside a wrapper: recent(1)
+             [b]
+  ok     [lfu] a rule with no single list: recent(1) is the last to leave
+             [a]
+  ok     [lfu] nth(1) is the least used
+             c
+  ok     [size] weightOf(k) with a weigher of the length
+             3
+  ok     [size] weightOf of a key not held
+             0
+VERDICT: PASS  19 of 19 checks

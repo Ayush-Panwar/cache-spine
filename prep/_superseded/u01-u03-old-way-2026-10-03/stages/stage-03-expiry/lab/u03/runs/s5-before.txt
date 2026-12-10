@@ -1,0 +1,5 @@
+capacity 3. put C (never expires), A and B (time to live 5). It is tick 6.
+nobody reads A or B.     size() = 3
+put D. The cache holds:  [A, B, D]
+get(C) = null
+VERDICT: PASS live C was evicted while expired A and B were held

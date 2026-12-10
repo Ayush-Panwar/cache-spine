@@ -1,0 +1,15 @@
+axis	the seam	introduced at	estimated cost of one more value	redesign?
+1 eviction rule	strategies/EvictionPolicy, extracted in stage 2 and handed the node, with onInsert, onAccess, onRemove and coldFirst in their final form; protects (stage 10) and admit (stage 12) arrive as default methods	stage-02-rules (u02)	1 new file, 40 to 80 lines; 1 line in the builder	no
+2 rule wrappers	strategies/PolicyWrapper: the same interface, wrapping another rule	stage-10-depevict (u10); pinning and admission in stage-12-wrappers (u12)	1 new file; the order of wrapping does not change the result	no
+3 expiry	strategies/ExpiryPolicy + models/ExpiryHeap	stage-03-expiry (u03)	1 new file, about 20 lines	no
+4 threads	the lock inside services/Cache	stage-04-threads (u04)	striping: 1 new file plus every global thing split or shared	partly; striping is a branch
+5 exits	one private funnel; strategies/RemovalListener; models/CacheStats	stage-05-exits (u05)	1 line in the funnel per new concern	no
+6 capacity unit	strategies/Weigher	stage-06-bytes (u06)	1 new file, about 10 lines	no
+7 loading	strategies/Loader + the in-flight map	stage-07-loading (u07)	1 new file	no
+8 the store behind	repository/Store + strategies/WritePolicy	stage-08-store (u08)	1 new file per policy	no
+9 dependencies	models/DependencyGraph; drop or recompute is a builder option; skip and least impact are wrappers on the rule	stage-09-depend (u09)	1 new file per answer	no
+10 levels	services/LeveledCache over a list of whole caches	stage-11-levels (u11)	0 new files for one more level	no
+11 the front	services/CacheBuilder (from stage 3), services/CacheManager, services/CommandLoop, the entry files	stage-13-assembly (u13)	1 new file	no
+12 transactions	services/Session + models/WriteLayer; one atomic apply on the core	stage-14-transact (u21)	1 new file per commit rule	no
+13 history	models/Command + services/History	stage-15-undo (u22)	1 file per command kind	no
+14 durability	repository/Journal (the log and the snapshot) + repository/Codec	stage-16-durable (u23)	1 new file per format	no

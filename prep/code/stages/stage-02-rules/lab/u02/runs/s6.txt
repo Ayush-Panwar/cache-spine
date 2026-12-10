@@ -1,0 +1,8 @@
+capacity 3: put a, put b, put c, get b
+  what the read told the rule: onAccess(b), which sets b's bit and moves nothing
+one of the two caches is asked for keys(): [a, c, b]
+  b had its bit set, so the sweep cleared it and passed b by: b is last
+then both: put d, put e, put f
+  never looked at      evicted [a, c, d]   b kept its second chance
+  looked at once       evicted [a, c, b]   the look spent it
+VERDICT: PASS  one keys() call changed who was evicted: [a, c, d] against [a, c, b]

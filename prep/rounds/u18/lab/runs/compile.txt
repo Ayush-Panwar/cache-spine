@@ -1,0 +1,2 @@
+javac javac 26.0.2.1
+VERDICT: PASS  the four parts of the model answer each compiled alone

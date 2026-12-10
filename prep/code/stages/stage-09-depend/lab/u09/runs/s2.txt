@@ -1,0 +1,12 @@
+total is computed from price and tax; invoice from total
+  put price=200         keys [tax, price]   [REPLACED price=100, DEPENDENCY total=118,
+        DEPENDENCY invoice=118]
+  the graph still holds {total=[price, tax], invoice=[total]}
+  the sheet: I15 total has dependencies and is not in the cache
+  the sheet: I15 invoice has dependencies and is not in the cache
+  the sheet: I15 invoice depends on total, which is not in the cache
+an entry is removed
+  remove tax            keys [price, total, invoice]   [REMOVED tax=18]
+  total = 118, invoice = 118: both still answered, computed from a tax that is gone
+  the sheet: I15 total depends on tax, which is not in the cache
+VERDICT: PASS  a put dropped 2 dependents; the sheet: 3 lines, then 1: edges outlive entries

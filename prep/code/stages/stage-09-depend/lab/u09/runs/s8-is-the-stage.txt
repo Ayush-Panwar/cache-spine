@@ -1,0 +1,3 @@
+Cache.java, the stage against step 8: 2 lines differ (the package line, old and new)
+CacheBuilder.java, the stage against step 8: 2 lines differ
+VERDICT: PASS  step 8's Cache and CacheBuilder differ from the stage's in the package line only

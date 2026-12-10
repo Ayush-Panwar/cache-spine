@@ -1,0 +1,10 @@
+every entry lives 5 ticks; no time is given to the loader
+  get k -> load 1;  4 ticks later -> load 1;  1 tick more -> load 2
+values live 100 ticks, an absence is remembered for 10
+  get ghost, get there, 10 ticks, get both again: loader calls 3 (ghost twice, there once)
+capacity 2, an absence remembered for 10, a listener
+  get g1, get g2 (neither exists): size 2, holds [g1, g2]
+  put a: holds [g2, a]; the listener heard [EVICTED g1=null]
+  put g2: the listener heard [REPLACED g2=null]
+  get g3, 10 ticks, sweep: the listener heard [EVICTED a=1, EXPIRED g3=null]
+VERDICT: PASS  a loaded value expired and was loaded again; an absence left like any entry

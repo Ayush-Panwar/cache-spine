@@ -1,0 +1,18 @@
+edge  capacity zero is refused: ok
+edge  null is refused and changes nothing: ok
+edge  a full cache loses exactly one: ok
+edge  a read saves the coldest key: ok
+edge  replacing a value counts as a use: ok
+edge  capacity one: ok
+edge  a miss changes nothing: ok
+edge  fifo: a read does not save the first key in: ok
+edge  lfu: a tie on the count leaves by least recent use: ok
+edge  clock: the hand passes a set bit once and takes a clear one: ok
+edge  a switch keeps every key, 16 pairs: ok
+edge  a rule that already holds keys is refused, and nothing changes: ok
+edge  a rule name nobody knows is refused: ok
+edge  an expired entry is a miss and leaves, under every rule: ok
+edge  the expired leave before a live entry is evicted, under every rule: ok
+broken in edge "a key put again is not removed by its old deadline" after sweep(all)
+  it removed 1, which had not expired
+VERDICT: FAIL edge "a key put again is not removed by its old deadline" after sweep(all)

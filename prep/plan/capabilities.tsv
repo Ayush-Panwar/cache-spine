@@ -1,0 +1,24 @@
+id	capability: what the learner can DO afterwards	depends on	taught in	practised in	what tests it
+K01	Write an LRU cache from an empty file in forty minutes, growing it from a plain map, saying the complexity before each method	-	u01	u01, u17	the rebuild oracle from an empty folder
+K02	Extract the eviction rule behind a seam from a working cache, add a new rule as one file, and change the rule of a running cache	K01	u02	u02, u17	the stage oracle; the absorb rep
+K03	Add expiry to the same cache so that no expired entry is returned, promoted or counted	K01, K02	u03	u03, u18	invariants I3 and I4 under the oracle
+K04	Make the cache safe for threads with one lock inside it, and say which reads need the lock	K03	u04	u04, u18	the threaded oracle; the forced interleavings
+K05	Route every exit through one place, tell a listener after the lock, and keep counters that add up	K04	u05	u05	invariants I7 and I8
+K06	Bound the cache in bytes so a refused put changes nothing	K05	u06	u06	invariant I9, with a refusing rule
+K07	Load on a miss with one load per key, and decide what a failed or overtaken load leaves behind	K04, K06	u07	u07	invariants I10 and I11
+K08	Put a store behind the cache with a write policy chosen by configuration	K07	u08	u08	invariants I12 and I13
+K09	Keep dependencies between entries: refuse a cycle, order the affected keys, recompute parents first	K05, K07	u09	u09, u19	invariants I14 and I15; the cold round
+K10	Evict with the graph in view: skip, cascade, or take the least impact	K09, K06	u10	u10, u19	invariants I16 and I17
+K11	Stack whole caches as levels with promotion, demotion and per-level statistics	K05, K08	u11	u11	invariants I18 and I19
+K12	Wrap a rule with pinning and admission, and predict what the order of wrapping changes	K06, K10	u12	u12	invariants I20 and I21; the predicted trace
+K13	Assemble the whole stack in a stated order and walk put and get step by step with the reason for each	K01-K12	u13	u13, u14	every invariant at once; the spoken walk
+K14	Add transactions with nesting on the same core	K13	u21	u21, u24	invariants I22 to I24
+K15	Add undo and redo that survive expiry and transactions	K14	u22	u22, u18	invariants I25 and I26
+K16	Make the store survive a restart with a log, a snapshot and replay	K14, K15	u23	u23, u24	invariants I27 and I28; the crash at a random operation
+K17	Defend the design aloud with receipts, and own its weak seams	K13, K16	u14	u14	the spoken rubric
+K18	Absorb a new operation into the running stack in ten to fifteen minutes	K13	u15	u15	one grader per card
+K19	Recognise a cache in disguise and an expiry-only structure, and write the tests when asked	K13	u16	u16	one grader per card
+K20	Take the core cold behind a disguised opening and absorb a twist	K01, K02	u17	u17	the oracle and the spoken rubric
+K21	Carry a design through a ladder of parts without a rewrite	K13, K15	u18	u18	one oracle per part
+K22	Answer the one-line dependency prompt cold, asking the hidden questions first	K09, K10	u19	u19	the oracle and the questions rubric
+K23	Hand over a working key-value store from a full brief in two hours	K14-K16	u24	u24	an oracle per requirement line; the hand-over list

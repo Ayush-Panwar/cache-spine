@@ -1,0 +1,77 @@
+package lab.u09.steps.s3;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Step 3. Which entry is computed from which. An edge says "child depends on
+ * parent". New here: it can forget a key and every edge that touches it. It
+ * still refuses nothing, and its list is in the order the walk found things.
+ */
+public final class DependencyGraph<K> {
+    // child -> what it is computed from
+    private final Map<K, Set<K>> parents = new HashMap<>();
+    // parent -> what is computed from it
+    private final Map<K, Set<K>> children = new HashMap<>();
+
+    /** child depends on parent. */
+    public void add(K child, K parent) {
+        parents.computeIfAbsent(child, k -> new LinkedHashSet<>()).add(parent);
+        children.computeIfAbsent(parent, k -> new LinkedHashSet<>()).add(child);
+    }
+
+    /**
+     * Every entry computed from `key`, directly or not, in the order a walk down
+     * the children finds them. Empty, in O(1), when nothing depends on it.
+     */
+    public List<K> order(K key) {
+        if (!children.containsKey(key)) return List.of();
+        Set<K> below = new LinkedHashSet<>();
+        Deque<K> stack = new ArrayDeque<>();
+        stack.push(key);
+        while (!stack.isEmpty()) {
+            for (K child : children.getOrDefault(stack.pop(), Set.of())) {
+                if (below.add(child)) stack.push(child);
+            }
+        }
+        return new ArrayList<>(below);
+    }
+
+    /**
+     * Forget `key` and every edge that touches it. Returns the entries that
+     * depended on it directly.
+     */
+    public Set<K> remove(K key) {
+        for (K parent : parents.getOrDefault(key, Set.of())) {
+            unlink(children, parent, key);
+        }
+        parents.remove(key);
+        Set<K> dependents = children.remove(key);
+        if (dependents == null) return Set.of();
+        for (K child : dependents) unlink(parents, child, key);
+        return dependents;
+    }
+
+    private void unlink(Map<K, Set<K>> side, K from, K to) {
+        Set<K> set = side.get(from);
+        if (set == null) return;
+        set.remove(to);
+        if (set.isEmpty()) side.remove(from);
+    }
+
+    /** For the audit: a copy of child -> parents. */
+    public Map<K, Set<K>> edges() {
+        Map<K, Set<K>> copy = new HashMap<>();
+        for (Map.Entry<K, Set<K>> e : parents.entrySet()) {
+            copy.put(e.getKey(), new HashSet<>(e.getValue()));
+        }
+        return copy;
+    }
+}

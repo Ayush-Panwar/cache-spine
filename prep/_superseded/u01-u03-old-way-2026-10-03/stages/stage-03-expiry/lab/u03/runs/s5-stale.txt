@@ -1,0 +1,5 @@
+tick 0  put(A, 1) for 5        deadlines {A=5}      heap [5:A]
+tick 3  put(A, 2) for 100      deadlines {A=103}    heap [5:A, 103:A]
+tick 6  put(B, 9)              deadlines {A=103}    heap [103:A]
+tick 6  get(A) = 2      A was due to live until tick 103
+VERDICT: PASS the stale pair removed nothing, and A kept its value

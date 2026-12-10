@@ -1,0 +1,13 @@
+  ok  1 with no loader it is the cache it was: a miss is null
+  ok  2 a miss loads and stores; a hit does not load
+  ok  3 8 threads miss one key: one loader call, all 8 answered
+  ok  4 the loader is not called under the lock: another key is read meanwhile
+  ok  5 a failed load: every asker is told, with the cause; nothing stored; it is counted
+  ok  6 a failure is not remembered: the next get asks the loader again
+  ok  7 a put during the load wins: the get returns it and the cache holds it
+  ok  8 a remove or a clear during the load: the loaded value is returned and not stored
+  ok  9 a loader asking for its own key is refused; asking for another key works
+  ok  10 a loaded value heavier than the budget is returned and not kept; nothing else changes
+  ok  11 rememberAbsent(10): 1 loader call in 10 ticks, containsKey false; else every get asks
+  ok  12 a write that lands between the miss and the loader is not overwritten
+VERDICT: PASS  12 of 12 checks

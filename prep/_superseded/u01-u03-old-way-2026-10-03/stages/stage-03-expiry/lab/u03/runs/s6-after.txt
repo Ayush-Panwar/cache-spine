@@ -1,0 +1,14 @@
+AfterWrite, time to live 5. tick 0: put session
+  tick  4: get(session) = 1     deadline now {session=5}
+  tick  8: get(session) = null  deadline now {}
+  tick 12: get(session) = null  deadline now {}
+  tick 20: get(session) = null
+AfterAccess, time to live 5. tick 0: put session
+  tick  4: get(session) = 1     deadline now {session=9}
+  tick  8: get(session) = 1     deadline now {session=13}
+  tick 12: get(session) = 1     deadline now {session=17}
+  tick 20: get(session) = null
+
+AfterWrite:  1000 reads, one per tick. Pairs in the heap:    1. After a sweep: 0
+AfterAccess: 1000 reads, one per tick. Pairs in the heap: 1001. After a sweep: 5
+VERDICT: PASS counted from the last use, 1000 reads left 1001 pairs

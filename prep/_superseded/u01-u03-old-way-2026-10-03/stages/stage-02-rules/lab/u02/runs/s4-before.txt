@@ -1,0 +1,14 @@
+asked for: the key written longest ago leaves; a read does not count
+script 1: put A, B, C; get(A);     put D    wanted: A leaves
+script 2: put A, B, C; put(A, 10); put D    wanted: B leaves
+
+rule    script 1   script 2
+lru     B          B
+fifo    A          A
+
+what a rule is told, call by call:
+  put(A, 1)     onInsert(A)
+  get(A)        onUse(A)
+  put(A, 10)    onUse(A)
+
+VERDICT: PASS neither rule gives A then B; a read and a write reach the rule as the same call

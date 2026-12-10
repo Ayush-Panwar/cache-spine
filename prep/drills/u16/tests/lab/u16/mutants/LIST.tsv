@@ -1,0 +1,7 @@
+m1	strategies/LruPolicy.java	a read does not count as a use
+m2	services/Cache.java	the cache holds one entry more than its capacity
+m3	services/Cache.java	a read returns an entry whose time has passed
+m4	strategies/LruPolicy.java	a full cache drops the most recently used entry
+m5	services/Cache.java	a removed entry still counts against the capacity
+m6	services/Cache.java	an update of a held key, when full, evicts another entry
+m7	services/Cache.java	an update does not count as a use

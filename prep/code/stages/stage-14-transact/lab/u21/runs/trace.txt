@@ -1,0 +1,28 @@
+MergeIntoParent
+  operation   what happened              the store          ann's open layers
+  SET a 1     straight into the store    [a=1]              none
+  BEGIN                                  [a=1]              layer 1: empty
+  SET a 2                                [a=1]              layer 1: a=2
+  BEGIN                                  [a=1]              layer 2: empty | layer 1: a=2
+  SET b 3                                [a=1]              layer 2: b=3 | layer 1: a=2
+  bob: GET a  bob reads 1                [a=1]              layer 2: b=3 | layer 1: a=2
+  COMMIT      into the layer below       [a=1]              layer 1: a=2, b=3
+  SET c 4                                [a=1]              layer 1: a=2, b=3, c=4
+  bob: GET b  bob reads nothing          [a=1]              layer 1: a=2, b=3, c=4
+  ROLLBACK    innermost layer dropped    [a=1]              none
+  bob: GET a  bob reads 1                [a=1]              none
+  COMMIT      refused: no transaction    [a=1]              none
+CommitAll
+  SET a 1     straight into the store    [a=1]              none
+  BEGIN                                  [a=1]              layer 1: empty
+  SET a 2                                [a=1]              layer 1: a=2
+  BEGIN                                  [a=1]              layer 2: empty | layer 1: a=2
+  SET b 3                                [a=1]              layer 2: b=3 | layer 1: a=2
+  bob: GET a  bob reads 1                [a=1]              layer 2: b=3 | layer 1: a=2
+  COMMIT      all layers into the store  [a=2, b=3]         none
+  SET c 4     straight into the store    [a=2, b=3, c=4]    none
+  bob: GET b  bob reads 3                [a=2, b=3, c=4]    none
+  ROLLBACK    refused: no transaction    [a=2, b=3, c=4]    none
+  bob: GET a  bob reads 2                [a=2, b=3, c=4]    none
+  COMMIT      refused: no transaction    [a=2, b=3, c=4]    none
+VERDICT: PASS  12 operations under each rule; the two recordings differ in 6 of them

@@ -1,0 +1,5 @@
+capacity 2. k = 1. ann: BEGIN, SET k 2. Two other puts evict k
+  keys [p, q]   COMMIT refused: conflict on k: it changed after this transaction first saw
+      it
+  keys [p, q]   k = null
+VERDICT: PASS  k was evicted under the open transaction; the COMMIT was refused whole

@@ -1,0 +1,10 @@
+{"op": "put a=1", "result": "nothing to load", "list": [{"key": "a", "value": "1", "mark": "new"}], "index": []}
+{"op": "thread A: get k", "result": "a miss; A is inside the loader", "list": [{"key": "a", "value": "1"}], "index": ["k: thread A is in the loader"]}
+{"op": "thread B: get k", "result": "a miss; B waits for A's answer, loader calls: 1", "list": [{"key": "a", "value": "1"}], "index": ["k: thread A is in the loader, thread B waits for its answer"]}
+{"op": "main: put k=written", "result": "stored; the load is still running", "list": [{"key": "k", "value": "written", "mark": "new"}, {"key": "a", "value": "1"}], "index": ["k: thread A is in the loader, thread B waits for its answer"]}
+{"op": "the loader returns \"load 1\"", "result": "A's get returned written; B's get returned written", "list": [{"key": "k", "value": "written"}, {"key": "a", "value": "1"}], "index": []}
+{"op": "thread C: get m", "result": "a miss; C is inside the loader", "list": [{"key": "k", "value": "written"}, {"key": "a", "value": "1"}], "index": ["m: thread C is in the loader"]}
+{"op": "main: remove m", "result": "returned null: there was nothing to remove", "list": [{"key": "k", "value": "written"}, {"key": "a", "value": "1"}], "index": ["m: thread C is in the loader"]}
+{"op": "the loader returns \"load 2\"", "result": "C's get returned load 2; m is not stored", "list": [{"key": "k", "value": "written"}, {"key": "a", "value": "1"}], "index": []}
+{"op": "main: get m", "result": "a miss, loaded again: returned load 3; loader calls: 3", "list": [{"key": "m", "value": "load 3", "mark": "new"}, {"key": "k", "value": "written"}], "index": []}
+VERDICT: PASS  9 frames, 3 loader calls, 2 loads overtaken and neither stored

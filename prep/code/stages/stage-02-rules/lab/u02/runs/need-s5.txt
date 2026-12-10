@@ -1,0 +1,58 @@
+LfuPolicy.java:23: error: cannot find symbol
+        node.freq = 1;
+            ^
+  symbol:   variable freq
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class LfuPolicy
+    V extends Object declared in class LfuPolicy
+LfuPolicy.java:30: error: cannot find symbol
+        node.freq++;
+            ^
+  symbol:   variable freq
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class LfuPolicy
+    V extends Object declared in class LfuPolicy
+LfuPolicy.java:31: error: cannot find symbol
+        bucket(node.freq).addFirst(node);
+                   ^
+  symbol:   variable freq
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class LfuPolicy
+    V extends Object declared in class LfuPolicy
+LfuPolicy.java:50: error: cannot find symbol
+        NodeList<K, V> list = buckets.get(node.freq);
+                                              ^
+  symbol:   variable freq
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class LfuPolicy
+    V extends Object declared in class LfuPolicy
+LfuPolicy.java:52: error: cannot find symbol
+        if (!list.isEmpty()) return;
+                 ^
+  symbol:   method isEmpty()
+  location: variable list of type NodeList<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class LfuPolicy
+    V extends Object declared in class LfuPolicy
+LfuPolicy.java:53: error: cannot find symbol
+        buckets.remove(node.freq);
+                           ^
+  symbol:   variable freq
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class LfuPolicy
+    V extends Object declared in class LfuPolicy
+LfuPolicy.java:54: error: cannot find symbol
+        if (minFreq == node.freq) minFreq++;
+                           ^
+  symbol:   variable freq
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class LfuPolicy
+    V extends Object declared in class LfuPolicy
+7 errors
+VERDICT: PASS  javac refused it, 7 times over: error: cannot find symbol

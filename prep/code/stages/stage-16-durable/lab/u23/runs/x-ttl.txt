@@ -1,0 +1,6 @@
+tick 0: set t for 10 ticks. Its record says: t=short until tick 10
+the process dies; a new one starts at tick 4. t expires at tick 10: the 4 ticks it was down
+    count
+tick 9: t is short. tick 10: t is null
+a process started at tick 10 holds 1 entry, {a=1}: the record of t was read and skipped
+VERDICT: PASS  set for 10 ticks at tick 0, restarted at tick 4: gone at tick 10

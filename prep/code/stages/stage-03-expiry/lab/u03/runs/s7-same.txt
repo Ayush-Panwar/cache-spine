@@ -1,0 +1,1 @@
+VERDICT: PASS  step 7's two files (187 and 75 lines) are the product's but for the package line

@@ -1,0 +1,10 @@
+put a=1       dirty [a]     waiting: 1   store {}
+put b=2       dirty [a, b]  waiting: 2   store {}
+get a         dirty [a, b]  waiting: 2   store {}
+put c=3       dirty []      waiting: 0   store {a=1, b=2, c=3}
+get b         dirty []      waiting: 0   store {a=1, b=2, c=3}
+put c=30      dirty [c]     waiting: 1   store {a=1, b=2, c=3}
+invalidate c  dirty []      waiting: 0   store {a=1, b=2, c=30}
+remove b      dirty []      waiting: 1   store {a=1, b=2, c=30}
+get b         dirty []      waiting: 0   store {a=1, c=30}
+VERDICT: PASS  9 frames, 3 flushes forced before the batch was full, 7 calls to the store

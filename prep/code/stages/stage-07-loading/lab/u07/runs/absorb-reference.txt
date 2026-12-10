@@ -1,0 +1,6 @@
+  ok  1 a hit: the future is already complete, with the value
+  ok  2 a miss: getAsync returns while the loader is still running
+  ok  3 8 getAsync and one get of the same key: one loader call, 9 equal answers
+  ok  4 a load that fails: the future fails, and the next getAsync asks again
+  ok  5 with no loader a miss completes with null
+VERDICT: PASS  5 of 5 checks

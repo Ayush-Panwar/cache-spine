@@ -1,0 +1,23 @@
+  ok    set
+  ok    get
+  ok    miss
+  ok    del held
+  ok    del missing
+  ok    bad line
+  ok    stale pair removes nothing
+  ok    still live
+  ok    lazy
+  ok    active
+  ok    own write
+  ok    hidden
+  ok    visible
+  ok    rollback
+  ok    no transaction
+  ok    refused
+  ok    first wins
+  ok    none of it
+  ok    inner commit stays inside
+  ok    outer commit
+  ok    log
+  ok    snapshot, then log
+VERDICT: PASS  22 checks in 6 tests

@@ -1,0 +1,5 @@
+  ok  save() still leaves a snapshot that rebuilds the store
+  ok  and a second save, then a write, then a restart
+  ok  save() reaches the writing of the snapshot
+the grader: FAIL  after 3 checks: a put during the snapshot's writing does not wait for it
+VERDICT: PASS  the stage as it stands makes the writer wait: the rep starts here

@@ -1,0 +1,62 @@
+{
+ "stage": "wrong/twist",
+ "previous": "model/at30",
+ "files": {
+  "TabKeeper.java": {
+   "status": "changed",
+   "lines": 38,
+   "added": [
+    13,
+    16,
+    17,
+    18,
+    19
+   ],
+   "changed": [],
+   "removed": 1
+  },
+  "models/Node.java": {
+   "status": "changed",
+   "lines": 18,
+   "added": [
+    12
+   ],
+   "changed": [],
+   "removed": 0
+  },
+  "models/NodeList.java": {
+   "status": "unchanged",
+   "lines": 63,
+   "added": [],
+   "changed": [],
+   "removed": 0
+  },
+  "services/Cache.java": {
+   "status": "changed",
+   "lines": 87,
+   "added": [
+    16,
+    21,
+    22,
+    23,
+    24,
+    29,
+    37,
+    63,
+    69,
+    73,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+   ],
+   "changed": [],
+   "removed": 1
+  }
+ }
+}

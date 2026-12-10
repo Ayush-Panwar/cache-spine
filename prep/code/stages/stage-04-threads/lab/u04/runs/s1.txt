@@ -1,0 +1,14 @@
+schedule 1: two new keys, room for one (capacity 3, holding a and b)
+  A: put c. It counted 2 entries of 3: room. Stopped before it stores c.
+  B: put d, while A is stopped. B ran to its end: counted 2 of 3 too, stored d
+  A: released. Both calls have returned.
+  the map holds [a, b, c, d], the rule holds [a, b, d, c] coldest first, capacity 3
+  the sheet: BROKEN  I2 4 entries, capacity 3
+schedule 2: two new keys into a full cache (capacity 3, holding a, b, c)
+  A: put d. Full: it picked the coldest, a, to leave. Stopped before a is unlinked.
+  B: put e, while A is stopped. B ran to its end: it picked a too, removed it, and stored e
+  A: released. Both calls have ended.
+  A's call threw java.lang.NullPointerException
+  the map holds [b, c, e], the rule holds [b, c, e] coldest first, capacity 3
+  the sheet: every rule on it holds
+VERDICT: PASS  reproduced: both schedules break stage 3's cache, one silently

@@ -1,0 +1,11 @@
+SET x 1; BEGIN, SET x 2
+  undo -> undo inside a transaction: use ROLLBACK
+  redo -> redo inside a transaction
+  ROLLBACK                 x = 1
+  undo -> true             x = null   the committed SET x 1 was taken back
+a transaction that never reached the store leaves nothing on the pile
+  BEGIN, SET y 1, ROLLBACK;   undo -> false
+  SET z 0; BEGIN, SET z 1; bob: SET z 9; COMMIT refused
+  undo -> conflict on z: it changed after this transaction first saw it
+  z = 9   the pile's top is still SET z 0, and bob has changed z since
+VERDICT: PASS  undo and redo refused in a transaction; a dropped or refused one put 0 on a pile

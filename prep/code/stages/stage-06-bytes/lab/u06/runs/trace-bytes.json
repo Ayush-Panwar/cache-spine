@@ -1,0 +1,17 @@
+{
+ "by": "lab/u06/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Each box is a node: its key, and after it its weight in bytes. The one that leaves last is on the left, the one that leaves first on the right. The budget is 10. Under the boxes are the keys the map holds.",
+ "frames": [
+  {"op": "put a, 3 bytes", "result": "weight 3 of 10", "list": [{"key": "a", "value": "3", "mark": "new"}], "index": ["a"]},
+  {"op": "put b, 3 bytes", "result": "weight 6 of 10", "list": [{"key": "b", "value": "3", "mark": "new"}, {"key": "a", "value": "3"}], "index": ["a", "b"]},
+  {"op": "put c, 3 bytes", "result": "weight 9 of 10", "list": [{"key": "c", "value": "3", "mark": "new"}, {"key": "b", "value": "3"}, {"key": "a", "value": "3"}], "index": ["a", "b", "c"]},
+  {"op": "put d, 5 bytes", "result": "weight 8 of 10", "evicted": "a, b", "list": [{"key": "d", "value": "5", "mark": "new"}, {"key": "c", "value": "3"}], "index": ["c", "d"]},
+  {"op": "put big, 11 bytes", "result": "refused, nothing changed; weight 8 of 10", "list": [{"key": "d", "value": "5"}, {"key": "c", "value": "3"}], "index": ["c", "d"]},
+  {"op": "put c, 8 bytes", "result": "weight 8 of 10", "evicted": "d", "list": [{"key": "c", "value": "8", "mark": "moved"}], "index": ["c"]},
+  {"op": "put t, 2 bytes, time to live 5", "result": "weight 10 of 10", "list": [{"key": "t", "value": "2", "mark": "new"}, {"key": "c", "value": "8"}], "index": ["c", "t"]},
+  {"op": "5 ticks pass; put e, 2 bytes", "result": "expired first: t; weight 10 of 10", "list": [{"key": "e", "value": "2", "mark": "new"}, {"key": "c", "value": "8"}], "index": ["c", "e"]}
+ ],
+ "verdict": "VERDICT: PASS  8 frames, 3 evictions, 1 refusal, 1 expiry"
+}

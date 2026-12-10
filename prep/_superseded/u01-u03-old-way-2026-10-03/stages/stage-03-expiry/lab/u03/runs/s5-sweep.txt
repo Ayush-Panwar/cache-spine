@@ -1,0 +1,8 @@
+tick 0: put A, B, C, D (time to live 5). tick 2: put them again. L never expires.
+heap: [5:A, 5:B, 5:C, 5:D, 7:A, 7:B, 7:C, 7:D]
+tick 8. All four expired at 7. Nobody reads them.
+sweep(3) = 0   held [A, B, C, D, L]  pairs left in the heap: 5
+sweep(3) = 2   held [B, C, L]        pairs left in the heap: 2
+sweep(3) = 2   held [L]              pairs left in the heap: 0
+sweep(3) = 0   held [L]              pairs left in the heap: 0
+VERDICT: PASS the first sweep spent its work on stale pairs; then 2 and 2 left

@@ -1,0 +1,13 @@
+capacity 2, the wrong version: the rule is not told of a removal
+  put a   size 1   the sheet is clean
+  put b   size 2   the sheet is clean
+  put c   size 2   broken: I1
+  put d   size 3   broken: I1 I2
+  put e   size 4   broken: I1 I2
+the sheet after put e, in full:
+  I1 the map holds [b, c, d, e] and the rule holds [a, b, c, d, e]
+  I2 4 entries, capacity 2
+1,000 more puts: size 1004, capacity 2
+  the victim the rule offers every time is a, which the map let go at put c
+the finished cache, same puts: size 2, the sheet: []
+VERDICT: PASS  wrong: I1 broke at the first eviction, size grew to 1004; finished: size 2

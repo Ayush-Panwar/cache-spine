@@ -1,0 +1,14 @@
+a miss loads, a hit does not
+  get a -> value of a, get a -> value of a   loader calls: 1
+8 threads miss the same key at the same moment
+  loader calls: 1, threads answered "loaded": 8
+a load that fails
+  get a threw: load failed: a (database down); stored: 0, failures counted: 1
+the loader finds nothing, and that is remembered for 10 ticks
+  get x -> null, get x -> null   loader calls: 1, containsKey x -> false
+  10 ticks later, get x again                loader calls: 2
+a write lands while the load is running
+  the get returned: written during the load
+  the cache holds:  written during the load   the loaded value was not stored over the newer write
+no loader: a miss is a miss
+  get a -> null

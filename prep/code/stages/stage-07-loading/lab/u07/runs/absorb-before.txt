@@ -1,0 +1,5 @@
+  Absorb.java:55: error: cannot find symbol
+  Absorb.java:80: error: cannot find symbol
+  Absorb.java:134: error: cannot find symbol
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no getAsync in the stage the grader refuses it: the rep starts here

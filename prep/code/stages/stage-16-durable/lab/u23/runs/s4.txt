@@ -1,0 +1,19 @@
+the same three sets and the same transaction, with a directory given to the builder
+  live:    {a=10, c=3, t=short}
+  the log, 6 records:
+    | S YQ MQ 9223372036854775807
+    | S Yg Mg 9223372036854775807
+    | S dA c2hvcnQ 10
+    | S YQ MTA 9223372036854775807
+    | D Yg
+    | S Yw Mw 9223372036854775807
+the process dies here (nothing is closed), and a new one starts on the same directory
+  rebuilt: {a=10, c=3, t=short}
+  the log after the rebuild: 6 records. Replaying wrote none: the cache has no journal until
+      it has replayed
+ten ticks pass. t expires in the running process
+  live:    {a=10, c=3}
+  the log: 6 records. Expiry wrote none: the record of the set already says "until tick 10"
+  a process started at tick 10 rebuilds {a=10, c=3}: the set of t is read, found past its
+      deadline, and skipped
+VERDICT: PASS  6 records for 6 changes; the rebuild equals the dead store; replay wrote 0

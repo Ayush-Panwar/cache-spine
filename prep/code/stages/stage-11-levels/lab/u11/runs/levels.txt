@@ -1,0 +1,26 @@
+up to 3 levels of 2 entries each; it starts with one
+  L1 [d, e] L2 [b, c] L3 [a]
+  five puts, no exit told to the outside: []
+a hit lower down moves the entry to L1
+  get a -> A   time 63: three reads on the way down, then the writes of the move
+  L1 [e, a] L2 [c, d] L3 [b]
+the last level is full and may not grow: now an entry really leaves
+  L1 [f, g] L2 [e, a] L3 [c, d]
+  told to the outside: [EVICTED b=B]
+a write of a key held lower down: one key, one level
+  L1 [g, c] L2 [a, f] L3 [d, e]
+  told to the outside: []
+delete removes it wherever it is
+  remove e -> E   told: [REMOVED e=E]
+a deadline travels with the entry
+  t demoted to L2 with its deadline; 10 ticks later get t -> null   told: [EXPIRED t=T]
+a dependency holds across levels
+  derived (L1) is computed from base (L2): L1 [derived] L2 [base]
+  put base again        L1 [base] L2 []   told: [DEPENDENCY derived=2]
+a loader behind the levels: only a miss at every level loads
+  get a (it is in L2) -> A, get z -> loaded z, get z -> loaded z   loader called for [z]
+per level: filled / capacity, and the average time of the last 5 reads and writes
+  L1  2/2  avg read 1.00  avg write 2.00
+  L2  2/2  avg read 4.00  avg write 8.00
+  L3  1/2  avg read 16.00  avg write 32.00
+VERDICT: PASS  LevelsMain: a get that cost 63, 1 eviction told, 3 levels reported

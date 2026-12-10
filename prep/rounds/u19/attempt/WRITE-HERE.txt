@@ -1,0 +1,7 @@
+Your answer to the round goes in this folder:
+
+  Main.java            the numbered lines you agreed, what is out, the ledger, the demo
+  models/              your data types
+  services/Cache.java  package services, class Cache<K, V>
+
+Grade it from prep/rounds/u19:   bash lab/u19/drill/grade.sh

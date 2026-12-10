@@ -1,0 +1,11 @@
+step 2: the session keeps what its last change overwrote
+  SET x 1, SET x 2        x = 2
+  undo -> true            x = 1
+  DEL x                   x = null
+  undo -> true            x = 1
+a time to live: SET t v to live 10 at tick 0, DEL t at tick 4, undo
+  at tick 9               t = v
+  at tick 10              t = null
+two changes, two undos
+  SET x 2, SET x 3, undo, undo -> false      x = 2   the client wanted 1
+VERDICT: PASS  one undo each for a SET, a DELETE and a deadline; a second undo in a row: false

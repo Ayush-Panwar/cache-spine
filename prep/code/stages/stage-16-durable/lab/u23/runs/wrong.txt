@@ -1,0 +1,11 @@
+the wrong version: the snapshot is written onto the old snapshot
+  three sets, a snapshot, one more set. On disk: log-1 (1 lines), snapshot (4 lines)
+  a second snapshot of 4 entries, and the process dies here, after 2 of them. On disk: log-1
+      (1 lines), snapshot (3 lines)
+  the next start rebuilds {a=1, b=2}, and reports nothing
+the stage's version: written beside the old snapshot, then renamed
+  three sets, a snapshot, one more set. On disk: log-1 (1 lines), snapshot (4 lines)
+  a second snapshot of 4 entries, and the process dies here, after 2 of them. On disk: log-1
+      (1 lines), snapshot (4 lines), snapshot.tmp (3 lines)
+  the next start rebuilds {a=1, b=2, c=3, d=4}
+VERDICT: PASS  a snapshot that died half way: in place, 2 of 4 entries left; renamed, 4 of 4

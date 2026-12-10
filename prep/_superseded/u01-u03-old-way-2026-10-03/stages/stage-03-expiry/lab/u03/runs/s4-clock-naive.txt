@@ -1,0 +1,6 @@
+put A, B, C      the map holds 3 of 3    the sheet holds
+A, C expire      the map holds 1 of 3    the sheet holds
+put D            the map holds 2 of 3    the sheet holds
+put E            the map holds 3 of 3    the sheet holds
+put F            the map holds 4 of 3    I2 broken: 4 entries in a capacity of 3
+VERDICT: PASS the cache ended over its capacity

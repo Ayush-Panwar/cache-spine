@@ -1,0 +1,6 @@
+Keeps(derived): derived may not leave; it is computed from base
+  put new                   coldest first [base, derived, new]   heard [EVICTED other=3]
+the same two entries in a cache of two: base cannot leave without derived, and derived may
+    not leave
+  put new                   coldest first [base, derived]   rejected 1   heard []   sheet []
+VERDICT: PASS  base passed over for derived's sake; with nobody to offer, the put was refused

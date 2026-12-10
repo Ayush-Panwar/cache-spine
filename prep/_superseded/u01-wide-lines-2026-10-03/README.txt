@@ -1,0 +1,1 @@
+Unit one as built 2026-10-03 against the first peel of the design, whose lines were up to 166 columns wide (page code boxes scrolled sideways). The design's lines were then wrapped to 84 columns and NodeList's counter moved to stage 2, so this build no longer matches its target. Rebuilt the same day. Its report section is in prep/REPORT.md under a Superseded heading.

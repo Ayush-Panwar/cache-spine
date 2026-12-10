@@ -1,0 +1,13 @@
+step 5: a pair that swaps, and two piles
+  SET x 1, SET x 2, DEL x   x = null
+  undo                      x = 2
+  undo                      x = 1
+  redo                      x = 2
+  redo                      x = null
+  redo -> false             nothing left to redo
+a new change between an undo and a redo
+  SET total 10, SET total 20, undo     total = 10
+  SET note total-is-10                 note = total-is-10
+  redo -> true                         total = 20, note = total-is-10
+  the client never had 20 and this note together: the redo came from a past it had left
+VERDICT: PASS  2 undos and 2 redos applied; and a redo survived a new write: total = 20

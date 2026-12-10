@@ -1,0 +1,13 @@
+total from price and tax, invoice from total
+  price from invoice    refused: cycle: price would depend on invoice, which depends on price
+  price from total      refused: cycle: price would depend on total, which depends on price
+  tax from tax          refused: cycle: tax would depend on tax, which depends on tax
+  the edges after the three refusals are the same: {total=[price, tax], invoice=[total]}
+  invoice from price    accepted: two ways down from price to invoice is not a cycle
+  put price=300         keys [tax, price]   price reads as 300   the sheet: []
+the same family behind a loader: total = price + tax, invoice = total + price / 10
+  put price=200         keys [tax, price]   loads so far []
+  get invoice           238   the reader waited for 2 loads [total=218, invoice=238]
+  the graph now holds {}
+  put price=300         total reads as 218, invoice as 238; price + tax is 318
+VERDICT: PASS  3 edges refused, a diamond accepted; after a drop the reader waited for 2 loads

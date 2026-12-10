@@ -1,0 +1,17 @@
+four changes, one line each, appended as each is made
+    | S a 1 9223372036854775807
+    | S b 2 9223372036854775807
+    | S t short 10
+    | D b
+  the last field of a set is the tick it expires at; 9223372036854775807 is the largest
+      long, and means never
+a second process reads the file from the top
+  4 changes, which come to {a=1, t=short until tick 10}
+a value with a space in it
+    | S a 1 9223372036854775807
+    | S b 2 9223372036854775807
+    | S t short 10
+    | D b
+    | S g two words 9223372036854775807
+  a third process reads the file: it throws NumberFormatException: For input string: "words"
+VERDICT: PASS  4 changes read back; a value with a space stopped the next start

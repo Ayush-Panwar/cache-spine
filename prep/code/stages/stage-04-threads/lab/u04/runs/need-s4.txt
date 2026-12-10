@@ -1,0 +1,4 @@
+the caller's own counter, on two threads: v = cache.get(n); cache.put(n, v + 1)
+  a barrier holds each thread between its get and its put until both have read
+  increments made: 2; n = 1
+VERDICT: PASS  reproduced: 2 increments, the counter says 1; one update is lost

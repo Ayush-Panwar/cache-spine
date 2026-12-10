@@ -1,0 +1,28 @@
+  WRONG  [equal] the same query, built again, finds it
+             null   (expected rows 1-20)
+  WRONG  [equal] the filters in the other order: one key
+             null   (expected rows 1-20)
+  WRONG  [equal] equals says so
+             false   (expected true)
+  WRONG  [equal] and so does hashCode
+             false   (expected true)
+  WRONG  [equal] and the text of the key is one text
+             false   (expected true)
+  ok     [differs] page 2 is another key
+             null
+  ok     [differs] another resource is another key
+             null
+  ok     [differs] one more filter is another key
+             null
+  ok     [differs] a key is not equal to a string
+             false
+  WRONG  [fixed] the caller changed its map after the put: still found
+             null   (expected rows 1-20)
+  ok     [fixed] and the changed query is a miss
+             null
+  WRONG  [one entry] a put under the other order replaced, it did not add
+             2   (expected 1)
+  WRONG  [one entry] 100 reads, alternating the two orders: hits
+             50   (expected 100)
+the grader: FAIL  5 of 13 checks
+VERDICT: PASS  the grader refused the wrong version

@@ -1,0 +1,15 @@
+five ways to leave, one listener (capacity 2)
+  put c into a full cache: [EVICTED a=1]
+  put b again: [REPLACED b=2]
+  remove b: [REMOVED b=20]
+  t expires, nobody reads it, sweep: [EXPIRED t=9]
+  clear: [CLEARED c=3]
+reads that are not a use
+  peek a -> 1, containsKey z -> false, keys [a, b]   a is still the coldest
+the counters
+  hits=1 misses=1 inserts=6 exits={EVICTED=1, EXPIRED=1, REMOVED=1, REPLACED=1, CLEARED=1}
+  inserts = live + entries that left: 6 = 2 + 4
+a listener that calls the cache back
+  put b evicts a; the listener reads the size: [EVICTED a=1, and the cache now has 1]
+a listener that throws
+  the put returned, the cache has [b], failures counted: 1

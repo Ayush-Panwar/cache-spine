@@ -1,0 +1,11 @@
+the core: capacity 2, the least recently used entry leaves first
+put a=1, put b=2      keys [a, b]
+get a -> 1            keys [b, a]
+put c=3               keys [a, c]   b was the least recently used
+get b -> null
+put a=10              keys [c, a]   an update is a use
+get a -> 10
+size 2
+new Cache(0)          refused: capacity must be positive
+put(null, 1)          refused: null key or value
+VERDICT: PASS  Main ran to its end: 10 lines, and b left when c arrived

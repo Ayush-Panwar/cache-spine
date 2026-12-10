@@ -1,0 +1,12 @@
+put price=10; the store is set to 12; invalidate price
+  keys []   store {price=12}   told [INVALIDATED price=10]
+  get price -> 12
+put a, put b; invalidateAll   keys []   store {a=1, b=2, price=12}
+  told [INVALIDATED a=1, INVALIDATED b=2, INVALIDATED price=12]
+the next need: the store refuses the write of a
+  put a: threw: the store refused a
+  keys [a]   it holds a: true   store {}
+  get a: threw: the store refused a
+  put b: threw: the store refused a
+  keys [a, b]   store {}   waiting: 2
+VERDICT: PASS  invalidate left 3 rows; one refused write: a is held, every call throws

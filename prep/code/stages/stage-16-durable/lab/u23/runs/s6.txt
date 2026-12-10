@@ -1,0 +1,20 @@
+with step 5's code: the torn half is skipped, and left in the file
+  set a, set e; the process dies half way into e's record
+  the next start rebuilds {a=1}, and the log is now:
+    | f06421a6 S YQ MQ 9223372036854775807
+    | fcf13ab5 S ZQ NQ 9
+  set f returns normally, and the log is now:
+    | f06421a6 S YQ MQ 9223372036854775807
+    | fcf13ab5 S ZQ NQ 9e760db50 S Zg Ng 9223372036854775807
+  live: {a=1, f=6}
+  the start after that rebuilds {a=1}
+with this step's code: the torn half is cut off the file
+  set a, set e; the process dies half way into e's record
+  the next start rebuilds {a=1}, and the log is now:
+    | f06421a6 S YQ MQ 9223372036854775807
+  set f returns normally, and the log is now:
+    | f06421a6 S YQ MQ 9223372036854775807
+    | e760db50 S Zg Ng 9223372036854775807
+  live: {a=1, f=6}
+  the start after that rebuilds {a=1, f=6}
+VERDICT: PASS  the write after a tear: lost with the half left in, kept with it cut off

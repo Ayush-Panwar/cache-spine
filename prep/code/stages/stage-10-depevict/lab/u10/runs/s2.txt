@@ -1,0 +1,10 @@
+skipParents(): the same three entries, derived computed from base
+  before                    coldest first [base, other, derived]
+  put new                   coldest first [base, derived, new]   heard [EVICTED other=3]
+nobody may leave: a budget of 10 bytes, parent 8, child 2, child computed from parent
+  before                    [parent, child] weight 10
+  put big, 5 bytes          [parent, child] weight 10   rejected 1   heard []   sheet []
+the rule is changed on the live cache: setPolicy(new LruPolicy())
+  put new                   coldest first [other, new]   heard [EVICTED base=1, DEPENDENCY
+      derived=2]
+VERDICT: PASS  parent spared; the stuck put refused, nothing changed; setPolicy lost the guard

@@ -1,0 +1,7 @@
+  ok  1 an empty cache averages 0
+  ok  2 three entries: 10, 20, 30
+  ok  3 an update counts the new value and not the old
+  ok  4 an evicted entry is not counted (b left; 40, 30, 100)
+  ok  5 an expired entry nobody read is not counted (10 and 60)
+  ok  6 5,000 random operations: the average is always that of the keys that are alive
+VERDICT: PASS  6 of 6 checks

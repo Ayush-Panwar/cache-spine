@@ -1,0 +1,8 @@
+SET t short, to live 10 ticks, at tick 0; COMMIT at tick 6
+  tick 9: t = short; tick 10: t = null
+SET u short, to live 10 ticks, at tick 10; still open at tick 22
+  ann reads u = null; after the COMMIT the store holds u = null, keys []
+a counter: ann and bob each read it and write back one more
+  both read 10; ann's COMMIT accepted, bob's COMMIT accepted
+  hits = 11 after two increments of 10
+VERDICT: PASS  t lived 10 ticks from its SET; but two increments of 10 left 11

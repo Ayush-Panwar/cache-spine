@@ -1,0 +1,13 @@
+        LRU         LFU         FIFO        CLOCK       
+put a                                                   
+put b                                                   
+put c                                                   
+get c   hit         hit         hit         hit         
+get a   hit         hit         hit         hit         
+put d   evicts b    evicts b    evicts a    evicts b    
+put e   evicts c    evicts d    evicts b    evicts a    
+get c   miss        hit         hit         hit         
+put f   evicts a    evicts e    evicts c    evicts d    
+put g   evicts d    evicts f    evicts d    evicts e    
+holds   efg         acg         efg         cfg         
+VERDICT: PASS  4 rules, 10 operations, 4 different lists of victims

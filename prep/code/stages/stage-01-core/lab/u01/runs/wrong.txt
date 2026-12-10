@@ -1,0 +1,15 @@
+the wrong version: the victim leaves the list, not the map
+  put a=1   keys [a]  size 1   sheet: nothing broken
+  put b=2   keys [a, b]  size 2   sheet: nothing broken
+  put c=3   keys [b, c]  size 3
+      BROKEN I1 the map holds [a, b, c] and the list holds [b, c]
+      BROKEN I2 3 entries, capacity 2
+  get a -> throws NullPointerException
+           Cannot assign field "next" because "<parameter1>.prev" is null
+
+the finished cache, the same operations
+  put a=1   keys [a]  size 1   sheet: nothing broken
+  put b=2   keys [a, b]  size 2   sheet: nothing broken
+  put c=3   keys [b, c]  size 2   sheet: nothing broken
+  get a -> null
+VERDICT: PASS  the wrong version broke I1 and I2, then threw; the finished cache broke nothing

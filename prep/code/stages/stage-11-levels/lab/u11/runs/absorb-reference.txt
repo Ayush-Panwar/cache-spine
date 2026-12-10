@@ -1,0 +1,8 @@
+  ok  grow adds a level now, past the limit it was built with
+  ok  the new level takes the next victim
+  ok  shrink removes the bottom level and tells what was in it
+  ok  after shrink the cache does not grow back by itself
+  ok  the last level cannot be removed
+  ok  what was computed from an entry that left with its level leaves too
+  ok  grown levels are used in order, one key in one level
+VERDICT: PASS  7 of 7 checks

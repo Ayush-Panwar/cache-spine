@@ -1,0 +1,7 @@
+call the store after unlocking (step 2)
+  the cache holds k=2   the store was written [k=2, k=1]   it holds k=1
+  after k is evicted and read again: get k -> 1   the older write has won
+queue under the lock, one flusher (this stage)
+  the cache holds k=2   the store was written [k=1, k=2]   it holds k=2
+  after the entry leaves and is read again: get k -> 2
+VERDICT: PASS  wrong: cache k=2, store k=1; this stage: cache k=2, store k=2

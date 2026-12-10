@@ -1,0 +1,26 @@
+1. A refused update
+  put(a, "small")            weight 5 of 10; get(a) = small
+  put(a, "much-too-large")   weight 14 of 10; put returned nothing
+  get(a) = small   stats().rejected = 1
+  owned: the caller wrote a new value and reads the old one; only a counter says so
+
+2. CLOCK's sweep
+  capacity 3: put a, b, c; get(c); then put d, e, f
+  nobody looks at the order:        left holding [c, e, f]
+  keys() called once after get(c):  left holding [d, e, f]
+  owned: a call that only lists the keys spent c's second chance; c was evicted
+
+3. Serial write-through
+  4 threads, 10 puts each, distinct keys, a store that takes 2 ms
+  store calls: 40   most store calls in flight at once: 1
+  owned: several writers, one store call at a time: write-through is serial
+
+4. The journal under the lock
+  while the log record of a put is being encoded, another thread calls size():
+    it came back within 300 ms: false   (it came back once the put returned)
+  while the store's write of a put is running, another thread calls size():
+    it came back within 300 ms: true
+  owned: a slow disk holds every reader; a slow store holds none
+
+
+VERDICT: PASS  4 of 4 weak points showed themselves as the design says

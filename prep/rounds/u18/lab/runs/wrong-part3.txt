@@ -1,0 +1,76 @@
+the grader, part 3, on lab/wrong/part3:
+  | part 1, run again:
+  | ok    1.1  a key that was never set reads as null
+  | FAIL  1.2  set, then get, returns the value
+  |         -> get(a) was null
+  |            expected 1
+  | FAIL  1.3  set on a held key replaces its value and touches no other key
+  |         -> get(a) was null
+  |            expected 3
+  | FAIL  1.4  delete of a held key returns true, and the key reads as null
+  |         -> delete(a) was false
+  |            expected true
+  | ok    1.5  delete of a key that is not there returns false
+  | FAIL  1.6  a deleted key can be set again
+  |         -> get(a) was null
+  |            expected 2
+  | FAIL  1.7  a null key or a null value is refused, and nothing changes
+  |         -> get(a) was null
+  |            expected 1
+  | FAIL  1.8  20,000 seeded operations agree with a plain map
+  |         -> operation 33: get(k11) was null
+  |            expected v19
+  | part 2, run again:
+  | FAIL  2.1  scan returns the keys that start with the prefix, smallest first
+  |         -> scan(ap) was []
+  |            expected [ap, apple, apricot]
+  | FAIL  2.2  the empty prefix returns every key
+  |         -> scan("") was []
+  |            expected [ap, apple, apricot, avocado, banana]
+  | ok    2.3  no key matches: an empty list, not null
+  | FAIL  2.4  a deleted key leaves the scan; a key set twice is listed once
+  |         -> scan(ap) was []
+  |            expected [ap, apricot]
+  | FAIL  2.5  a whole key is a prefix of itself; a longer prefix does not match
+  |         -> scan(apple) was []
+  |            expected [apple]
+  | FAIL  2.6  the order is String order: an upper-case key sorts before lower
+  |         -> scan("") was []
+  |            expected [B, a, a1, b]
+  | ok    2.7  a null prefix is refused
+  | FAIL  2.8  the list is the caller's: changing it changes nothing in the store
+  |         -> scan(ap) after the first result was cleared was []
+  |            expected [ap, apple, apricot]
+  | FAIL  2.9  20,000 seeded operations agree with a sorted map
+  |         -> operation 8: scan(abc) was []
+  |            expected [abc4]
+  | part 3:
+  | ok    3.1  a key with a time to live reads until its deadline, and not at it
+  | FAIL  3.2  an expired key is not there: scan leaves it out, delete says false
+  |         -> scan(a) was []
+  |            expected [ab]
+  | FAIL  3.3  a plain set never expires, and takes the deadline off a key
+  |         -> get(a) was null
+  |            expected 1
+  | ok    3.4  a set with a time to live counts from that set, not from the first
+  | FAIL  3.5  a time to live of 0 or less is refused, and nothing changes
+  |         -> get(a) was null
+  |            expected 1
+  | ok    3.6  getAsOf: null before the first set; an old value after an overwrite
+  | FAIL  3.7  getAsOf sees a delete: the value before it, null from it on
+  |         -> getAsOf(a, 5) was 1
+  |            expected null
+  | FAIL  3.8  getAsOf knows a deadline passed, though nothing was written then
+  |         -> getAsOf(a, 4) was 1
+  |            expected null
+  | FAIL  3.9  two writes in one tick: the later one is the value of that tick
+  |         -> get(a) was null
+  |            expected 2
+  | FAIL  3.10 scanAsOf is the whole store as it was at that tick
+  |         -> scanAsOf(a, 4) was [a, ab]
+  |            expected [ab]
+  | FAIL  3.11 20,000 seeded operations, the clock moving, agree with a log
+  |         -> operation 13 at tick 0: scan(b) was []
+  |            expected [b, ba]
+  | VERDICT: FAIL  part 3: 21 of 28 lines do not hold, 13 of them in an earlier part
+VERDICT: PASS  the grader refused this answer: 21 of 28 requirement lines did not hold

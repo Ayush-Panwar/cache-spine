@@ -1,0 +1,32 @@
+  ok     [written] the value for a pair
+             Asha
+  ok     [written] every sub-key of u1, in the order written
+             [u1/name, u1/city]
+  ok     [written] a key with no sub-keys
+             []
+  ok     [removed] one sub-key removed: the other stays
+             [u1/city]
+  ok     [removed] the last sub-key removed: the key is gone
+             []
+  WRONG  [evicted] capacity 4: u2/name was coldest, and u2 has no sub-keys now
+             [u2/name]   (expected [])
+  WRONG  [evicted] u3/a pushed out alone: its sibling stays
+             [u3/a, u3/b]   (expected [u3/b])
+  WRONG  [expired] u5/a past its deadline, nothing swept
+             [u5/a]   (expected [])
+  ok     [removed] removeGroup(u4) says how many left
+             2
+  WRONG  [removed] and u4 is empty
+             [u4/a, u4/b]   (expected [])
+  ok     [removed] and they are out of the cache
+             null
+  ok     [commit] a write in an open transaction is not in the group
+             []
+  WRONG  [commit] after COMMIT it is
+             []   (expected [u6/a])
+  ok     [cleared] clear()
+             []
+  WRONG  [threads] after 4 threads, the groups add up to the size
+             false   (expected true)
+the grader: FAIL  9 of 15 checks
+VERDICT: PASS  the grader refused the wrong version

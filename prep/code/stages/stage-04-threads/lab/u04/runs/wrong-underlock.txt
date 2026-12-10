@@ -1,0 +1,9 @@
+two caches, X and Y
+  A calls X.compute with a function that reads Y
+  B calls Y.compute with a function that reads X
+  each function waits until both threads are in theirs, then reads the other cache
+  neither compute has returned after 3 seconds
+  the JVM's own report, ThreadMXBean.findDeadlockedThreads(): 2 threads deadlocked
+  thread A waits for a lock that thread B holds
+  thread B waits for a lock that thread A holds
+VERDICT: PASS  reproduced: the function under the lock deadlocks; the JVM reports it

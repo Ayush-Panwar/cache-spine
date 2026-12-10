@@ -1,0 +1,22 @@
+with step 4's code: no checksum
+  set a, set b; the process dies inside the value of b's record
+    | S YQ MQ 9223372036854775807
+    | S Yg M
+    the next start: throws IllegalArgumentException: Input byte[] should at least have 2
+        bytes for base64 bytes
+  at tick 5: set a, set t for 100 ticks (until tick 105); the process dies two bytes before
+      the end of t's record
+    | S YQ MQ 9223372036854775807
+    | S dA c2hvcnQ 10
+    the next start: {a=1, t=short} t until 10
+with this step's code: a checksum in front of every record
+  set a, set b; the process dies inside the value of b's record
+    | f06421a6 S YQ MQ 9223372036854775807
+    | ebf5c043 S Yg M
+    the next start: {a=1}
+  at tick 5: set a, set t for 100 ticks (until tick 105); the process dies two bytes before
+      the end of t's record
+    | f06421a6 S YQ MQ 9223372036854775807
+    | c1bd8f4e S dA c2hvcnQ 10
+    the next start: {a=1}
+VERDICT: PASS  2 tears. No checksum: 1 threw, 1 misread (10 for 105). Checksum: both skipped

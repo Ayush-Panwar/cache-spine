@@ -1,0 +1,14 @@
+  ok  with no dependency declared, a put drops nothing
+  ok  an edge to an entry that is not in the cache is refused
+  ok  a change drops what was computed from it, directly or not
+  ok  each dropped entry is told once, with the cause DEPENDENCY
+  ok  an entry that left took its edges with it
+  ok  an entry that is removed takes its dependents with it
+  ok  an edge that would close a cycle is refused, and stores nothing
+  ok  two ways down to the same entry is not a cycle
+  ok  clear tells every entry once
+  ok  a victim leaves with everything computed from it
+  ok  a put never evicts what its own entry is computed from
+  ok  with recomputeDependents each entry is loaded once, after what it depends on
+  ok  recomputed entries keep their edges
+VERDICT: PASS  13 of 13 checks

@@ -1,0 +1,115 @@
+stage-01-core    7 files    405 lines
+stage-02-rules   14 files    750 lines
+stage-03-expiry   22 files   1131 lines
+stage-04-threads   23 files   1491 lines
+stage-05-exits   28 files   1879 lines
+stage-06-bytes   30 files   2046 lines
+stage-07-loading   33 files   2329 lines
+stage-08-store   40 files   2731 lines
+stage-09-depend   42 files   3120 lines
+stage-10-depevict   46 files   3404 lines
+stage-11-levels   50 files   4021 lines
+stage-12-wrappers   54 files   4344 lines
+stage-13-assembly   57 files   4575 lines
+stage-14-transact   65 files   5267 lines
+stage-15-undo   69 files   5529 lines
+stage-16-durable   72 files   6112 lines
+final           72 files   6112 lines
+
+== bash design/tools/run.sh   (2026-10-03 02:45, openjdk version "26.0.2.1" 2026-08-18) ==
+stage-01-core       7 java files   1 entry files  core demo: recorded          earlier entry files identical:  0
+    VERDICT: PASS  seeds 6, operations 29718, checks 54000, failures 0
+stage-02-rules     14 java files   2 entry files  core demo: same as stage 1   earlier entry files identical:  1
+    VERDICT: PASS  seeds 6, operations 29964, checks 54000, failures 0
+stage-03-expiry    22 java files   3 entry files  core demo: same as stage 1   earlier entry files identical:  2
+    VERDICT: PASS  seeds 6, operations 31058, checks 54000, failures 0
+stage-04-threads   23 java files   4 entry files  core demo: same as stage 1   earlier entry files identical:  3
+    VERDICT: PASS  seeds 6, operations 266364, checks 54030, failures 0
+stage-05-exits     28 java files   5 entry files  core demo: same as stage 1   earlier entry files identical:  4
+    VERDICT: PASS  seeds 6, operations 267424, checks 72030, failures 0
+stage-06-bytes     30 java files   6 entry files  core demo: same as stage 1   earlier entry files identical:  5
+    VERDICT: PASS  seeds 6, operations 267424, checks 72030, failures 0
+stage-07-loading   33 java files   7 entry files  core demo: same as stage 1   earlier entry files identical:  6
+    VERDICT: PASS  seeds 6, operations 267424, checks 72030, failures 0
+stage-08-store     40 java files   8 entry files  core demo: same as stage 1   earlier entry files identical:  7
+    VERDICT: PASS  seeds 6, operations 268187, checks 72030, failures 0
+stage-09-depend    42 java files   9 entry files  core demo: same as stage 1   earlier entry files identical:  8
+    VERDICT: PASS  seeds 6, operations 269044, checks 72030, failures 0
+stage-10-depevict  46 java files  10 entry files  core demo: same as stage 1   earlier entry files identical:  9
+    VERDICT: PASS  seeds 6, operations 269044, checks 72030, failures 0
+stage-11-levels    50 java files  11 entry files  core demo: same as stage 1   earlier entry files identical: 10
+    VERDICT: PASS  seeds 6, operations 287044, checks 90030, failures 0
+stage-12-wrappers  54 java files  12 entry files  core demo: same as stage 1   earlier entry files identical: 11
+    VERDICT: PASS  seeds 6, operations 288000, checks 90030, failures 0
+stage-13-assembly  57 java files  13 entry files  core demo: same as stage 1   earlier entry files identical: 12
+    VERDICT: PASS  seeds 6, operations 288000, checks 90030, failures 0
+stage-14-transact  65 java files  14 entry files  core demo: same as stage 1   earlier entry files identical: 13
+    VERDICT: PASS  seeds 6, operations 306000, checks 126030, failures 0
+stage-15-undo      69 java files  15 entry files  core demo: same as stage 1   earlier entry files identical: 14
+    VERDICT: PASS  seeds 6, operations 306000, checks 126030, failures 0
+stage-16-durable   72 java files  16 entry files  core demo: same as stage 1   earlier entry files identical: 15
+    VERDICT: PASS  seeds 6, operations 308400, checks 126460, failures 0
+final              72 java files  outputs identical to stage-16-durable: 17 of 17
+    VERDICT: PASS  seeds 6, operations 308400, checks 126460, failures 0
+
+== node design/tools/reshape.js --detail ==
+stage                 new files  files touched  lines added  changed lines  RESHAPES
+stage-02-rules                6              3          175              8         1
+    RESHAPE  services.Cache: private final models.NodeList<K, V> list;
+    changed  services/Cache.java: private final NodeList<K, V> list = new NodeList<>();
+    changed  services/Cache.java: list.moveToFront(node);
+    changed  services/Cache.java: for (Node<K, V> node : list.coldFirst()) keys.add(node.key);
+    changed  services/Cache.java: Node<K, V> victim = list.last();
+    changed  services/Cache.java: list.unlink(victim);
+    changed  services/Cache.java: list.moveToFront(node);
+    changed  services/Cache.java: list.addFirst(node);
+    changed  services/Cache.java: for (Node<K, V> node : list.coldFirst()) audit.order.add(node.key);
+stage-03-expiry               7              3          185              5         0
+    changed  services/Cache.java: this(capacity, new LruPolicy<>());
+    changed  services/Cache.java: if (capacity <= 0) {
+    changed  services/Cache.java: this.capacity = capacity;
+    changed  services/Cache.java: this.policy = policy;
+    changed  services/Cache.java: Node<K, V> node = map.get(key);
+stage-04-threads              0              2          131              1         0
+    changed  services/Cache.java: node = new Node<>(key, value);
+stage-05-exits                4              3          186              4         0
+    changed  services/Cache.java: map.remove(key);
+    changed  services/Cache.java: policy.onRemove(victim);
+    changed  services/Cache.java: map.remove(victim.key);
+    changed  services/Cache.java: policy.onRemove(node);
+stage-06-bytes                1              5           44              2         0
+    changed  services/Cache.java: if (node == null && map.size() == capacity) {
+    changed  services/Cache.java: Node<K, V> victim = policy.coldFirst().iterator().next();
+stage-07-loading              2              5          111              4         0
+    changed  services/Cache.java: return node != null;
+    changed  services/Cache.java: if (node != null) return node.value;
+    changed  services/Cache.java: if (node == null) return false;
+    changed  services/Cache.java: return null;
+stage-08-store                6              6          186              1         0
+    changed  services/Cache.java: this.loader = b.loader;
+stage-09-depend               1              4          176              4         0
+    changed  services/Cache.java: exit(victim, RemovalCause.EVICTED);
+    changed  services/Cache.java: victims.add(candidate);
+    changed  services/Cache.java: free += candidate.weight;
+    changed  services/Cache.java: exit(node, RemovalCause.CLEARED);
+stage-10-depevict             3              4           97              4         0
+    changed  services/Cache.java: this.policy = b.policy.get();
+    changed  services/Cache.java: if (candidate == self) continue;
+    changed  services/Cache.java: if (family.contains(self)) continue;
+    changed  services/Cache.java: policy = next;
+stage-11-levels               3              1          313              0         0
+stage-12-wrappers             3              6          123              0         0
+stage-13-assembly             2              1           82              0         0
+stage-14-transact             7              3          234              3         0
+    changed  services/CommandLoop.java: handlers.put("GET", a -> orNil(cache.get(a[1])));
+    changed  services/CommandLoop.java: handlers.put("DEL", a -> cache.remove(a[1]) == null ? "0" : "1");
+    changed  services/CommandLoop.java: cache.put(a[1], a[2], ttl);
+stage-15-undo                 3              4           70              2         0
+    changed  services/Cache.java: : new Write<>(old.value, old.expiresAt));
+    changed  services/Session.java: cache.applyAll(set);
+stage-16-durable              2              3          258              0         0
+
+RESHAPES over 15 stage steps: 1        lines changed inside methods: 38
+
+== lines wider than 84 columns, all stages and final ==
+0

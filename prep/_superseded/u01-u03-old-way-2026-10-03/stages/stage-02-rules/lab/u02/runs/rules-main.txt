@@ -1,0 +1,21 @@
+capacity 3; put A, B, C; get B; get A; get A; put D; put E
+lru    put D: C left    put E: B left    then held, next to leave last: [E, D, A]
+   R6 ok     lru: C, never used, then B
+fifo   put D: A left    put E: B left    then held, next to leave last: [E, D, C]
+   R6 ok     fifo: A then B, the order they came
+lfu    put D: C left    put E: D left    then held, next to leave last: [A, B, E]
+   R6 ok     lfu: C, used least; then D, because a new key has the lowest count
+clock  put D: C left    put E: A left    then held, next to leave last: [E, D, B]
+   R6 ok     clock: C, the first clear bit; then A: the hand had cleared its bit
+   R6 ok     the name "random" is refused: no such rule here
+   R6 ok     with no rule given, the rule is LruPolicy
+
+lfu; put A, B, C; get A four times; get C     [A, C, B]
+setPolicy(lru)                                [A, C, B]
+   R7 ok     all three entries stayed, in the order lfu held them
+   R7 ok     put D: B left, the key lfu would have let go
+setPolicy(lfu)                                [D, A, C]
+   R7 ok     get C; put E: A left. Its five uses were not carried, only its place
+   R7 ok     a rule that already holds a key is refused, and nothing changed
+
+VERDICT: PASS the demo checked R6 and R7; 0 checks broken

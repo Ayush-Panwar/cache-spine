@@ -1,0 +1,30 @@
+one cache, every concern on
+  put a, put b              keys [a, b]  weight 8  store {a=aaaa, b=bbbb, cfg=cfg}
+  get cfg -> cfg            read through the store on the miss
+  get none -> null, again -> null   store reads: 2 (the absence is remembered, and weighs 1)
+  pin a; b depends on a     keys [a, b, cfg, none]  weight 12 of 12
+  put c (4 bytes)           keys [a, b, cfg, none]  rejected 1   a is pinned, so b would leave; c has not been asked for more than b
+  put c again               keys [a, cfg, c, none]  weight 12   now it has
+  100 ticks later           swept 4, keys []
+  heard: [EVICTED b=bbbb, EXPIRED none=null, EXPIRED c=cccc, EXPIRED cfg=cfg, EXPIRED a=aaaa]
+  store: {a=aaaa, b=bbbb, c=cccc, cfg=cfg}
+configurations that mean nothing are refused before a cache exists
+  write-behind, no store: a write policy needs a store
+  recompute, no loader: recomputing dependents needs a loader
+  pinning, no capacity: eviction options on a cache with no capacity: nothing is ever evicted
+named caches from one manager
+  names [sessions, users], the second request for users got the same cache: true
+a command line in front
+  SET a 1    OK
+  SET b 2    OK
+  GET a      1
+  SET c 3    OK
+  GET b      (nil)
+  KEYS       [a, c]
+  DEL a      1
+  DEL a      0
+  GET        ERR GET needs more arguments
+  FLY away   ERR unknown command FLY
+  CLEAR      OK
+  KEYS       []
+VERDICT: PASS  AssemblyMain: 3 configurations refused, 1 cache for one name, 2 error lines

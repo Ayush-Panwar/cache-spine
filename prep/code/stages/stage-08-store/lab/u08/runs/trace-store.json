@@ -1,0 +1,18 @@
+{
+ "by": "lab/u08/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the store",
+ "legend": "Each box is an entry of the cache: its key, and after it its value; 'dirty' means the store does not have that value yet. The one that leaves last is on the left. Whoever left, for any cause, is named after the word evicted, with the cause. Capacity 2; writes wait until there are 4. Under the boxes are the rows the store holds.",
+ "frames": [
+  {"op": "put a=1", "result": "waiting: 1", "list": [{"key": "a", "value": "1, dirty", "mark": "new"}], "index": []},
+  {"op": "put b=2", "result": "waiting: 2", "list": [{"key": "b", "value": "2, dirty", "mark": "new"}, {"key": "a", "value": "1, dirty"}], "index": []},
+  {"op": "get a", "result": "returned 1; waiting: 2", "list": [{"key": "a", "value": "1, dirty", "mark": "moved"}, {"key": "b", "value": "2, dirty"}], "index": []},
+  {"op": "put c=3", "result": "flushed 3 writes; waiting: 0", "evicted": "b (EVICTED)", "list": [{"key": "c", "value": "3", "mark": "new"}, {"key": "a", "value": "1"}], "index": ["a=1", "b=2", "c=3"]},
+  {"op": "get b", "result": "returned 2; read the store; waiting: 0", "evicted": "a (EVICTED)", "list": [{"key": "b", "value": "2", "mark": "new"}, {"key": "c", "value": "3"}], "index": ["a=1", "b=2", "c=3"]},
+  {"op": "put c=30", "result": "waiting: 1", "list": [{"key": "c", "value": "30, dirty", "mark": "moved"}, {"key": "b", "value": "2"}], "index": ["a=1", "b=2", "c=3"]},
+  {"op": "invalidate c", "result": "flushed 1 write; waiting: 0", "evicted": "c (INVALIDATED)", "list": [{"key": "b", "value": "2"}], "index": ["a=1", "b=2", "c=30"]},
+  {"op": "remove b", "result": "waiting: 1", "evicted": "b (REMOVED)", "list": [], "index": ["a=1", "b=2", "c=30"]},
+  {"op": "get b", "result": "returned null; flushed 1 write; read the store; waiting: 0", "list": [], "index": ["a=1", "c=30"]}
+ ],
+ "verdict": "VERDICT: PASS  9 frames, 3 flushes forced before the batch was full, 7 calls to the store"
+}

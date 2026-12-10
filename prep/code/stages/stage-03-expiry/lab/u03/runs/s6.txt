@@ -1,0 +1,11 @@
+put s for 10 ticks at tick 0; read it at tick 8, at tick 16 and at tick 26
+  step 5                       tick 8 -> 1, tick 16 -> null
+                               it was used 8 ticks ago and is gone
+  step 6, ExpireAfterWrite     tick 8 -> 1, tick 16 -> null   as before
+  step 6, ExpireAfterAccess    tick 8 -> 1, tick 16 -> 1, tick 26 -> null
+                               each read started the 10 ticks again
+what a read costs the heap: ExpireAfterAccess, put r for 10, then 1,000 reads one tick apart
+  hits 1000   pairs [10:r]   no read pushed a pair; the one pair is 990 ticks stale
+  put q at tick 1000: pairs [1010:r]   get r -> 1
+  the stale pair came to the top and r was paired again
+VERDICT: PASS  write: gone at 16; access: alive at 16, gone at 26; 1000 reads pushed 0 pairs

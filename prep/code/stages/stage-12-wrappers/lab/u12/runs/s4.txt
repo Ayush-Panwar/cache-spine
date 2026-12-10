@@ -1,0 +1,9 @@
+wrap(ExactAdmission::new): capacity 2, a and b read 5 times each
+  put n, its 1st ask        coldest first [a, b]   rejected 1   heard []   sheet []
+  put n again and again     coldest first [b, n]   admitted at its ask number 7   heard
+      [EVICTED a=1]
+room to spare, and a key already held: no contest
+  put x, put x again        coldest first [x]   x=2   rejected 0
+what the exact counts cost: 100000 keys, each put once, into the first cache
+  entries in the cache 2   rejected 100000   keys the wrapper keeps a count for 100002
+VERDICT: PASS  n refused at ask 1, admitted at ask 7; a cache of 2 kept counts for 100002 keys

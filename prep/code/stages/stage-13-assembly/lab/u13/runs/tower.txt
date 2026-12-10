@@ -1,0 +1,2 @@
+the earlier entry files, run on this stage: 11 print what they printed before, 0 differ
+VERDICT: PASS  11 of 11 earlier entry files print, byte for byte, what they printed before

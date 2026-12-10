@@ -1,0 +1,7 @@
+"never evict config": capacity 2, least recently used
+  put config, put a, put b      coldest first [a, b]   heard [EVICTED config=1]
+two keys asked for often, then two keys asked for once
+  put a, put b, read each 5 times   coldest first [a, b]   hits 10
+  put n1, put n2, once each         coldest first [n1, n2]
+  get a, get b                      misses 2 of 2
+VERDICT: PASS  config was evicted; 2 keys asked for once pushed out 2 keys read 5 times each

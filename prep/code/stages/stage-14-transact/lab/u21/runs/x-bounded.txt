@@ -1,0 +1,4 @@
+a budget of 10 by weight. ann: BEGIN, SET a (weighs 5), SET b (weighs 11), COMMIT
+  COMMIT refused: no room for b: a bounded cache refused part of a write-set
+  keys [a]   depth 0
+VERDICT: PASS  refused for room on a bounded cache is NOT all or nothing: 1 of 2 stayed

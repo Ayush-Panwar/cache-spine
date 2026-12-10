@@ -1,0 +1,13 @@
+step 2's cache: the listener runs under the lock
+  a listener that writes the key that left back into the cache, as "last"
+    put a, put b, put c: holds [b, last, c], size 3, capacity 2
+  a listener that takes its own lock; another thread holds it and reads the cache
+    the JVM reports 2 deadlocked threads:
+      auditor is WAITING, waiting for a ReentrantLock$NonfairSync held by writer
+      writer is BLOCKED, waiting for a Object held by auditor
+this step's cache: the event is queued under the lock, the listener runs after it
+  the listener that writes back
+    put a, put b, put c: holds [c, last], size 2, capacity 2
+  the listener that takes its own lock, the same two threads
+    both threads finished: yes, the cache holds [b]
+VERDICT: PASS  under the lock: size 3 of 2, 2 threads deadlocked; after it: size 2, none

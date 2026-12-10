@@ -1,0 +1,9 @@
+capacity 3, the clock moved by hand, starting at tick 0
+  put a for 10 ticks, put b for 30, put c with no time to live
+  tick 9:  get a -> 1
+  tick 10: get a -> null   size 2
+  tick 10: get b -> 2, get c -> 3
+  a million ticks later: get b -> null, get c -> 3
+an entry nobody reads: put d for 5 ticks, 5 ticks pass, no get
+  size 2   keys [c, d]   d is dead and still held
+VERDICT: PASS  a returned at tick 9, not at 10; c never expired; d, dead, still held: size 2

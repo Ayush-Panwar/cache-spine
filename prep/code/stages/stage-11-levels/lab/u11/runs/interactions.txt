@@ -1,0 +1,20 @@
+levels and exits: six puts fill three levels of two, then each key is read once
+  L1 [e, f] L2 [c, d] L3 [a, b]   told: []
+  put a=A2, put g   L1 [a, g] L2 [e, f] L3 [c, d]   told: [EVICTED b=B]
+  ok: moves told nothing; the one entry that left the levels was told once
+levels and expiry: t has 5 ticks; 5 ticks pass unread; then a put needs t's slot
+  L1 [u] levels 1   told: [EXPIRED t=T]
+  ok: an entry past its deadline is not handed down; it is told as an exit, once
+levels and threads: 4 threads, 2000 operations each, 20 keys, three levels of four
+  a key in two levels afterwards: false; entries held within 12 slots: true
+  the outside listener, asked while it was being told, saw another thread: [got in]
+  ok: one key, one level, and the listener is told with the lock released
+levels and dependencies: child (L1) is computed from parent (L2); two levels of one
+  L1 [child] L2 [parent]
+  put x                 L1 [x] L2 []   told: [EVICTED parent=1, DEPENDENCY child=2]
+  ok: x pushed child down, which pushed parent out; child, now in L2, left with it
+levels and the loader: a is in L3 of three levels of one
+  get a -> A (time 6)   get z -> loaded z   get z -> loaded z   get none -> null
+  loader called for [z, none]
+  ok: a hit at the last level is a hit; only a miss at every level loads, once
+VERDICT: PASS  5 meetings, each as the page says

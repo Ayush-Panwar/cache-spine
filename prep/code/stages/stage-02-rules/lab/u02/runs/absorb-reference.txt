@@ -1,0 +1,7 @@
+  ok  1 the name MRU gives a rule
+  ok  2 the entry used last leaves first
+  ok  3 an update is a use
+  ok  4 switched to on a live cache: it inherits the order of use
+  ok  5 the four rules that were there still evict what they evicted
+  ok  6 20,000 random operations agree with a model of most recently used
+VERDICT: PASS  6 of 6 checks

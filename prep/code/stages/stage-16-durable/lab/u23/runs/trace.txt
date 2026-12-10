@@ -1,0 +1,5 @@
+13 frames recorded
+after the commit the log held 4 records
+rebuilt after the torn record: {a=10, c=3, d=4}
+at the end: {a=10, c=3, d=4, f=6}, on disk log-1 (2 lines), snapshot (3 lines)
+VERDICT: PASS  13 frames; 4 records after the commit; the torn record cut; a last restart equal

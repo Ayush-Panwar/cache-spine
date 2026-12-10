@@ -1,0 +1,7 @@
+a budget of 10, a value weighs its length; holds [a, b], weight 8
+get c, a miss; the loader returns 4 characters
+  holds [b, c], weight 8, evicted 1
+get big, a miss; the loader returns 26 characters
+  the caller got 26 characters; holds [b, c], weight 8, refused 1
+get big again: loader calls for big so far 2, refused 2, loads counted 3
+VERDICT: PASS  a loaded value of 26 against a budget of 10: returned, refused, not kept

@@ -1,0 +1,5 @@
+capacity 3; put A, B, C; get(A); put D
+flag off, least recently used:    B left
+flag on, first in first out:      A left
+
+VERDICT: PASS one class now holds two rules; B left under the first and A under the second

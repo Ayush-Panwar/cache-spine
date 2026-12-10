@@ -1,0 +1,28 @@
+Absorb.java:46: error: cannot find symbol
+Absorb.java:47: error: cannot find symbol
+Absorb.java:54: error: cannot find symbol
+Absorb.java:54: error: cannot find symbol
+Absorb.java:55: error: cannot find symbol
+Absorb.java:55: error: cannot find symbol
+Absorb.java:59: error: cannot find symbol
+Absorb.java:59: error: cannot find symbol
+Absorb.java:63: error: cannot find symbol
+Absorb.java:63: error: cannot find symbol
+Absorb.java:71: error: cannot find symbol
+Absorb.java:71: error: cannot find symbol
+Absorb.java:75: error: cannot find symbol
+Absorb.java:75: error: cannot find symbol
+Absorb.java:76: error: cannot find symbol
+Absorb.java:92: error: cannot find symbol
+Absorb.java:92: error: cannot find symbol
+Absorb.java:93: error: cannot find symbol
+Absorb.java:98: error: cannot find symbol
+Absorb.java:100: error: cannot find symbol
+Absorb.java:100: error: cannot find symbol
+Absorb.java:109: error: cannot find symbol
+Absorb.java:109: error: cannot find symbol
+Absorb.java:112: error: cannot find symbol
+Absorb.java:112: error: cannot find symbol
+25 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  with no index in the stage the checks do not compile: the rep starts here

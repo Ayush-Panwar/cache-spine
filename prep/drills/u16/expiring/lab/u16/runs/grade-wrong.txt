@@ -1,0 +1,12 @@
+the grader, on lab/u16/wrong:
+  | ok    1  nothing hit: no live key, and a count of 0
+  | ok    2  hit returns the new count; two keys are live
+  | ok    3  one tick before the deadline both still count
+  | FAIL  4  at the deadline, with no write since: no key is live   got live 2
+  | ok    5  an expired key counts 0, and its next hit starts at 1
+  | ok    6  a hit starts the key's time again
+  | ok    7  asking for the count does not start it again
+  | ok    8  no capacity: ten thousand keys, all live
+  | FAIL  9  ten thousand expired and one hit since: one key is live   got live 9985
+  | VERDICT: FAIL  2 of 9 checks failed
+VERDICT: PASS  the grader refused the wrong answer: 2 of 9 checks did not hold

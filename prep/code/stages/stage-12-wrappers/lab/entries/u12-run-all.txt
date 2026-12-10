@@ -1,0 +1,16 @@
+VERDICT: PASS  no PriorityPolicy yet, so the checks do not compile: the rep starts here
+VERDICT: PASS  9 of 9 checks
+VERDICT: PASS  16 of 16 checks
+VERDICT: PASS  7 meetings; both orders agreed after all 20000 operations
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 288000, checks 90030, failures 0
+VERDICT: PASS  config was evicted; 2 keys asked for once pushed out 2 keys read 5 times each
+VERDICT: PASS  a pinned entry spared; all pinned: put refused; the pin lost in silence 2 ways
+VERDICT: PASS  the pin outlived setPolicy; pin without pinning() threw; a put of 5 bytes refused
+VERDICT: PASS  n refused at ask 1, admitted at ask 7; a cache of 2 kept counts for 100002 keys
+VERDICT: PASS  steps/s5 against services/: Cache.java 2 lines, CacheBuilder.java 2, the package
+VERDICT: PASS  0 estimates too low; 100 faded to 51 at ask 2560; n admitted at ask 7 again
+VERDICT: PASS  2000 keys seen: of 1000 unseen keys, width 256 counts 938, width 4096 counts 18
+VERDICT: PASS  12 frames in each order, frame for frame the same; 4 puts refused in each
+VERDICT: PASS  WrappersMain ran to its end: 11 lines of keys; both orders rejected 3
+VERDICT: PASS  first-victim admits at ask 2; own-victim differs by order; the stage does not

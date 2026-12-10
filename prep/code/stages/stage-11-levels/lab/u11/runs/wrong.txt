@@ -1,0 +1,8 @@
+two levels of one entry each: u in L1, t in L2. UP reads t; DOWN writes x
+a lock per level: each move holds the lock of the level it takes from, then asks for the next
+  DOWN is WAITING, waiting for a lock that UP holds
+  UP is WAITING, waiting for a lock that DOWN holds
+  the JVM reports 2 threads deadlocked; neither operation ever returns
+this stage, one lock around each operation: DOWN waits for UP to finish
+  the JVM reports 0 threads deadlocked; both returned; L1 [x] L2 [t]
+VERDICT: PASS  a lock per level: 2 threads deadlocked, by the JVM's report; one lock: 0

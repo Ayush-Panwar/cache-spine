@@ -1,0 +1,4 @@
+keys().get(0)  answers u0; nodes walked: 100000
+eldest()       answers u0; nodes walked: 1
+u0 comes back and leaves the list; eldest() answers u1; nodes walked: 1
+VERDICT: PASS  the same answer; keys() walked 100000 nodes for it, eldest() walked 1

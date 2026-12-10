@@ -1,0 +1,11 @@
+the grader, on lab/u16/wrong:
+  | ok    the cache as it is: your tests pass (8 checks, all passed)
+  | FAIL  m1 SURVIVED  a read does not count as a use
+  | ok    m2 caught    the cache holds one entry more than its capacity
+  | FAIL  m3 SURVIVED  a read returns an entry whose time has passed
+  | ok    m4 caught    a full cache drops the most recently used entry
+  | FAIL  m5 SURVIVED  a removed entry still counts against the capacity
+  | FAIL  m6 SURVIVED  an update of a held key, when full, evicts another entry
+  | FAIL  m7 SURVIVED  an update does not count as a use
+  | VERDICT: FAIL  passes on the real cache: yes; broken caches caught: 2 of 7
+VERDICT: PASS  the grader refused the first-draft tests: 5 of 7 broken caches got past them

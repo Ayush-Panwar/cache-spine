@@ -1,0 +1,12 @@
+with step 7's code: the log is all there is
+  300 sets over 3 keys: 300 records in the log. The next start reads all 300 to rebuild
+      {k0=v297, k1=v298, k2=v299}
+  SAVE on the command line: ERR unknown command SAVE
+with the stage's code: SAVE writes a snapshot and starts a new log
+  300 sets over 3 keys. On disk: log-0 (300 lines)
+  SAVE on the command line: OK. On disk: log-1 (0 lines), snapshot (4 lines)
+  the snapshot's first line is the number of the log that follows it; then one record per
+      live entry
+  set k0, delete k1. On disk: log-1 (2 lines), snapshot (4 lines)
+  the next start reads 3 entries and 2 records to rebuild {k0=after, k2=v299}
+VERDICT: PASS  300 records rebuilt 3 entries; after SAVE, 3 entries and 2 records did

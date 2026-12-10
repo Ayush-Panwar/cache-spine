@@ -1,0 +1,6 @@
+5 records, live {a=10, c=3, t=short}
+the whole log written onto its own end: 10 records. rebuilt {a=10, c=3, t=short}
+started twice more on the same files: {a=10, c=3, t=short}, {a=10, c=3, t=short}
+for contrast, three records that say "add 5" replayed twice come to 30; three that say "is
+    5", "is 10", "is 15" come to 15
+VERDICT: PASS  every record replayed twice, and 3 starts in a row: the same store

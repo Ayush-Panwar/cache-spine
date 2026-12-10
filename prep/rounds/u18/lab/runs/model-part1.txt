@@ -1,0 +1,10 @@
+part 1:
+ok    1.1  a key that was never set reads as null
+ok    1.2  set, then get, returns the value
+ok    1.3  set on a held key replaces its value and touches no other key
+ok    1.4  delete of a held key returns true, and the key reads as null
+ok    1.5  delete of a key that is not there returns false
+ok    1.6  a deleted key can be set again
+ok    1.7  a null key or a null value is refused, and nothing changes
+ok    1.8  20,000 seeded operations agree with a plain map
+VERDICT: PASS  part 1: 8 of 8 requirement lines hold

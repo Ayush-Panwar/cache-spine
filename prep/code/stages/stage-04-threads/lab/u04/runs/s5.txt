@@ -1,0 +1,21 @@
+50 entries that expire after 5 ticks; the clock moves 10 ticks; nobody reads or writes
+  entries still held, having waited up to 5000 ms: 0
+  after close(), a thread named cache-sweeper is still running: no
+schedule: a writer is updating k when its deadline passes and the sweep comes
+  every entry lives 5 ticks; k is put at tick 0
+  W: put(k, 2) at tick 3. The value is set. W is stopped before the rule moves k
+  and before the deadline is renewed: it still says tick 5
+  the clock moves to tick 6
+  S: sweep, while W is stopped. S is waiting for the lock
+  W: released, and finished: the deadline is now tick 11. Then S ran and cleared 0 entries
+  the map holds [k], the rule holds [k] coldest first, capacity 3
+  the sheet: every rule on it holds
+  get(k) = 2
+schedule: the sweep is removing the expired k when a writer puts k again
+  S: sweep at tick 6. k is out of the map; S is stopped before the rule unlinks it.
+  W: put(k, 2), while S is stopped. W is waiting for the lock
+  the map holds [k], the rule holds [k] coldest first, capacity 3
+  the sheet: every rule on it holds
+  get(k) = 2
+this step's Cache.java, but for its package line, is services/Cache.java: yes
+VERDICT: PASS  50 of 50 swept with no call; close stops the thread; both orders leave k = 2

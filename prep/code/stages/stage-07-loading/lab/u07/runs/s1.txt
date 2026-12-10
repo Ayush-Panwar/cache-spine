@@ -1,0 +1,13 @@
+unit six's cache: every place that reads loads by hand
+  place 1: get a -> null, so the caller read the database and put the value
+  place 2: get a -> a hit
+  place 3: get a -> a hit
+  database reads: 1; places that had to carry the four lines: 3
+this step's cache: the builder is handed a loader
+  get a -> A, from the database
+  get a -> A, from the database
+  get a -> A, from the database
+  loader calls: 1; hits 2, misses 1
+  get b -> B, from the database; loader calls: 2
+  with no loader set: get a -> null
+VERDICT: PASS  3 gets of one key called the loader 1 time; with no loader a miss is null

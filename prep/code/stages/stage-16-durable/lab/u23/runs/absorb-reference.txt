@@ -1,0 +1,9 @@
+  ok  save() still leaves a snapshot that rebuilds the store
+  ok  and a second save, then a write, then a restart
+  ok  save() reaches the writing of the snapshot
+  ok  a put during the snapshot's writing does not wait for it
+  ok  that put is in the store after a restart
+  ok  and so is everything the snapshot held
+  ok  a snapshot that dies half way, and a write after it: a restart has everything
+  ok  the next save works, and a write after it is there after a restart
+VERDICT: PASS  8 checks

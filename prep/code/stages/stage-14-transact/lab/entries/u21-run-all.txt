@@ -1,0 +1,23 @@
+VERDICT: PASS  with no index in the stage the checks do not compile: the rep starts here
+VERDICT: PASS  9 of 9 checks
+VERDICT: PASS  17 of 17 checks
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 306000, checks 126030, failures 0
+VERDICT: PASS  a reader saw a total of 70 between the two writes; BEGIN is unknown
+VERDICT: PASS  private until COMMIT; but half a COMMIT was seen: from = 70, to = 0
+VERDICT: PASS  the commit was seen whole; but t lived 16 ticks from its SET, not 10
+VERDICT: PASS  t lived 10 ticks from its SET; but two increments of 10 left 11
+VERDICT: PASS  the second COMMIT was refused whole; but a BEGIN inside a BEGIN is refused
+VERDICT: PASS  an inner COMMIT merged into its parent; but one COMMIT of three left 2 open
+VERDICT: PASS  one script, two meanings of COMMIT; but size() says 2, the session sees 3
+VERDICT: PASS  count() said 3 with writes open; 13 command lines answered as expected
+VERDICT: PASS  12 operations under each rule; the two recordings differ in 6 of them
+VERDICT: PASS  TransactMain ran to its end: 2 conflicts, 7 headings
+VERDICT: PASS  the undo log showed an uncommitted 2, told the listener, and erased bob's 5
+VERDICT: PASS  refused for room on a bounded cache is NOT all or nothing: 1 of 2 stayed
+VERDICT: PASS  k was evicted under the open transaction; the COMMIT was refused whole
+VERDICT: PASS  0 exits told for buffered, rolled back or refused writes; 2 at the COMMIT
+VERDICT: PASS  2 commits refused for an expired key; 1 absent-to-absent change went unseen
+VERDICT: PASS  t lived 10 ticks from its SET; a write past its deadline never appeared
+VERDICT: PASS  2000 pairs committed under the sweeper; 4000 exits, each once; 0 half applied
+VERDICT: PASS  1000 increments from 4 threads left 1000: no increment was lost

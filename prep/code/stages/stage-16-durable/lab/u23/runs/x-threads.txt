@@ -1,0 +1,5 @@
+4 threads, 250 writes each, on 3 keys: 1000 lines in the log, 1000 of them whole records
+  live in memory:              {k0=t1-249, k1=t3-247, k2=t1-248}
+  the last record of each key: {k0=t1-249, k1=t3-247, k2=t1-248}
+  rebuilt by a new process:    {k0=t1-249, k1=t3-247, k2=t1-248}
+VERDICT: PASS  1000 records from 4 threads, none torn; each key's last record is its live value

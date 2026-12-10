@@ -1,0 +1,6 @@
+put A, B, C      the map holds 3 of 3    the sheet holds
+A, C expire      the map holds 1 of 3    the sheet holds
+put D            the map holds 2 of 3    the sheet holds
+put E            the map holds 3 of 3    the sheet holds
+put F            the map holds 3 of 3    the sheet holds
+VERDICT: PASS the cache ended at its capacity

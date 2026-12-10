@@ -1,0 +1,8 @@
+  width   counters   bytes   keys seen   unseen keys counted above 0   their mean
+    256       1024    4096         200             72 of 1000         0.07
+    256       1024    4096        2000            938 of 1000         4.44
+   1024       4096   16384         200              0 of 1000         0.00
+   1024       4096   16384        2000            525 of 1000         0.64
+   4096      16384   65536         200              0 of 1000         0.00
+   4096      16384   65536        2000             18 of 1000         0.02
+VERDICT: PASS  2000 keys seen: of 1000 unseen keys, width 256 counts 938, width 4096 counts 18

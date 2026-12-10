@@ -1,0 +1,7 @@
+the store of unit twenty-two: three sets, then a transaction of three changes, committed
+  live:    {a=10, c=3, t=short}
+the process stops, and a new one starts with the same builder calls
+  live:    {}
+  the new process was given nothing to start from: the builder takes no directory, and no
+      class here writes a file
+VERDICT: PASS  3 entries before the restart, 0 after it: nothing outlives the process

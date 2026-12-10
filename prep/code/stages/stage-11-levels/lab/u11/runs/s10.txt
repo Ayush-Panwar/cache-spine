@@ -1,0 +1,6 @@
+two levels of one entry each; t has ten ticks to live and is handed down
+  10 ticks later get t -> null   told: [EXPIRED t=T]
+again; 9 ticks later get t -> T, which moves t up to L1 [t]
+  1 tick later get t -> null   told: [EXPIRED t=T]: it came up with the 1 tick it had left,
+        not a fresh 10
+VERDICT: PASS  handed down, t expired at 10 ticks; moved up at 9, it expired 1 tick later

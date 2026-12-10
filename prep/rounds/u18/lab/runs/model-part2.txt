@@ -1,0 +1,20 @@
+part 1, run again:
+ok    1.1  a key that was never set reads as null
+ok    1.2  set, then get, returns the value
+ok    1.3  set on a held key replaces its value and touches no other key
+ok    1.4  delete of a held key returns true, and the key reads as null
+ok    1.5  delete of a key that is not there returns false
+ok    1.6  a deleted key can be set again
+ok    1.7  a null key or a null value is refused, and nothing changes
+ok    1.8  20,000 seeded operations agree with a plain map
+part 2:
+ok    2.1  scan returns the keys that start with the prefix, smallest first
+ok    2.2  the empty prefix returns every key
+ok    2.3  no key matches: an empty list, not null
+ok    2.4  a deleted key leaves the scan; a key set twice is listed once
+ok    2.5  a whole key is a prefix of itself; a longer prefix does not match
+ok    2.6  the order is String order: an upper-case key sorts before lower
+ok    2.7  a null prefix is refused
+ok    2.8  the list is the caller's: changing it changes nothing in the store
+ok    2.9  20,000 seeded operations agree with a sorted map
+VERDICT: PASS  part 2: 17 of 17 requirement lines hold, parts 1 to 2

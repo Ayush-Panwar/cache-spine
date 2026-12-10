@@ -1,0 +1,49 @@
+id	axis	value	disposition	home	note
+V1.01	1 eviction rule	LRU	BUILT	u01	the opening; inside the one class until u02 extracts it
+V1.00	1 eviction rule	the seam itself, extracted from the working cache	BUILT	u02	ruling 2026-10-03
+V1.02	1 eviction rule	LFU with an LRU tie-break	BUILT	u02	the rank-1 pivot
+V1.03	1 eviction rule	FIFO	BUILT	u02	the simplest second value
+V1.04	1 eviction rule	CLOCK (a read only sets a bit)	BUILT	u02	needed in u04 for the lock-on-read run
+V1.05	1 eviction rule	a rule switched on a live cache	BUILT	u02	Flipkart 2024-06
+V1.06	1 eviction rule	every other rule (SIEVE, S3-FIFO, 2Q, ARC and the rest)	TOLD	u02	linked to the earlier prep, one line each on its cost here
+V2.01	2 rule wrappers	pinning	BUILT	u12	
+V2.02	2 rule wrappers	TinyLFU admission	BUILT	u12	no interview row; kept for the order of wrappers
+V2.03	2 rule wrappers	the order of wrapping	BUILT	u12	both orders give the same result here; the order-sensitive wrapper is the wrong version
+V3.01	3 expiry	a TTL per entry	BUILT	u03	
+V3.02	3 expiry	expire after access	BUILT	u03	PhonePe 2024-11
+V3.03	3 expiry	lazy check, heap purge on write, sweep by a call	BUILT	u03	
+V3.04	3 expiry	a sweeper thread over the real cache	BUILT	u04	
+V3.05	3 expiry	a timer wheel	TOLD	u03	linked
+V4.01	4 threads	one lock inside the cache	BUILT	u04	
+V4.02	4 threads	atomic compound operations	BUILT	u04	
+V4.03	4 threads	a read-write lock, shown wrong for LRU	BUILT	u04	
+V4.04	4 threads	striping	BUILT	u04	a branch in the lab, not carried forward
+V5.01	5 exits	the one funnel and removal causes	BUILT	u05	
+V5.02	5 exits	a listener after the lock	BUILT	u05	
+V5.03	5 exits	statistics that add up	BUILT	u05	
+V6.01	6 capacity unit	a count	BUILT	u01	
+V6.02	6 capacity unit	bytes through a weigher	BUILT	u06	
+V6.03	6 capacity unit	resize at run time	BUILT	u06	the absorb rep
+V6.04	6 capacity unit	no capacity (a store)	BUILT	u21	the key-value track
+V7.01	7 loading	a loader with one load per key	BUILT	u07	
+V7.02	7 loading	an absence remembered	BUILT	u07	
+V7.03	7 loading	refresh ahead	TOLD	u07	linked
+V8.01	8 the store behind	write-through	BUILT	u08	
+V8.02	8 the store behind	write-behind	BUILT	u08	
+V8.03	8 the store behind	invalidate and invalidateAll	BUILT	u08	
+V9.01	9 dependencies	a cycle refused at add	BUILT	u09	Microsoft 2026-07
+V9.02	9 dependencies	a topological order of the affected keys	BUILT	u09	
+V9.03	9 dependencies	recompute parents first, or drop	BUILT	u09	
+V9.04	9 dependencies	skip or cascade on eviction	BUILT	u10	
+V9.05	9 dependencies	the least-impact victim	BUILT	u10	Kotak 2026-04
+V10.01	10 levels	N levels with promotion and demotion	BUILT	u11	PhonePe, Flipkart, Cleartrip, Amazon
+V10.02	10 levels	statistics per level over a window	BUILT	u11	
+V11.01	11 the front	one builder with a stated order	BUILT	u13	
+V11.02	11 the front	a cache manager	BUILT	u13	
+V11.03	11 the front	the command loop	BUILT	u13	
+V11.04	11 the front	more than one machine	TOLD	u13	five minutes spoken; linked
+V12.01	12 transactions	BEGIN, COMMIT, ROLLBACK with isolation	BUILT	u21	
+V12.02	12 transactions	nesting: merge into the parent	BUILT	u21	Heizen
+V12.03	12 transactions	nesting: commit all	BUILT	u21	Microsoft 2024-06
+V13.01	13 history	undo and redo	BUILT	u22	Coinbase 2024-09
+V14.01	14 durability	a log, a snapshot, replay	BUILT	u23	

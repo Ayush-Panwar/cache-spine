@@ -1,0 +1,51 @@
+- [waves 2026-10-03T08:08:09] start; waves: u07,u08,u09,u10 | u11,u12,u13,u21 | u22,u23,u15,u16 | u14,u17,u18,u19 | u24
+- [waves 2026-10-03T08:08:09] wave u07,u08,u09,u10: starting
+- [waves 2026-10-03T08:58:11]   [par 08:54:46] u08: ended after 46 min, $5.88 priced (0.25% of a week)
+- [waves 2026-10-03T08:58:11]   [par 08:56:36] u10: ended after 45 min, $6.20 priced (0.26% of a week)
+- [waves 2026-10-03T08:58:11]   [par 08:57:57] u07: ended after 50 min, $6.86 priced (0.29% of a week)
+- [waves 2026-10-03T08:58:11]   [par 08:58:11] u09: ended after 48 min, $7.76 priced (0.33% of a week)
+- [waves 2026-10-03T08:58:11]   [par 08:58:11] all ended: u07 $6.86, u08 $5.88, u09 $7.76, u10 $6.20; total $26.70 (1.13% of a week). Next: node prep/merge-reports.js
+- [waves 2026-10-03T08:58:11]   merge: 4 report(s) merged. Pages built: u01 u02 u03 u04 u05 u06 u07 u08 u09 u10. First unit with no page: u11
+- [waves 2026-10-03T08:58:11]   u07: 33 of 33 target files identical
+- [waves 2026-10-03T08:58:11]   u08: 40 of 40 target files identical
+- [waves 2026-10-03T08:58:11]   u09: 42 of 42 target files identical
+- [waves 2026-10-03T08:58:11]   u10: 46 of 46 target files identical
+- [waves 2026-10-03T08:58:11] wave u11,u12,u13,u21: starting
+- [waves 2026-10-03T10:01:27]   [par 09:35:39] u12: ended after 36 min, $5.91 priced (0.25% of a week)
+- [waves 2026-10-03T10:01:27]   [par 09:41:10] u11: ended after 43 min, $6.64 priced (0.28% of a week)
+- [waves 2026-10-03T10:01:27]   [par 09:44:50] u21: ended after 44 min, $6.76 priced (0.29% of a week)
+- [waves 2026-10-03T10:01:27]   [par 10:01:27] u13: ended after 61 min, $7.24 priced (0.31% of a week)
+- [waves 2026-10-03T10:01:27]   [par 10:01:27] all ended: u11 $6.64, u12 $5.91, u13 $7.24, u21 $6.76; total $26.55 (1.13% of a week). Next: node prep/merge-reports.js
+- [waves 2026-10-03T10:01:27]   merge: 4 report(s) merged. Pages built: u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u21. First unit with no page: u22
+- [waves 2026-10-03T10:01:27]   u11: 50 of 50 target files identical
+- [waves 2026-10-03T10:01:27]   u12: 54 of 54 target files identical
+- [waves 2026-10-03T10:01:27]   u13: 57 of 57 target files identical
+- [waves 2026-10-03T10:01:27]   u21: 65 of 65 target files identical
+- [waves 2026-10-03T10:01:27] wave u22,u23,u15,u16: starting
+- [waves 2026-10-03T10:56:50]   [par 10:41:11] u22: ended after 40 min, $6.70 priced (0.28% of a week)
+- [waves 2026-10-03T10:56:50]   [par 10:42:44] u16: ended after 38 min, $6.40 priced (0.27% of a week)
+- [waves 2026-10-03T10:56:50]   [par 10:44:05] u23: ended after 42 min, $6.50 priced (0.28% of a week)
+- [waves 2026-10-03T10:56:50]   [par 10:56:50] u15: ended after 53 min, $7.04 priced (0.30% of a week)
+- [waves 2026-10-03T10:56:50]   [par 10:56:50] all ended: u22 $6.70, u23 $6.50, u15 $7.04, u16 $6.40; total $26.64 (1.13% of a week). Next: node prep/merge-reports.js
+- [waves 2026-10-03T10:56:50]   merge: 4 report(s) merged. Pages built: u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u21 u22 u23 u15 u16. First unit with no page: u14
+- [waves 2026-10-03T10:56:50]   u22: 69 of 69 target files identical
+- [waves 2026-10-03T10:56:50]   u23: 72 of 72 target files identical
+- [waves 2026-10-03T10:56:50]   u15: no stage
+- [waves 2026-10-03T10:56:50]   u16: no stage
+- [waves 2026-10-03T10:56:50] wave u14,u17,u18,u19: starting
+- [waves 2026-10-03T11:29:00]   [par 11:20:53] u14: ended after 24 min, $5.57 priced (0.24% of a week)
+- [waves 2026-10-03T11:29:00]   [par 11:22:13] u19: ended after 22 min, $4.84 priced (0.21% of a week)
+- [waves 2026-10-03T11:29:00]   [par 11:26:51] u17: ended after 29 min, $5.58 priced (0.24% of a week)
+- [waves 2026-10-03T11:29:00]   [par 11:29:00] u18: ended after 30 min, $5.90 priced (0.25% of a week)
+- [waves 2026-10-03T11:29:00]   [par 11:29:00] all ended: u14 $5.57, u17 $5.58, u18 $5.90, u19 $4.84; total $21.89 (0.93% of a week). Next: node prep/merge-reports.js
+- [waves 2026-10-03T11:29:00]   merge: 4 report(s) merged. Pages built: u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u21 u22 u23 u14 u15 u16 u17 u18 u19. First unit with no page: u24
+- [waves 2026-10-03T11:29:00]   u14: no stage
+- [waves 2026-10-03T11:29:00]   u17: no stage
+- [waves 2026-10-03T11:29:00]   u18: no stage
+- [waves 2026-10-03T11:29:00]   u19: no stage
+- [waves 2026-10-03T11:29:00] wave u24: starting
+- [waves 2026-10-03T11:49:56]   [par 11:49:56] u24: ended after 21 min, $5.18 priced (0.22% of a week)
+- [waves 2026-10-03T11:49:56]   [par 11:49:56] all ended: u24 $5.18; total $5.18 (0.22% of a week). Next: node prep/merge-reports.js
+- [waves 2026-10-03T11:49:56]   merge: 1 report(s) merged. Pages built: u01 u02 u03 u04 u05 u06 u07 u08 u09 u10 u11 u12 u13 u21 u22 u23 u14 u15 u16 u17 u18 u19 u24. First unit with no page: none
+- [waves 2026-10-03T11:49:56]   u24: no stage
+- [waves 2026-10-03T11:49:56] done

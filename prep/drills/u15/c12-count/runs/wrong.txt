@@ -1,0 +1,32 @@
+  ok     [written] count(red) with a and b red
+             2
+  ok     [written] keysWith(red)
+             [a, b]
+  ok     [written] a value nobody holds
+             0
+  WRONG  [replaced] a went from red to blue: count(red)
+             2   (expected 1)
+  ok     [replaced] and count(blue)
+             2
+  WRONG  [evicted] d=red pushed out b=red: count(red)
+             3   (expected 1)
+  WRONG  [evicted] and it is d that holds it
+             [a, b, d]   (expected [d])
+  WRONG  [evicted] e pushed out c=blue: count(blue)
+             2   (expected 1)
+  WRONG  [expired] e=green past its deadline, nothing swept: count(green)
+             1   (expected 0)
+  WRONG  [removed] remove(a), the last blue: count(blue)
+             1   (expected 0)
+  WRONG  [commit] a write in an open transaction is not counted
+             3   (expected 1)
+  WRONG  [commit] after COMMIT it is
+             3   (expected 2)
+  WRONG  [cleared] clear(): count(red)
+             3   (expected 0)
+  WRONG  [refused] a put heavier than the capacity is not counted
+             1   (expected 0)
+  WRONG  [threads] after 4 threads, the counts add up to the size
+             false   (expected true)
+the grader: FAIL  4 of 15 checks
+VERDICT: PASS  the grader refused the wrong version

@@ -1,0 +1,3 @@
+11 frames written to lab/u11/runs/trace-levels.json
+entries that changed level: 14; exits told to the outside: 2
+VERDICT: PASS  11 frames, 14 changes of level, 2 exits told

@@ -1,0 +1,21 @@
+what the twist cost, as a diff of the product files (the entry file is not counted)
+the seam: model/at30 -> model/at45
+  changed  TabKeeper.java  7 lines added, 1 removed
+  changed  models/Node.java  3 lines added, 1 removed
+  changed  models/NodeList.java  11 lines added, 0 removed
+  changed  services/Cache.java  15 lines added, 8 removed
+  new      strategies/EvictionPolicy.java  23 lines
+  new      strategies/LfuPolicy.java  88 lines
+  new      strategies/LruPolicy.java  28 lines
+  new      strategies/Policies.java  19 lines
+  files new: 4; files changed: 4; untouched: 0
+  lines added in new files: 158
+  lines added in files that already existed: 36; lines removed: 10
+the branch inside the cache: model/at30 -> wrong/twist
+  changed  TabKeeper.java  5 lines added, 1 removed
+  changed  models/Node.java  1 lines added, 0 removed
+  changed  services/Cache.java  19 lines added, 1 removed
+  files new: 0; files changed: 3; untouched: 1
+  lines added in new files: 0
+  lines added in files that already existed: 25; lines removed: 2
+VERDICT: PASS  lines added to Cache.java: the seam 15, the branch 19; new files: 4 and 0

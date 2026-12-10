@@ -1,0 +1,8 @@
+capacity 2, the wrong version: a pair is pushed only when an entry is created
+  put x for 100     the sheet: clean
+  put y             the sheet: clean
+  put x for 5       the sheet: I3 x expires at 5, earliest heap pair 100
+  tick 5: put z     keys [x, z]   x is dead and held; y was alive and left
+  get y -> null
+the finished cache, same operations: keys [z, y]   get y -> 2   the sheet: clean
+VERDICT: PASS  wrong: I3 broke at the update, then a live entry was evicted; finished: clean

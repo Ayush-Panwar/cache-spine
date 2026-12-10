@@ -1,0 +1,19 @@
+Absorb.java:56: error: incompatible types: List<String> cannot be converted to String
+Absorb.java:57: error: incompatible types: no instance(s) of type variable(s) E exist so that 
+List<E> conforms to String
+Absorb.java:58: error: incompatible types: no instance(s) of type variable(s) E exist so that 
+List<E> conforms to String
+Absorb.java:61: error: incompatible types: no instance(s) of type variable(s) E exist so that 
+List<E> conforms to String
+Absorb.java:60: error: incompatible types: no instance(s) of type variable(s) E exist so that 
+List<E> conforms to String
+Absorb.java:64: error: incompatible types: no instance(s) of type variable(s) E exist so that 
+List<E> conforms to String
+Absorb.java:74: error: incompatible types: no instance(s) of type variable(s) E exist so that 
+List<E> conforms to String
+Absorb.java:81: error: incompatible types: no instance(s) of type variable(s) E exist so that 
+List<E> conforms to String
+Absorb.java:102: error: incompatible types: List<Integer> cannot be converted to Integer
+9 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  the stage has no order for a set of keys: the checks do not compile

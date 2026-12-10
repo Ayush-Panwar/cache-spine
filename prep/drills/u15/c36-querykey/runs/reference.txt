@@ -1,0 +1,27 @@
+  ok     [equal] the same query, built again, finds it
+             rows 1-20
+  ok     [equal] the filters in the other order: one key
+             rows 1-20
+  ok     [equal] equals says so
+             true
+  ok     [equal] and so does hashCode
+             true
+  ok     [equal] and the text of the key is one text
+             true
+  ok     [differs] page 2 is another key
+             null
+  ok     [differs] another resource is another key
+             null
+  ok     [differs] one more filter is another key
+             null
+  ok     [differs] a key is not equal to a string
+             false
+  ok     [fixed] the caller changed its map after the put: still found
+             rows 1-20
+  ok     [fixed] and the changed query is a miss
+             null
+  ok     [one entry] a put under the other order replaced, it did not add
+             1
+  ok     [one entry] 100 reads, alternating the two orders: hits
+             100
+VERDICT: PASS  13 of 13 checks

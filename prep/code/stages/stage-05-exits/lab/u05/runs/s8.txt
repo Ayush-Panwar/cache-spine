@@ -1,0 +1,7 @@
+step 7's cache, capacity 1, a rule that calls containsKey when it is told of an insert
+  put a, put b. The listener, when called, saw:
+    EVICTED a=1: inserts 1, live 1, left 1
+step 8: deliver only when this thread holds the lock no more
+  put a, put b. The listener, when called, saw:
+    EVICTED a=1: inserts 2, live 1, left 1
+VERDICT: PASS  no guard: the listener saw 1 = 1 + 1 inside the put; guard: 2 = 1 + 1

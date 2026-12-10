@@ -1,0 +1,14 @@
+budget 10, a, b, c of 3 bytes: weight 9
+a value heavier than the whole budget
+  put big, 11 bytes    keys [a, b, c]   weight 9   rejected 1   told: []
+an update that grows the coldest entry: a from 3 bytes to 8
+  put a, 8 bytes       keys [a]   weight 8
+                       told: [EVICTED b=bbb, EVICTED c=ccc, REPLACED a=aaa]
+  get a                aaaaaaaa
+  the sheet: []
+a rule that will not give up c; put d, 8 bytes
+  before               holds [a, b, c] weight 9
+  after                holds [c] weight 3   rejected 1
+                       told: [EVICTED a=aaa, EVICTED b=bbb]
+  get d                null
+VERDICT: PASS  both guards hold; but a put refused half way had already evicted 2 entries

@@ -1,0 +1,19 @@
+ok    1  undo of a SET over a value puts the old value back
+ok    2  undo of a first SET removes the key; a third undo answers false
+ok    3  undo of a DELETE puts the value back
+ok    4  three undos in a row all apply: an undo does not block the one under it
+ok    5  three redos walk forward again; a fourth answers false
+ok    6  a new change empties redo, also when it is to another key
+ok    7  a whole transaction is taken back by one undo
+ok    8  and put back by one redo
+ok    9  an undone delete brings the deadline back as it was, not a fresh one
+ok    10 undo of the delete of an entry whose deadline has passed: true, and it stays gone
+ok    11 in a transaction undo and redo throw IllegalStateException; after ROLLBACK undo works
+ok    12 a rolled-back transaction leaves nothing to undo
+ok    13 undo over another session's write: a conflict, twice; nothing changed, nobody told
+ok    14 after the other session undoes its own write, the first undo applies
+ok    15 capacity on: undo of a change to an entry the cache evicted is refused
+ok    16 the command line: UNDO and REDO answer OK, and 'nothing to redo'
+ok    17 the command line: UNDO inside BEGIN is an ERR line; at the end 'nothing to undo'
+ok    18 undo then redo leaves the key as it found it, write number included
+VERDICT: PASS  18 of 18 checks

@@ -1,0 +1,16 @@
+edge  capacity zero is refused: ok
+edge  null is refused and changes nothing: ok
+edge  a full cache loses exactly one: ok
+edge  a read saves the coldest key: ok
+edge  replacing a value counts as a use: ok
+edge  capacity one: ok
+edge  a miss changes nothing: ok
+seed  1: capacity 2, 2178 gets and 1822 puts: ok
+seed  2: capacity 3, 2182 gets and 1818 puts: ok
+seed  3: capacity 4, 2173 gets and 1827 puts: ok
+seed  4: capacity 5, 2210 gets and 1790 puts: ok
+seed  5: capacity 6, 2202 gets and 1798 puts: ok
+seed  6: capacity 7, 2191 gets and 1809 puts: ok
+seed  7: capacity 8, 2231 gets and 1769 puts: ok
+seed  8: capacity 1, 2172 gets and 1828 puts: ok
+VERDICT: PASS 7 edges, 8 seeds, 32041 operations; the sheet and the model held after each one

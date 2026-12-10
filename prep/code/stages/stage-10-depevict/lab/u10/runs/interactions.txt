@@ -1,0 +1,22 @@
+ok    skip and a full budget: nobody may leave
+      2 puts refused (the child growing 5 to 8, and a new key of 6); rejected 2, the
+          listener heard 0, keys [parent, child], weight 10 before and after
+ok    the cascade and the byte budget
+      9 of 10 bytes held, a put of 2 needs 1 more: cascade freed 9 bytes in 3 exits; skip
+          freed 3 in 1
+ok    least impact with every impact equal, against the rule alone
+      20000 operations, half on LRU and half on LFU: keys() differed after 0 of them; 8818
+          evictions
+ok    two wrappers, in both orders
+      20000 operations on Keeps(LeastImpact(LRU)) and on LeastImpact(Keeps(LRU)): keys()
+          differed after 0; the 3 kept keys are held in both; 0 refusals
+ok    the cost function and the lock
+      while cost() was running for one put, another thread's get was answered: the lock was
+          free
+ok    skip, against expiry and remove
+      a protected parent whose time ran out: [EXPIRED parent=1, DEPENDENCY child=2]; removed
+          by hand: [REMOVED parent=1, DEPENDENCY child=2]. Only eviction asks protects
+ok    the guard and a change of rule
+      2000 puts into a cache of 4 across 20 calls of setPolicy: the parent, never read, was
+          held after every one; 1916 evictions
+VERDICT: PASS  7 meetings, each as the page says

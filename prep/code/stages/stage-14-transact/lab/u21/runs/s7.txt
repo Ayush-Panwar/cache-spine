@@ -1,0 +1,10 @@
+three BEGINs, a SET in each, one COMMIT
+  MergeIntoParent: depth 2   bob reads m = null, n = null, o = null   then ROLLBACK is
+      accepted
+  CommitAll:       depth 0   bob reads m = 1, n = 2, o = 3   then ROLLBACK is refused: no
+      transaction
+the same brief asks: how many keys are there?
+  two keys stored; inside a transaction two more are set and one is deleted: the session
+      should say 3
+  the cache's size() says 2
+VERDICT: PASS  one script, two meanings of COMMIT; but size() says 2, the session sees 3

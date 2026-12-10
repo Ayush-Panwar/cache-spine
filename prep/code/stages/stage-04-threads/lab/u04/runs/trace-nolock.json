@@ -1,0 +1,14 @@
+{
+ "by": "lab/u04/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Each box is a node in the rule's order, the one used last on the left. Under the boxes are the keys the map holds.",
+ "frames": [
+  {"op": "start", "result": "a and b are held; capacity 3", "list": [{"key": "b", "value": ""}, {"key": "a", "value": ""}], "index": ["a", "b"]},
+  {"op": "A: put c", "result": "A counted 2 of 3: room. Stopped before it stores c", "list": [{"key": "b", "value": ""}, {"key": "a", "value": ""}], "index": ["a", "b"]},
+  {"op": "B: put d", "result": "B counted 2 of 3 as well, and stored d", "list": [{"key": "d", "value": "", "mark": "new"}, {"key": "b", "value": ""}, {"key": "a", "value": ""}], "index": ["a", "b", "d"]},
+  {"op": "A is released", "result": "A stores c: it had counted before B stored", "list": [{"key": "c", "value": "", "mark": "new"}, {"key": "d", "value": ""}, {"key": "b", "value": ""}, {"key": "a", "value": ""}], "index": ["a", "b", "c", "d"]},
+  {"op": "at the end", "result": "4 entries, capacity 3", "list": [{"key": "c", "value": ""}, {"key": "d", "value": ""}, {"key": "b", "value": ""}, {"key": "a", "value": ""}], "index": ["a", "b", "c", "d"]}
+ ],
+ "verdict": "VERDICT: PASS  5 frames; 4 entries at the end, B did not wait"
+}

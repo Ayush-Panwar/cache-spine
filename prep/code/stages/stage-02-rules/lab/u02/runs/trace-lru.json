@@ -1,0 +1,16 @@
+{
+ "by": "lab/u02/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Each box is a node, the one that leaves last on the left, the one that leaves first on the right.  Under the boxes are the keys the map holds.",
+ "frames": [
+  {"op": "put a", "list": [{"key": "a", "value": "", "mark": "new"}], "index": ["a"]},
+  {"op": "put b", "list": [{"key": "b", "value": "", "mark": "new"}, {"key": "a", "value": ""}], "index": ["a", "b"]},
+  {"op": "put c", "list": [{"key": "c", "value": "", "mark": "new"}, {"key": "b", "value": ""}, {"key": "a", "value": ""}], "index": ["a", "b", "c"]},
+  {"op": "get c", "result": "a hit", "list": [{"key": "c", "value": "", "mark": "moved"}, {"key": "b", "value": ""}, {"key": "a", "value": ""}], "index": ["a", "b", "c"]},
+  {"op": "get a", "result": "a hit", "list": [{"key": "a", "value": "", "mark": "moved"}, {"key": "c", "value": ""}, {"key": "b", "value": ""}], "index": ["a", "b", "c"]},
+  {"op": "put d", "evicted": "b", "list": [{"key": "d", "value": "", "mark": "new"}, {"key": "a", "value": ""}, {"key": "c", "value": ""}], "index": ["a", "c", "d"]},
+  {"op": "put e", "evicted": "c", "list": [{"key": "e", "value": "", "mark": "new"}, {"key": "d", "value": ""}, {"key": "a", "value": ""}], "index": ["a", "d", "e"]}
+ ],
+ "verdict": "VERDICT: PASS  7 frames, 2 evictions (b, then c)"
+}

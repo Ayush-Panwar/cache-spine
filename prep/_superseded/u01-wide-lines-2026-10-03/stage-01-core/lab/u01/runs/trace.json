@@ -1,0 +1,16 @@
+{
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Boxes are the list's nodes, hottest on the left, coldest on the right. The sentinel is not drawn. Below them are the keys the map holds. Recorded from the finished cache at capacity 3.",
+ "frames": [
+  {"op": "put a=1", "result": "", "evicted": "", "list": [{"key": "a", "value": "1", "mark": "new"}], "index": ["a"]},
+  {"op": "put b=2", "result": "", "evicted": "", "list": [{"key": "b", "value": "2", "mark": "new"}, {"key": "a", "value": "1"}], "index": ["a", "b"]},
+  {"op": "put c=3", "result": "", "evicted": "", "list": [{"key": "c", "value": "3", "mark": "new"}, {"key": "b", "value": "2"}, {"key": "a", "value": "1"}], "index": ["a", "b", "c"]},
+  {"op": "get a", "result": "1", "evicted": "", "list": [{"key": "a", "value": "1", "mark": "moved"}, {"key": "c", "value": "3"}, {"key": "b", "value": "2"}], "index": ["a", "b", "c"]},
+  {"op": "put d=4", "result": "", "evicted": "b", "list": [{"key": "d", "value": "4", "mark": "new"}, {"key": "a", "value": "1"}, {"key": "c", "value": "3"}], "index": ["a", "c", "d"]},
+  {"op": "get b", "result": "null, a miss", "evicted": "", "list": [{"key": "d", "value": "4"}, {"key": "a", "value": "1"}, {"key": "c", "value": "3"}], "index": ["a", "c", "d"]},
+  {"op": "put c=30", "result": "", "evicted": "", "list": [{"key": "c", "value": "30", "mark": "moved"}, {"key": "d", "value": "4"}, {"key": "a", "value": "1"}], "index": ["a", "c", "d"]},
+  {"op": "put e=5", "result": "", "evicted": "a", "list": [{"key": "e", "value": "5", "mark": "new"}, {"key": "c", "value": "30"}, {"key": "d", "value": "4"}], "index": ["c", "d", "e"]},
+  {"op": "get z", "result": "null, a miss", "evicted": "", "list": [{"key": "e", "value": "5"}, {"key": "c", "value": "30"}, {"key": "d", "value": "4"}], "index": ["c", "d", "e"]}
+ ]
+}

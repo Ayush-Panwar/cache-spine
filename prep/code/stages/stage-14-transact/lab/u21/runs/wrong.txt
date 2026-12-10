@@ -1,0 +1,8 @@
+x = 1. ann: BEGIN, SET x 2. bob reads x, then SETs x 5. ann: ROLLBACK
+                                     undo log               layers
+  bob reads x, ann still open        2                      1
+  the listener, ann still open       [REPLACED x=1]         []
+  x after ann's ROLLBACK             1                      5
+  all the undo-log listener heard: [REPLACED x=1, REPLACED x=2, REPLACED x=5]
+  all the layers listener heard:   [REPLACED x=1]
+VERDICT: PASS  the undo log showed an uncommitted 2, told the listener, and erased bob's 5

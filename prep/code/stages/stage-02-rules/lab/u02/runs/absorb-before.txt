@@ -1,0 +1,3 @@
+  NOT YET  it threw java.lang.IllegalArgumentException: no eviction rule named MRU
+the grader: FAIL  0 of 6 checks; stopped at the first that did not hold
+VERDICT: PASS  with no MRU in the stage the grader passes 0 of 6: the rep starts here

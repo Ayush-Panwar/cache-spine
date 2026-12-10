@@ -1,0 +1,26 @@
+  put a (4 bytes)          coldest first [a]  weight 4
+      queued for the store: 1
+  put b (4 bytes)          coldest first [a, b]  weight 8
+      the queue reached 2 and was written: store {a=aaaa, b=bbbb, cfg=cfg}
+  get cfg                  coldest first [a, b, cfg]  weight 11
+      a miss; read through the store: cfg
+  get none                 coldest first [a, b, cfg, none]  weight 12
+      a miss; the store has no row: null; store reads 2
+  get none again           coldest first [a, b, cfg, none]  weight 12
+      a hit on the remembered absence: null; store reads 2
+  pin a                    coldest first [a, b, cfg, none]  weight 12
+  b is computed from a     coldest first [a, b, cfg, none]  weight 12
+      a is now a parent as well
+  put c (4 bytes)          coldest first [a, b, cfg, none]  weight 12
+      refused; nothing changed
+  put c again              coldest first [a, cfg, c, none]  weight 12
+      stored
+      left: [b]
+      heard: [EVICTED b=bbbb]
+  100 ticks pass; sweep    coldest first []  weight 0
+      swept 4
+      left: [a, c, cfg, none]
+      heard: [EXPIRED none=null, EXPIRED c=cccc, EXPIRED cfg=cfg, EXPIRED a=aaaa]
+  flush                    coldest first []  weight 0
+      store {a=aaaa, b=bbbb, c=cccc, cfg=cfg}
+VERDICT: PASS  11 frames recorded; 1 put refused, 5 exits heard, the cache empty at the end

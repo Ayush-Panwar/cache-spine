@@ -1,0 +1,6 @@
+put a=1, put b=2      size 2
+get a -> 1            a was just used
+put c=3
+  one too many: a leaves
+get a -> null         size 2
+VERDICT: PASS  step 2 stays at 2 entries, and threw out a, the key used last

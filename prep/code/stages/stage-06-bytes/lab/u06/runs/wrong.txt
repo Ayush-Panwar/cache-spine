@@ -1,0 +1,17 @@
+1. budget 10, least recently used. a, b, c of 3 bytes, then put big, 11 bytes
+  store, then weigh:   threw "no room for big, and nothing left to evict"
+                       keys [big]   weight 11
+                       told: [EVICTED a=aaa, EVICTED b=bbb, EVICTED c=ccc]
+                       the sheet: [I9 weight 11 over the budget 10]
+  decide, then mutate: rejected 1
+                       keys [a, b, c]   weight 9   told: []
+                       the sheet: []
+2. budget 10, a rule that will not give up c. a, b, c of 3 bytes, then put a, now 8 bytes
+  store, then weigh:   threw "no room for a, and nothing left to evict"
+                       holds [a, c]   a is aaaaaaaa   weight 11
+                       told: [REPLACED a=aaa, EVICTED b=bbb]
+                       the sheet, on the budget: [I9 weight 11 over the budget 10]
+  decide, then mutate: rejected 1
+                       holds [a, b, c]   a is aaa   weight 9   told: []
+                       the sheet, on the budget: []
+VERDICT: PASS  wrong: 2 refusals, each at weight 11 of 10 (I9); finished: 2 refusals, weight 9

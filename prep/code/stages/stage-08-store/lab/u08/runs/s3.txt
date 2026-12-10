@@ -1,0 +1,6 @@
+the two writers of step 2, forced the same way
+  the cache holds k=2   the store took them in the order [k=1, k=2]   it holds k=2
+putIfAbsent p, compute p        store {p=99}   every writer goes through write()
+remove p                        store {}
+50 puts                         calls to the store made inside those puts: 50
+VERDICT: PASS  the cache and the store both hold k=2; 50 puts waited for 50 calls to the store

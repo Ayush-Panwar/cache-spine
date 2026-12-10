@@ -1,0 +1,10 @@
+the store refuses the write of a
+  put a: threw: the store refused a
+  keys []   get a -> null   told [INVALIDATED a=1]
+  put b: returned
+  keys [b]   store {b=2}   waiting: 0   storeFailures 1
+write-behind: the refusal arrives later, at the flush
+  put a: returned   get a -> 1   the cache answers from what it holds
+  flush: threw: the store refused a
+  keys []   told [INVALIDATED a=1]
+VERDICT: PASS  the refused entry left, told once; b reached the store; storeFailures 1

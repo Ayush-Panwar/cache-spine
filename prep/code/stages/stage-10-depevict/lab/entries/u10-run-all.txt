@@ -1,0 +1,17 @@
+VERDICT: PASS  with no pin in the stage the checks do not compile: the rep starts here
+VERDICT: PASS  10 of 10 checks
+VERDICT: PASS  one eviction asked the impact 612, 7936, 88030 times at 64, 512, 4096 entries
+VERDICT: PASS  DepEvictMain ran to its end: 6 lines of keys, 1 refusal, weight still 10
+VERDICT: PASS  13 of 13 checks
+VERDICT: PASS  7 meetings, each as the page says
+VERDICT: PASS  Main prints, byte for byte, the 10 lines it printed in stage 1
+VERDICT: PASS  seeds 6, operations 269044, checks 72030, failures 0
+VERDICT: PASS  evicting base took derived with it: 2 exits for 1 slot
+VERDICT: PASS  parent spared; the stuck put refused, nothing changed; setPolicy lost the guard
+VERDICT: PASS  base outlived 2 changes of rule; cost 100 was evicted while cost 1 stayed
+VERDICT: PASS  cheapest left; a tie kept the rule's order; a victim of cost 1 took 51 with it
+VERDICT: PASS  least impact left, 10 against 51; a protected entry left behind its parent
+VERDICT: PASS  base passed over for derived's sake; with nobody to offer, the put was refused
+VERDICT: PASS  steps/s6/Cache.java and services/Cache.java differ in 2 lines: the package
+VERDICT: PASS  24 frames; evicted + went with it: 2+1 cascade, 3+0 skip, 3+0 least impact
+VERDICT: PASS  wrong guard: sheet broken after 6 of 6, base stuck; this stage: 0, base evicted

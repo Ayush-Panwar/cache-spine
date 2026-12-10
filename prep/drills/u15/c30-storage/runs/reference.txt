@@ -1,0 +1,29 @@
+  ok     [written] the value comes back through its handle
+             A
+  ok     [written] three entries, held
+             3
+  ok     [evicted] d pushed out b: get(b)
+             null
+  ok     [evicted] and b's value was freed: held
+             3
+  ok     [replaced] a written again: get(a)
+             A2
+  ok     [replaced] and the old value was freed: held
+             3
+  ok     [expired] e past its deadline: get(e)
+             null
+  ok     [expired] and its value was freed: held equals size
+             true
+  ok     [removed] remove(a): held equals size
+             true
+  ok     [evicted] 100 more keys through capacity 3: held
+             3
+  ok     [cleared] clear(): held
+             0
+  ok     [refused] a put the cache refused: get
+             null
+  ok     [refused] and nothing is left in the storage: held
+             0
+  ok     [threads] after 4 threads, held equals size
+             true
+VERDICT: PASS  14 of 14 checks

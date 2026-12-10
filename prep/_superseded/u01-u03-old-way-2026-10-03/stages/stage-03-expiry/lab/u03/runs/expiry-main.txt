@@ -1,0 +1,32 @@
+time to live 5 for the cache; put A; put B with 10; put C with 0
+tick 4
+   R8  ok     get(A) is 1
+tick 5
+   R8  ok     get(A) is null: its deadline was 5
+   R8  ok     get(B) is 2: its own time to live was 10
+tick 10
+   R8  ok     get(B) is null
+tick 1000
+   R8  ok     get(C) is 3: a time to live of 0 means it never expires
+   R8  ok     a negative time to live is refused, and nothing changed
+
+expire after access, time to live 5; put S
+tick 4
+   R9  ok     get(S) hits, and moves its deadline to 9
+tick 8
+   R9  ok     get(S) hits, and moves it to 13
+tick 13
+   R9  ok     get(S) is null: five ticks with no use
+   R9  ok     the same reads counted from the write: S was gone at 8
+
+capacity 3, lru; put L (never expires), D1 and D2 (time to live 5)
+tick 6
+   R10 ok     get(D2) is null, and the rule no longer holds D2: no use was counted
+   R10 ok     put N: D1 left, expired. L, the least recently used, was not evicted
+   R10 ok     four expired entries nobody read are still held: size() is 5
+   R10 ok     sweep(3) removed three of them
+   R10 ok     sweep(3) again removed the last one; L stays
+   R10 ok     A was put again at 3 with 100: the old deadline, 5, removes nothing
+   R10 ok     lfu: A expired with five uses, came back with one, and left before B
+
+VERDICT: PASS the demo checked R8, R9 and R10; 0 checks broken

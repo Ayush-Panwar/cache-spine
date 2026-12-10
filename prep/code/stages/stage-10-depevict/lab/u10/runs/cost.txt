@@ -1,0 +1,5 @@
+    64 entries, one put into the full cache: impact asked 612 times, 9.6 per entry
+   512 entries, one put into the full cache: impact asked 7936 times, 15.5 per entry
+  4096 entries, one put into the full cache: impact asked 88030 times, 21.5 per entry
+  least recently used alone looks at 1 node for the same put
+VERDICT: PASS  one eviction asked the impact 612, 7936, 88030 times at 64, 512, 4096 entries

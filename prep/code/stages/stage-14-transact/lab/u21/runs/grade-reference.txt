@@ -1,0 +1,18 @@
+ok    1  a transaction reads its own writes; another session does not
+ok    2  a buffered SET tells the listener nothing
+ok    3  ROLLBACK leaves the store as it was and tells nobody
+ok    4  COMMIT is seen whole: a listener reading the store never sees half
+ok    5  a DELETE inside is the session's own until COMMIT
+ok    6  a time to live counts from the SET, not from the COMMIT
+ok    7  a write past its deadline is not read, and never appears
+ok    8  two sessions, one key: the first COMMIT wins, the second is refused whole
+ok    9  a key that was only read and then changed is a conflict too
+ok    10 nested: an inner COMMIT goes to the transaction around it
+ok    11 nested: an inner ROLLBACK drops only the innermost
+ok    12 CommitAll: one COMMIT saves every open transaction, an inner write wins
+ok    13 count() is the store's keys changed by the session's open writes
+ok    14 COMMIT or ROLLBACK with nothing open is refused: no transaction
+ok    15 a key that expires under an open transaction is a conflict
+ok    16 a key evicted under an open transaction is a conflict
+ok    17 the command line: BEGIN, COMMIT, ROLLBACK; SET, GET and DEL through the session
+VERDICT: PASS  17 of 17 checks

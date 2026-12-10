@@ -1,0 +1,10 @@
+8 threads, 20,000 gets and puts each, 64 keys, capacity 32
+  the map and the order hold the same 32 keys: yes
+putIfAbsent from 8 threads on one key
+  threads that stored their value: 1
+compute: 8 threads add 1 to one counter, 2,000 times each
+  the counter: 16000
+replace only when the key is there
+  replace missing -> false, replace n -> true, n = 7
+the sweeper thread clears expired entries nobody reads
+  all 50 gone with no read: yes

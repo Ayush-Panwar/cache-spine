@@ -1,0 +1,12 @@
+the first try: setPolicy only assigns the new rule
+  put a, put b, put c, get a, switch to LFU
+  the sheet: [I1 the map holds [a, b, c] and the rule holds []]
+  put d      threw NoSuchElementException: the new rule has no victim to offer
+the new rule is handed every node, coldest first
+  under LRU          keys [b, c, a]
+  switched to LFU    keys [b, c, a]   the sheet: []
+  get b, get b, put d   keys [a, d, b]   LFU decides now: c left
+every pair of rules, from each to each: 16 switches
+  I1 and I2 held after 16 of 16
+  keys() the same before and after in 16 of 16
+VERDICT: PASS  assigned: I1 broke, then NoSuchElementException; handed over: I1 held, 16 of 16

@@ -1,0 +1,14 @@
+1. weight x expiry. budget 10: a and b of 3, then t of 4 with a time to live of 5
+   coldest first [a, b, t]   weight 10
+   5 ticks later, put e of 4:   keys [a, b, e]   weight 10   told: [EXPIRED t=tttt]
+2. where that stops. budget 40: 10 live entries of 2, then 20 of 1 that have all expired
+   put n of 20:   EXPIRED 16   EVICTED 2 live entries   expired entries still held 4   weight 40
+3. weight x listener. budget 10, five entries of 2, put n of 9
+   keys [n]   weight 9   exits counted 5   told 5
+   told: [EVICTED a=aa, EVICTED b=bb, EVICTED c=cc, EVICTED d=dd, EVICTED e=ee]
+4. weight x lock. while the weigher ran, another thread asked the cache for its size
+   and was answered: true
+5. the count. 20000 random operations on the previous stage's cache and on this one
+   with no weigher, capacity 8: the keys differed after 0 of them
+   this stage evicted 7533, the previous 7533
+VERDICT: PASS  5 of 5 interactions behaved as printed above

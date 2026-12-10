@@ -1,0 +1,9 @@
+capacity 2, a store behind; put a, b, c
+  keys [b, c]   store {a=1, b=2, c=3}
+  get a -> 1   read from the store on the miss; store reads: 1
+  remove a      store {b=2, c=3}
+  putIfAbsent p store {b=2, c=3}   only put and remove tell the store
+two writers of k, forced: writer-1 is inside the store with k=1 when writer-2 puts k=2
+  the cache took them in the order 1, 2   it holds k=2
+  the store took them in the order [k=2, k=1]   it holds k=1
+VERDICT: PASS  one thread: right; two writers: cache k=2, store k=1, for good

@@ -1,0 +1,42 @@
+ClockPolicy.java:23: error: cannot find symbol
+        node.referenced = false;
+            ^
+  symbol:   variable referenced
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class ClockPolicy
+    V extends Object declared in class ClockPolicy
+ClockPolicy.java:28: error: cannot find symbol
+        node.referenced = true;
+            ^
+  symbol:   variable referenced
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class ClockPolicy
+    V extends Object declared in class ClockPolicy
+ClockPolicy.java:39: error: cannot find symbol
+            private int steps = 2 * ring.size();
+                                        ^
+  symbol:   method size()
+  location: variable ring of type NodeList<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class ClockPolicy
+    V extends Object declared in class ClockPolicy
+ClockPolicy.java:46: error: cannot find symbol
+                    if (!node.referenced) {
+                             ^
+  symbol:   variable referenced
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class ClockPolicy
+    V extends Object declared in class ClockPolicy
+ClockPolicy.java:49: error: cannot find symbol
+                        node.referenced = false;
+                            ^
+  symbol:   variable referenced
+  location: variable node of type Node<K,V>
+  where K,V are type-variables:
+    K extends Object declared in class ClockPolicy
+    V extends Object declared in class ClockPolicy
+5 errors
+VERDICT: PASS  javac refused it, 5 times over: error: cannot find symbol

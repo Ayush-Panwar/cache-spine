@@ -1,0 +1,11 @@
+get-or-create in one step: two callers arrive together
+  while the first caller was configuring, the second caller: BLOCKED
+  configurations run: 1   caches built for one name: 1
+  the second caller put u1; a later request for users reads u1 -> ann
+  the later request asked for capacity 99 and got capacity 2: the first configuration wins
+a refused configuration registers nothing
+  broken: refused; names [users]
+three caches that each run a sweeper thread
+  names [pages, prices, sessions, users]   sweepers running: 3
+  after close()                               sweepers running: 0
+VERDICT: PASS  1 cache for one name under the forced schedule; 3 sweepers, 0 after close()

@@ -1,0 +1,19 @@
+1. write-behind and eviction: a dirty entry leaves
+  put a, put b        store {}   waiting: 2   dirty [a, b]
+  put c evicts a      store {a=1, b=2, c=3}   waiting: 0   dirty []   told [EVICTED a=1]
+2. the store refuses a write that was waiting
+  put a, put b, flush threw: the store refused a
+  flush again         keys [b]   store {b=2}   told [INVALIDATED a=1]   storeFailures 1
+  get a -> null   the sheet: []
+3. the store throws on a read
+  put held; get other threw: load failed: other   keys [held]   get held -> 1   loadFailures 1
+4. invalidate, while a load of the same key is in flight
+  get k -> old   the cache kept it: false   get k again -> new
+5. the process dies with writes waiting
+  5 puts, no flush, no close: write-behind lost 5 of 5; write-through lost 0 of 5
+6. no store
+  put a, put b, flush, invalidate a   keys [b]   waiting: 0   dirty []   get a -> null
+7. a reader that arrives while a write is inside the store
+  write-through: get of another key, a hit, waited for the store call: true
+  write-behind:  the same get waited: false
+VERDICT: PASS  7 meetings; 5 writes lost by dying; 1 reader waited under write-through

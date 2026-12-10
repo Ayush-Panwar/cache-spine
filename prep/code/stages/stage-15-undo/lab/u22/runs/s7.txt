@@ -1,0 +1,22 @@
+step 7: the stage's session, through the command line
+  SET x 1    -> OK
+  SET x 2    -> OK
+  UNDO       -> OK
+  GET x      -> 1
+  REDO       -> OK
+  GET x      -> 2
+  BEGIN      -> OK
+  SET x 3    -> OK
+  UNDO       -> ERR undo inside a transaction: use ROLLBACK
+  REDO       -> ERR redo inside a transaction
+  ROLLBACK   -> OK
+  GET x      -> 2
+  UNDO       -> OK
+  UNDO       -> OK
+  GET x      -> (nil)
+  UNDO       -> nothing to undo
+  REDO       -> OK
+  REDO       -> OK
+  REDO       -> nothing to redo
+  GET x      -> 2
+VERDICT: PASS  20 lines; undo and redo refused inside the transaction, and x = 2 at the end

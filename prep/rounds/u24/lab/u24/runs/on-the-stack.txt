@@ -1,0 +1,37 @@
+the brief's own example, two clients on the finished cache
+   A> SET count 10     -> OK
+   A> BEGIN            -> OK
+   A> SET count 20     -> OK
+   A> GET count        -> 20
+   B> GET count        -> 10
+   A> COMMIT           -> OK
+   B> GET count        -> 20
+a key with a time to live (the clock is moved by hand)
+   A> SET token abc 30 -> OK
+   A> GET token        -> abc
+   A> GET token        -> (nil)
+the first COMMIT wins
+   A> BEGIN            -> OK
+   A> GET count        -> 20
+   B> SET count 99     -> OK
+   A> SET count 21     -> OK
+   A> COMMIT           -> ERR conflict on count: it changed after this transaction first saw it
+   B> GET count        -> 99
+a transaction inside a transaction
+   A> BEGIN            -> OK
+   A> SET x outer      -> OK
+   A> BEGIN            -> OK
+   A> SET x inner      -> OK
+   A> ROLLBACK         -> OK
+   A> COMMIT           -> OK
+   B> GET x            -> outer
+the process dies; a new cache opens the same directory
+   C> GET count        -> 99
+   C> GET x            -> outer
+   C> GET token        -> (nil)
+   C> SAVE             -> OK
+what the round did not ask for, and the stack has
+   C> SET y 1          -> OK
+   C> UNDO             -> OK
+   C> GET y            -> (nil)
+VERDICT: PASS  30 replies, each as the round agreed

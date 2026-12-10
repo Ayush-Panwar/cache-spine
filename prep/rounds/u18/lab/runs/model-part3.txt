@@ -1,0 +1,32 @@
+part 1, run again:
+ok    1.1  a key that was never set reads as null
+ok    1.2  set, then get, returns the value
+ok    1.3  set on a held key replaces its value and touches no other key
+ok    1.4  delete of a held key returns true, and the key reads as null
+ok    1.5  delete of a key that is not there returns false
+ok    1.6  a deleted key can be set again
+ok    1.7  a null key or a null value is refused, and nothing changes
+ok    1.8  20,000 seeded operations agree with a plain map
+part 2, run again:
+ok    2.1  scan returns the keys that start with the prefix, smallest first
+ok    2.2  the empty prefix returns every key
+ok    2.3  no key matches: an empty list, not null
+ok    2.4  a deleted key leaves the scan; a key set twice is listed once
+ok    2.5  a whole key is a prefix of itself; a longer prefix does not match
+ok    2.6  the order is String order: an upper-case key sorts before lower
+ok    2.7  a null prefix is refused
+ok    2.8  the list is the caller's: changing it changes nothing in the store
+ok    2.9  20,000 seeded operations agree with a sorted map
+part 3:
+ok    3.1  a key with a time to live reads until its deadline, and not at it
+ok    3.2  an expired key is not there: scan leaves it out, delete says false
+ok    3.3  a plain set never expires, and takes the deadline off a key
+ok    3.4  a set with a time to live counts from that set, not from the first
+ok    3.5  a time to live of 0 or less is refused, and nothing changes
+ok    3.6  getAsOf: null before the first set; an old value after an overwrite
+ok    3.7  getAsOf sees a delete: the value before it, null from it on
+ok    3.8  getAsOf knows a deadline passed, though nothing was written then
+ok    3.9  two writes in one tick: the later one is the value of that tick
+ok    3.10 scanAsOf is the whole store as it was at that tick
+ok    3.11 20,000 seeded operations, the clock moving, agree with a log
+VERDICT: PASS  part 3: 28 of 28 requirement lines hold, parts 1 to 3

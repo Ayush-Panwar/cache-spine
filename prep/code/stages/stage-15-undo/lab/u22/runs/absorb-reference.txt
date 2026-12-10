@@ -1,0 +1,9 @@
+ok    1  the latest write at or before the tick; nothing before the first
+ok    2  after a delete at tick 8 the key reads as gone from tick 8 on
+ok    3  a value with a deadline at tick 18 is gone as of 18, swept or not
+ok    4  a key and a sub-key are one composite key: each pair has its own past
+ok    5  a transaction's write is in the past from its COMMIT, not from its SET
+ok    6  a rolled-back write was never there
+ok    7  an undo is a change at the time of the undo: it does not rewrite the past
+ok    8  capacity on: an evicted entry reads as gone from the tick it was evicted
+VERDICT: PASS  8 of 8 checks

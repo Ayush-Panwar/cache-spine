@@ -1,0 +1,11 @@
+ann: BEGIN, SET a outer, BEGIN, SET a inner, SET b inner
+  depth 2   ann reads a = inner   bob reads a = null
+ann: COMMIT (the inner one)
+  depth 1   ann reads a = inner, b = inner   bob reads a = null, b = null
+ann: BEGIN, SET b dropped, ROLLBACK
+  depth 1   ann reads b = inner
+ann: COMMIT (the outer one)
+  depth 0   bob reads a = inner, b = inner
+the other brief: "COMMIT saves all open transactions"
+  three BEGINs, one COMMIT: depth 2   bob reads m = null, n = null, o = null
+VERDICT: PASS  an inner COMMIT merged into its parent; but one COMMIT of three left 2 open

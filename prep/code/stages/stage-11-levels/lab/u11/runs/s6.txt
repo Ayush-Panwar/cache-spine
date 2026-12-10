@@ -1,0 +1,8 @@
+up to three levels of two entries each; five puts
+  L1 [d, e] L2 [b, c] L3 [a]   told: []
+  get a -> A
+  L1 [e, a] L2 [c, d] L3 [b]   told: [REMOVED a=A]
+  a is in L1, and the outside was just told it was removed
+two more puts: seven keys written, six slots
+  L1 [f, g] L2 [e, a] L3 [c, d]   told: [EVICTED b=B]
+VERDICT: PASS  1 real exit told (EVICTED b); 1 move told as an exit (REMOVED a)

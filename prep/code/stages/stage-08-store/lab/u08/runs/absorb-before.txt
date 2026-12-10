@@ -1,0 +1,7 @@
+Absorb.java:78: error: cannot find symbol
+Absorb.java:94: error: cannot find symbol
+Absorb.java:103: error: cannot find symbol
+Absorb.java:114: error: cannot find symbol
+4 errors
+the grader: FAIL  it does not compile against the checks
+VERDICT: PASS  no invalidateNamespace yet: the checks do not compile; the rep starts here

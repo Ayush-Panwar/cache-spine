@@ -1,0 +1,11 @@
+  ok  1 new Cache(capacity) is still LRU: 20,000 operations agree with a LinkedHashMap
+  ok  2 a time to live: returned one tick before the deadline, not at it; none: never expires
+  ok  3 an expired entry nobody read leaves before any live one
+  ok  4 an expired entry that is put again is a new entry: under LFU its count starts again
+  ok  5 an update moves the deadline: put at 0 and at 8 for 10, alive at 12, gone at 18
+  ok  6 a key put again outlives the deadline its earlier value had
+  ok  7 sweep clears the dead, at most as many as it is told, and says how many
+  ok  8 expire after access: a read starts the time again; expire after write: it does not
+  ok  9 builder: no capacity evicts nothing; new Cache(n, rule) works; unknown rule refused
+  ok  10 30,000 random operations, 4 rules, 2 policies: no expired value is ever returned
+VERDICT: PASS  10 of 10 checks

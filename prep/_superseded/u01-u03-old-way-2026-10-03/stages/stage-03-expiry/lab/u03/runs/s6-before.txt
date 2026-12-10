@@ -1,0 +1,5 @@
+tick 0: put session, time to live 5
+tick 4: get(session) = 1
+tick 8: get(session) = null
+tick 12: get(session) = null
+VERDICT: PASS the session was read at tick 4 and was gone at tick 8

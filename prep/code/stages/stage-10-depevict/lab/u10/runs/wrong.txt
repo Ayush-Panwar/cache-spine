@@ -1,0 +1,27 @@
+WRONG: a parent is left out of coldFirst()
+  3 puts, derived from base  keys() [other, derived]     size 3  base held: true 
+      sheet [I1 the map holds [other, derived, base] and the rule holds [other, derived]]
+  put new                    keys() [derived, new]       size 3  base held: true 
+      sheet [I1 the map holds [new, derived, base] and the rule holds [derived, new]]
+  setPolicy(FIFO)            keys() [derived, new]       size 3  base held: true 
+      sheet [I1 the map holds [new, derived, base] and the rule holds [derived, new]]
+  remove derived             keys() [new]                size 2  base held: true 
+      sheet [I1 the map holds [new, base] and the rule holds [new]]
+  put x, put y               keys() [x, y]               size 3  base held: true 
+      sheet [I1 the map holds [x, y, base] and the rule holds [x, y]]
+  put z                      keys() [y, z]               size 3  base held: true 
+      sheet [I1 the map holds [y, z, base] and the rule holds [y, z]]
+THIS STAGE: skipParents(), the guard answers protects()
+  3 puts, derived from base  keys() [base, other, derived] size 3  base held: true 
+      sheet []
+  put new                    keys() [base, derived, new] size 3  base held: true 
+      sheet []
+  setPolicy(FIFO)            keys() [base, derived, new] size 3  base held: true 
+      sheet []
+  remove derived             keys() [base, new]          size 2  base held: true 
+      sheet []
+  put x, put y               keys() [new, x, y]          size 3  base held: false
+      sheet []
+  put z                      keys() [x, y, z]            size 3  base held: false
+      sheet []
+VERDICT: PASS  wrong guard: sheet broken after 6 of 6, base stuck; this stage: 0, base evicted

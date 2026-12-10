@@ -1,0 +1,6 @@
+two caches of unit ten as two levels, the loader given to the upper one; a is in the lower
+  upper.get(a) -> loaded a   loader called for [a]; upper [a] lower [a]
+this step: one loader behind the levels
+  get a (it is in L2) -> A, get z -> loaded z, get z -> loaded z   loader called for [z]
+  L1 [z] L2 [a]
+VERDICT: PASS  a loader on one level loaded a held key; behind the levels, 3 reads, 1 load

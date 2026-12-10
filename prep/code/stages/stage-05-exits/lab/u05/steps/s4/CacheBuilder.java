@@ -1,0 +1,89 @@
+package lab.u05.steps.s4;
+
+import java.util.function.Supplier;
+import models.Clock;
+import strategies.EvictionPolicy;
+import strategies.ExpireAfterAccess;
+import strategies.ExpireAfterWrite;
+import strategies.ExpiryPolicy;
+import strategies.LruPolicy;
+import strategies.Policies;
+import strategies.RemovalListener;
+
+/**
+ * Everything a cache can be configured with, each with a default that changes
+ * nothing: no
+ * capacity means nothing is evicted, no time to live means nothing expires. One
+ * builder builds one cache.
+ */
+public final class CacheBuilder<K, V> {
+    int capacity = Integer.MAX_VALUE;
+    Supplier<EvictionPolicy<K, V>> policy = LruPolicy::new;
+    Clock clock = Clock.SYSTEM;
+    long defaultTtl = Cache.NO_TTL;
+    ExpiryPolicy expiry = new ExpireAfterWrite();
+    long sweepEvery;
+    RemovalListener<K, V> listener;
+
+    public CacheBuilder<K, V> capacity(int capacity) {
+        this.capacity = capacity;
+        return this;
+    }
+
+    /**
+     * The eviction rule, as something that makes a new one: a rule holds the order
+     * of one cache and is never shared.
+     */
+    public CacheBuilder<K, V> policy(Supplier<EvictionPolicy<K, V>> policy) {
+        this.policy = policy;
+        return this;
+    }
+
+    public CacheBuilder<K, V> policy(String name) {
+        Policies.byName(name);
+        this.policy = () -> Policies.byName(name);
+        return this;
+    }
+
+    public CacheBuilder<K, V> clock(Clock clock) {
+        this.clock = clock;
+        return this;
+    }
+
+    /**
+     * Every entry put without its own time to live gets this one, counted from its
+     * last write.
+     */
+    public CacheBuilder<K, V> expireAfterWrite(long ttl) {
+        this.defaultTtl = ttl;
+        this.expiry = new ExpireAfterWrite();
+        return this;
+    }
+
+    /** As expireAfterWrite, and every read starts the time again. */
+    public CacheBuilder<K, V> expireAfterAccess(long ttl) {
+        this.defaultTtl = ttl;
+        this.expiry = new ExpireAfterAccess();
+        return this;
+    }
+
+    public CacheBuilder<K, V> expiry(ExpiryPolicy expiry) {
+        this.expiry = expiry;
+        return this;
+    }
+
+    /** Clear the expired from a background thread, every so many milliseconds. */
+    public CacheBuilder<K, V> sweepEvery(long millis) {
+        this.sweepEvery = millis;
+        return this;
+    }
+
+    public CacheBuilder<K, V> listener(RemovalListener<K, V> listener) {
+        this.listener = listener;
+        return this;
+    }
+
+    public Cache<K, V> build() {
+        return new Cache<>(this);
+    }
+}

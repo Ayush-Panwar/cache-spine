@@ -1,0 +1,7 @@
+two sets, then a commit of three changes: its record is 71 bytes, line break included
+the process dies with 0, 1, 2, ... 71 of those bytes on disk: 72 runs, each rebuilt by a new
+    process
+  rebuilt as before the commit, {a=1, b=2}: 71
+  rebuilt as after the commit, {a=10, c=3}: 1
+  rebuilt as anything else: 0
+VERDICT: PASS  a crash at each of 72 points: 71 as before the commit, 1 as after, 0 between

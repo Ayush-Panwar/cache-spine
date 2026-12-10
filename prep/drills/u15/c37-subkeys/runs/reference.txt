@@ -1,0 +1,31 @@
+  ok     [written] the value for a pair
+             Asha
+  ok     [written] every sub-key of u1, in the order written
+             [u1/name, u1/city]
+  ok     [written] a key with no sub-keys
+             []
+  ok     [removed] one sub-key removed: the other stays
+             [u1/city]
+  ok     [removed] the last sub-key removed: the key is gone
+             []
+  ok     [evicted] capacity 4: u2/name was coldest, and u2 has no sub-keys now
+             []
+  ok     [evicted] u3/a pushed out alone: its sibling stays
+             [u3/b]
+  ok     [expired] u5/a past its deadline, nothing swept
+             []
+  ok     [removed] removeGroup(u4) says how many left
+             2
+  ok     [removed] and u4 is empty
+             []
+  ok     [removed] and they are out of the cache
+             null
+  ok     [commit] a write in an open transaction is not in the group
+             []
+  ok     [commit] after COMMIT it is
+             [u6/a]
+  ok     [cleared] clear()
+             []
+  ok     [threads] after 4 threads, the groups add up to the size
+             true
+VERDICT: PASS  15 of 15 checks

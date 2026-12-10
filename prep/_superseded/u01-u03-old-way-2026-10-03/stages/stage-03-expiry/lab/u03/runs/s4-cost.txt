@@ -1,0 +1,8 @@
+what one more hook cost, per file (diff against stage 2, counted):
+  strategies/EvictionPolicy.java:   0 lines out,   3 lines in
+  strategies/LruPolicy.java:        0 lines out,   6 lines in
+  strategies/FifoPolicy.java:       4 lines out,  13 lines in
+  strategies/LfuPolicy.java:        5 lines out,  18 lines in
+  strategies/ClockPolicy.java:     27 lines out,  50 lines in
+  files of strategies/ that changed for the hook: 5
+VERDICT: PASS the interface and all four rules changed

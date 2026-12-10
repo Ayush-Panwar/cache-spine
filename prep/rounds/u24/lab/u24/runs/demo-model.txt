@@ -1,0 +1,43 @@
+1. set, get, del
+   SET count 10     -> OK
+   GET count        -> 10
+   DEL nothing      -> 0
+   FLY count        -> ERR unknown command FLY
+2. a key with seconds
+   SET token abc 30 -> OK
+   GET token        -> abc
+   GET token        -> (nil)
+   in memory until the purge: size 2, purge() removed 1, size 1
+3. a transaction, the brief's own example
+   BEGIN            -> OK
+   SET count 20     -> OK
+   GET count        -> 20
+   GET count        -> 10
+   COMMIT           -> OK
+   GET count        -> 20
+4. two transactions on one key: the first commit wins
+   BEGIN            -> OK
+   GET count        -> 20
+   SET count 99     -> OK
+   SET count 21     -> OK
+   COMMIT           -> ERR conflict on count: it changed after this transaction saw it
+   GET count        -> 99
+6. a transaction inside a transaction
+   BEGIN            -> OK
+   SET x outer      -> OK
+   BEGIN            -> OK
+   SET x inner      -> OK
+   ROLLBACK         -> OK
+   GET x            -> outer
+   COMMIT           -> OK
+7. keys by value
+   SET y outer      -> OK
+   FIND outer       -> x y
+5. the process dies; a new one opens the directory
+   GET count        -> 99
+   GET x            -> outer
+   GET token        -> (nil)
+   SAVE             -> OK
+   after SAVE the log holds 0 bytes
+   GET count        -> 99
+VERDICT: PASS  35 lines shown, each as agreed

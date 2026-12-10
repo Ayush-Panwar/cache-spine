@@ -1,0 +1,1 @@
+VERDICT: PASS  7 frames, 2 evictions (b, then c), and the cache ends holding [a, d]

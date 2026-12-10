@@ -1,0 +1,20 @@
+  wrong   decision: the lock is inside the cache
+            stage 1 is not the stage whose diff brought "ReentrantLock" into Cache.java
+  wrong   decision: every entry leaves through one method, the one way out
+            stage 1 is not the stage whose diff brought "private void exit(" into Cache.java
+  wrong   decision: decide, then mutate: choose the victims before anything changes
+            "selectVictims" is not in strategies/EvictionPolicy.java
+  wrong   decision: the rule is a strategy
+            "evictKey" is not in strategies/EvictionPolicy.java
+  wrong   decision: a builder for the options
+            stage 2 is not the stage whose diff brought "build" into CacheBuilder.java
+  wrong   decision: extensible and modular
+            no alternative that lost (two words at least)
+  wrong   weak: none that I can think of
+            "perfect" is not in services/Cache.java
+
+  decisions that check: 0 (6 needed)
+  weak points that check: 0 (3 needed)
+  of the three that carry the design, missing: the lock; the one way out; decide, then mutate
+the grader: FAIL  0 decisions and 0 weak points with a receipt, of 7 blocks on the sheet
+VERDICT: PASS  the grader refused the sheet with the usual mistakes

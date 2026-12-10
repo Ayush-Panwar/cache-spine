@@ -1,0 +1,23 @@
+undo and redo of a SET and a DELETE
+  set 1, set 2, delete: x = null
+  undo:                 x = 2
+  undo:                 x = 1
+  redo:                 x = 2
+a new write empties redo
+  undo, set 3, redo -> false   x = 3
+a whole transaction is one step
+  committed:  a = 1, b = 2, x = null
+  one undo:   a = null, b = null, x = 3
+  one redo:   a = 1, b = 2, x = null
+undo brings a deadline back as it was, not a fresh one
+  set for 10 at tick 0, deleted at 4, undone: at tick 9 t = v
+  at tick 10 t = null
+undoing the delete of an entry whose deadline has since passed
+  undo -> true, u = null   it would have expired by now, so it stays gone
+inside a transaction undo is refused: ROLLBACK is the way back
+  undo inside a transaction: use ROLLBACK
+someone else changed the key since: the undo is refused and stays on the pile
+  conflict on shared: it changed after this transaction first saw it
+  shared = theirs
+on a cache with a capacity: undo of a change to an entry the cache has since evicted
+  conflict on k: it changed after this transaction first saw it

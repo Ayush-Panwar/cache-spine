@@ -1,0 +1,11 @@
+put A, B, C
+get(A) -> 1
+get(Z) -> null
+size   -> 3
+
+keys put   keys held
+10         10
+1000       1000
+100000     100000
+
+VERDICT: PASS the map holds 100000 of the 100000 keys it was given; nothing ever leaves

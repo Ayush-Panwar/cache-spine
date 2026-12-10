@@ -1,0 +1,8 @@
+skipParents(), then the rule is changed twice on the live cache
+  setPolicy(LRU), put new   coldest first [base, derived, new]   heard [EVICTED other=3]
+  setPolicy(FIFO), put newer coldest first [base, new, newer]   heard [EVICTED other=3,
+      EVICTED derived=2]
+three entries whose values are what they cost to compute again: dear 100, mid 10, cheap 1
+  put new                   coldest first [mid, cheap, new]   dear was the coldest, so dear
+      left
+VERDICT: PASS  base outlived 2 changes of rule; cost 100 was evicted while cost 1 stayed

@@ -1,0 +1,4 @@
+4 threads, a session each; each adds one to hits 250 times: BEGIN, GET, SET, COMMIT,
+  and on a conflict starts again
+  hits = 1000   commits accepted 1000   the sheet: clean
+VERDICT: PASS  1000 increments from 4 threads left 1000: no increment was lost

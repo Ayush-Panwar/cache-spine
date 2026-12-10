@@ -1,0 +1,20 @@
+{
+ "by": "lab/u12/drivers/Trace.java",
+ "ends": false,
+ "indexLabel": "the map",
+ "legend": "Each box is a node: its key, and after it how many times it has been asked for (its puts and its hits, as the recording program counted them); 'pinned' marks a pinned entry. The most recently used is on the left, the coldest on the right. The capacity is 2. Under the boxes are the keys the map holds.",
+ "frames": [
+  {"op": "put hot", "result": "admitted", "list": [{"key": "hot", "value": "asked 1", "mark": "new"}], "index": ["hot"]},
+  {"op": "put cold", "result": "admitted", "list": [{"key": "cold", "value": "asked 1", "mark": "new"}, {"key": "hot", "value": "asked 1"}], "index": ["cold", "hot"]},
+  {"op": "get hot", "result": "a hit", "list": [{"key": "hot", "value": "asked 2", "mark": "moved"}, {"key": "cold", "value": "asked 1"}], "index": ["cold", "hot"]},
+  {"op": "get hot", "result": "a hit", "list": [{"key": "hot", "value": "asked 3", "mark": "moved"}, {"key": "cold", "value": "asked 1"}], "index": ["cold", "hot"]},
+  {"op": "pin cold", "result": "pinned", "list": [{"key": "hot", "value": "asked 3"}, {"key": "cold", "value": "asked 1, pinned"}], "index": ["cold", "hot"]},
+  {"op": "put n", "result": "refused: n has been asked for 1 time", "list": [{"key": "hot", "value": "asked 3"}, {"key": "cold", "value": "asked 1, pinned"}], "index": ["cold", "hot"]},
+  {"op": "put n", "result": "refused: n has been asked for 2 times", "list": [{"key": "hot", "value": "asked 3"}, {"key": "cold", "value": "asked 1, pinned"}], "index": ["cold", "hot"]},
+  {"op": "put n", "result": "refused: n has been asked for 3 times", "list": [{"key": "hot", "value": "asked 3"}, {"key": "cold", "value": "asked 1, pinned"}], "index": ["cold", "hot"]},
+  {"op": "put n", "result": "admitted", "evicted": "hot", "list": [{"key": "n", "value": "asked 4", "mark": "new"}, {"key": "cold", "value": "asked 1, pinned"}], "index": ["cold", "n"]},
+  {"op": "unpin cold", "result": "no longer pinned", "list": [{"key": "n", "value": "asked 4"}, {"key": "cold", "value": "asked 1"}], "index": ["cold", "n"]},
+  {"op": "put m", "result": "refused: m has been asked for 1 time", "list": [{"key": "n", "value": "asked 4"}, {"key": "cold", "value": "asked 1"}], "index": ["cold", "n"]},
+  {"op": "put m", "result": "admitted", "evicted": "cold", "list": [{"key": "m", "value": "asked 2", "mark": "new"}, {"key": "n", "value": "asked 4"}], "index": ["m", "n"]}
+ ]
+}

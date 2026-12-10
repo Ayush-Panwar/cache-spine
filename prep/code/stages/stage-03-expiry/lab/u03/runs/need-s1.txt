@@ -1,0 +1,11 @@
+Use.java:12: error: method put in class Cache<K,V> cannot be applied to given types;
+        cache.put("a", "1", 10);
+             ^
+  required: String,String
+  found:    String,String,int
+  reason: actual and formal argument lists differ in length
+  where K,V are type-variables:
+    K extends Object declared in class Cache
+    V extends Object declared in class Cache
+1 error
+VERDICT: PASS  javac refused it: unit two's put takes a key and a value, not a time

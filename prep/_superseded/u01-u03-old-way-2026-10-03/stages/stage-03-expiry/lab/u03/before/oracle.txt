@@ -1,0 +1,54 @@
+edge  capacity zero is refused: ok
+edge  null is refused and changes nothing: ok
+edge  a full cache loses exactly one: ok
+edge  a read saves the coldest key: ok
+edge  replacing a value counts as a use: ok
+edge  capacity one: ok
+edge  a miss changes nothing: ok
+edge  fifo: a read does not save the first key in: ok
+edge  lfu: a tie on the count leaves by least recent use: ok
+edge  clock: the hand passes a set bit once and takes a clear one: ok
+edge  a switch keeps every key, 16 pairs: ok
+edge  a rule that already holds keys is refused, and nothing changes: ok
+edge  a rule name nobody knows is refused: ok
+seed  1 lru: capacity 2, 2178 gets, 1822 puts: ok
+seed  2 lru: capacity 3, 2182 gets, 1818 puts: ok
+seed  3 lru: capacity 4, 2173 gets, 1827 puts: ok
+seed  4 lru: capacity 5, 2210 gets, 1790 puts: ok
+seed  5 lru: capacity 6, 2202 gets, 1798 puts: ok
+seed  6 lru: capacity 7, 2191 gets, 1809 puts: ok
+seed  7 lru: capacity 8, 2231 gets, 1769 puts: ok
+seed  8 lru: capacity 1, 2172 gets, 1828 puts: ok
+seed  1 lfu: capacity 2, 2178 gets, 1822 puts: ok
+seed  2 lfu: capacity 3, 2182 gets, 1818 puts: ok
+seed  3 lfu: capacity 4, 2173 gets, 1827 puts: ok
+seed  4 lfu: capacity 5, 2210 gets, 1790 puts: ok
+seed  5 lfu: capacity 6, 2202 gets, 1798 puts: ok
+seed  6 lfu: capacity 7, 2191 gets, 1809 puts: ok
+seed  7 lfu: capacity 8, 2231 gets, 1769 puts: ok
+seed  8 lfu: capacity 1, 2172 gets, 1828 puts: ok
+seed  1 fifo: capacity 2, 2178 gets, 1822 puts: ok
+seed  2 fifo: capacity 3, 2182 gets, 1818 puts: ok
+seed  3 fifo: capacity 4, 2173 gets, 1827 puts: ok
+seed  4 fifo: capacity 5, 2210 gets, 1790 puts: ok
+seed  5 fifo: capacity 6, 2202 gets, 1798 puts: ok
+seed  6 fifo: capacity 7, 2191 gets, 1809 puts: ok
+seed  7 fifo: capacity 8, 2231 gets, 1769 puts: ok
+seed  8 fifo: capacity 1, 2172 gets, 1828 puts: ok
+seed  1 clock: capacity 2, 2178 gets, 1822 puts: ok
+seed  2 clock: capacity 3, 2182 gets, 1818 puts: ok
+seed  3 clock: capacity 4, 2173 gets, 1827 puts: ok
+seed  4 clock: capacity 5, 2210 gets, 1790 puts: ok
+seed  5 clock: capacity 6, 2202 gets, 1798 puts: ok
+seed  6 clock: capacity 7, 2191 gets, 1809 puts: ok
+seed  7 clock: capacity 8, 2231 gets, 1769 puts: ok
+seed  8 clock: capacity 1, 2172 gets, 1828 puts: ok
+seed  9 switching: capacity 2, 2253 gets, 1710 puts, 37 switches: ok
+seed  10 switching: capacity 3, 2174 gets, 1775 puts, 51 switches: ok
+seed  11 switching: capacity 4, 2222 gets, 1732 puts, 46 switches: ok
+seed  12 switching: capacity 5, 2247 gets, 1719 puts, 34 switches: ok
+seed  13 switching: capacity 6, 2211 gets, 1750 puts, 39 switches: ok
+seed  14 switching: capacity 7, 2187 gets, 1770 puts, 43 switches: ok
+seed  15 switching: capacity 8, 2177 gets, 1775 puts, 48 switches: ok
+seed  16 switching: capacity 1, 2226 gets, 1739 puts, 35 switches: ok
+VERDICT: PASS 13 edges, 40 seeds, 160293 operations; the sheet and the model held after each one

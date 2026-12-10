@@ -1,0 +1,11 @@
+capacity 3, least recently used
+put a, put b for 5 ticks, put c, get b; 5 ticks pass, so b is dead; put d
+  step 2   keys [a, c, b] -> [c, b, d]
+           a left, and a was alive; b, dead, is still held
+  step 3   keys [a, c, b] -> [a, c, d]
+           b left at the start of the put; nothing alive left
+one write clears a bounded number
+capacity 200, 100 entries put for 5 ticks, 5 ticks pass
+  the first put: size 100 -> 85   it cleared 16
+  puts until none of the 100 is left: 7
+VERDICT: PASS  step 2 evicted a live entry past a dead one; step 3 did not; 16 per write

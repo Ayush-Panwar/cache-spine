@@ -1,0 +1,16 @@
+a value changes
+  put price=200         keys [tax, price]   [REPLACED price=100, DEPENDENCY total=118,
+        DEPENDENCY invoice=118]
+  the graph holds {}   the sheet: []
+an entry is removed
+  remove tax            keys [price]   [REMOVED tax=18, DEPENDENCY total=118, DEPENDENCY
+        invoice=118]
+  the graph holds {}   the sheet: []
+clear, on the same four entries
+  clear                 threw NullPointerException   keys []   weight 0
+  told 4 times for 4 entries: [CLEARED total=118, DEPENDENCY invoice=118, CLEARED price=100,
+        CLEARED tax=18]
+a budget of 10 bytes: price 3, total 3 (from price), other 4; put big, 5 bytes
+  put big               threw NullPointerException   keys [other]   weight 4
+  told [EVICTED price=ppp, DEPENDENCY total=ttt]
+VERDICT: PASS  an exit takes its dependents; clear and a put each met an entry already gone

@@ -1,0 +1,19 @@
+{
+ "by": "lab/drivers/Trace.java",
+ "ends": false,
+ "ordered": false,
+ "indexLabel": "can be undone, oldest first",
+ "legend": "Each box is an entry in the store's map: key, value, and its deadline. A hatched box is still in the map but past its deadline, so every read treats it as absent. Under the boxes is the pile of changes that can be undone, each as key: before -> after.",
+ "frames": [
+  {"op": "tick 0: set(a, 1, ttl 10)", "result": "a is readable until tick 10; 0 to redo", "list": [{"key": "a", "value": "1", "note": "until tick 10"}], "index": ["a: nothing -> 1 until 10"]},
+  {"op": "tick 3: set(a, 2)", "result": "a has no deadline now; get(a) is 2; 0 to redo", "list": [{"key": "a", "value": "2", "note": "no deadline"}], "index": ["a: nothing -> 1 until 10", "a: 1 until 10 -> 2"]},
+  {"op": "tick 4: undo()", "result": "returned true; get(a) is 1; 1 to redo", "list": [{"key": "a", "value": "1", "note": "until tick 10"}], "index": ["a: nothing -> 1 until 10"]},
+  {"op": "tick 4: set(b, x, ttl 5)", "result": "b is readable until tick 9; 0 to redo", "list": [{"key": "a", "value": "1", "note": "until tick 10"}, {"key": "b", "value": "x", "note": "until tick 9"}], "index": ["a: nothing -> 1 until 10", "b: nothing -> x until 9"]},
+  {"op": "tick 6: delete(b)", "result": "returned true; get(b) is null; 0 to redo", "list": [{"key": "a", "value": "1", "note": "until tick 10"}], "index": ["a: nothing -> 1 until 10", "b: nothing -> x until 9", "b: x until 9 -> nothing"]},
+  {"op": "tick 10: get(a)", "result": "returned null: nothing was written, the clock reached a's deadline; 0 to redo", "list": [{"key": "a", "value": "1", "note": "dead since tick 10", "mark": "stale"}], "index": ["a: nothing -> 1 until 10", "b: nothing -> x until 9", "b: x until 9 -> nothing"]},
+  {"op": "tick 12: undo()", "result": "returned true; get(b) is null; 1 to redo", "list": [{"key": "a", "value": "1", "note": "dead since tick 10", "mark": "stale"}, {"key": "b", "value": "x", "note": "dead since tick 9", "mark": "stale"}], "index": ["a: nothing -> 1 until 10", "b: nothing -> x until 9"]},
+  {"op": "tick 12: redo()", "result": "returned true; get(b) is null; 0 to redo", "list": [{"key": "a", "value": "1", "note": "dead since tick 10", "mark": "stale"}], "index": ["a: nothing -> 1 until 10", "b: nothing -> x until 9", "b: x until 9 -> nothing"]},
+  {"op": "tick 12: delete(a)", "result": "returned false: an expired key is not there, so this is not a change; 0 to redo", "list": [{"key": "a", "value": "1", "note": "dead since tick 10", "mark": "stale"}], "index": ["a: nothing -> 1 until 10", "b: nothing -> x until 9", "b: x until 9 -> nothing"]},
+  {"op": "tick 12: set(c, y)", "result": "a new change; get(c) is y; 0 to redo", "list": [{"key": "a", "value": "1", "note": "dead since tick 10", "mark": "stale"}, {"key": "c", "value": "y", "note": "no deadline"}], "index": ["a: nothing -> 1 until 10", "b: nothing -> x until 9", "b: x until 9 -> nothing", "c: nothing -> y"]}
+ ]
+}

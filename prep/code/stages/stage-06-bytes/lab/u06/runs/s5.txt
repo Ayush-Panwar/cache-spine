@@ -1,0 +1,9 @@
+budget 10, a, b, c of 3 bytes; the rule will not give up c
+  put d, 8 bytes       before: holds [a, b, c] weight 9
+                       after:  holds [a, b, c] weight 9   rejected 1
+                       told: []
+  put e, 4 bytes       holds [b, c, e]   weight 10   told: [EVICTED a=aaa]
+  put c, 8 bytes       holds [c]   weight 8   rejected 1
+                       told: [EVICTED b=bbb, EVICTED e=eeee, REPLACED c=ccc]
+  the sheet, on the budget: []
+VERDICT: PASS  the put that cannot fit was refused and changed nothing; the others fitted

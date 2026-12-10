@@ -1,0 +1,17 @@
+ok    1  pin says whether the key was there
+ok    2  the coldest entry is pinned: the next coldest leaves
+ok    3  every entry pinned: the put is refused and changes nothing
+ok    4  unpinned, it is a victim again
+ok    5  built without pinning(): pin throws IllegalStateException
+ok    6  the pin outlives setPolicy
+ok    7  pinned bytes make a put impossible: refused, nothing changed
+ok    8  a pinned entry still expires and can be removed
+ok    9  admission: a key asked for once loses to keys read 5 times
+ok    10 it gets in when it has been asked for more than its victim
+ok    11 nobody leaves, or the key is held already: no contest
+ok    12 a heavy key must beat the sum of everything it pushes out
+ok    13 expired entries are not victims: no contest
+ok    14 both orders of the two wrappers: the pinned key is not the victim that is contested
+ok    15 wrap(fn): the caller's own wrapper is asked, and outlives setPolicy
+ok    16 with no option the cache is unit eleven's
+VERDICT: PASS  16 of 16 checks
